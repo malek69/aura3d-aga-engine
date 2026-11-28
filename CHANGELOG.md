@@ -1,3 +1,8 @@
+## [v1.15.1] - 2026-11-28
+- **Synchronizacja z *Aether Falcon: Vanguard v0.3.0.0* (`engine/thea1200_hw.i`, `engine/flight_ctrl.i`):**
+  - Pełna 8-bitowa rozdzielczość liczników myszy `$DFF00A` bez obcinania małych ruchów oraz akumulator ułamkowy precyzyjnego celowania.
+  - Pełny 3-osiowy wektor lotu 3D `(cam_x, cam_y, cam_z)` powiązany z pochyleniem dziobu (`user_pitch`) i kursem (`cam_yaw`).
+
 # Changelog
 
 ## [v1.15.0] - 2026-11-27

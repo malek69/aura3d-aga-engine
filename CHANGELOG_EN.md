@@ -1,3 +1,8 @@
+## [v1.15.1] - 2026-11-28
+- **Synced with *Aether Falcon: Vanguard v0.3.0.0* (`engine/thea1200_hw.i`, `engine/flight_ctrl.i`):**
+  - Full 8-bit `$DFF00A` mouse counter precision without sub-pixel truncation and fractional aim accumulator.
+  - Full 3-axis 3D flight vector `(cam_x, cam_y, cam_z)` coupled with nose pitch (`user_pitch`) and heading (`cam_yaw`).
+
 <p align="right"><a href="README.md">Polski</a> | <a href="README_EN.md">English</a> | <a href="CHANGELOG.md">Historia Zmian (PL)</a> | <strong>Changelog (EN)</strong></p>
 
 # Changelog
