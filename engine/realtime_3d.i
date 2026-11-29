@@ -7,7 +7,7 @@ render_realtime_3d:
     beq.s   .sp_cached
     move.b  #2,pal_loaded
     lea     splash_pal_data,a0
-    bsr.w   load_aga_256_palette
+    jsr     load_aga_256_palette
     bsr.w   decode_splash_to_draw_bpl
     bsr.w   copy_draw_to_disp_bpl
 .sp_cached:
@@ -21,7 +21,7 @@ render_realtime_3d:
     move.b  #1,pal_loaded
     bsr.w   clear_both_bpl_buffers
     lea     aga_pal256,a0
-    bsr.w   load_aga_256_palette
+    jsr     load_aga_256_palette
     moveq   #0,d0
     jsr     copper_set_sky_theme
 .pal_ok:
@@ -42,9 +42,9 @@ render_realtime_3d:
     cmp.b   #1,pal_loaded
     beq.s   .pal_done
     move.b  #1,pal_loaded
-    bsr.w   wait_vbl
+    jsr     wait_vbl
     lea     aga_pal256,a0
-    bsr.w   load_aga_256_palette
+    jsr     load_aga_256_palette
     moveq   #0,d0
     jsr     copper_set_sky_theme
 .pal_done:

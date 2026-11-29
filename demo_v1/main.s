@@ -1,4 +1,12 @@
 ; ============================================================================
+; AURA-3D AGA ENGINE v1.16.0 — GLOWNY MODUL URUCHOMIENIOWY (demo_v1/main.s)
+; Sekcje:
+;   1. Inicjalizacja systemu AGA, przerwania VBL 50 Hz oraz audio ProTracker
+;   2. Dekoder RLE planszy startowej F1 (320x256, 8 bitplanow, 256 kolorow)
+;   3. Petla glowna scen 3D (F2-F8: Morphing, Wahadlowiec, Voxel Space, Teren)
+;   4. Most IPC silnika wektorowego (vec_cutscene_module.i w Fast RAM)
+; ============================================================================
+; ============================================================================
 ;  PLIK / FILE: main.s
 ;  PROJEKT: Grotto 3D v2.0 - Amiga 1200 AGA / M68020 Demo
 ;  AUTORZY: malek69 & Gemini AI (2026)
@@ -41,7 +49,7 @@ mainloop:
     move.w  d0,cur_frame
 
     jsr     input_update_controls
-    bsr.w   render_realtime_3d
+    jsr     render_realtime_3d
     jsr     hud_fps_tick
     bsr.w   wait_vbl
 
