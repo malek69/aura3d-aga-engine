@@ -66,8 +66,11 @@ vec_play_ipc_cutscene:
     bsr.w   af_play_eon_scene
 .no_vec:
 
+    ; Odczyt nowej obslugi klawiatury i myszy z silnika 3D
+    jsr     input_update_controls
     ; Plynny wjazd Letterbox (0 -> 16 px) + panel narratora
     bsr.w   cine_update_and_draw
+
     jsr     c2p_160x128_to_aga
     move.b  #1,swap_ready
 .wv:tst.b   swap_ready
@@ -83,7 +86,7 @@ vec_play_ipc_cutscene:
     beq.s   .cs_opt2
     cmp.b   #$45,d0                 ; ESC -> pominiecie
     beq.s   .cs_skip
-    btst    #6,$bfe001              ; LMB
+    btst    #6,$bfe001
     beq.s   .cs_skip
     btst    #7,$bfe001              ; Fire (Port 2 / THEA1200)
     beq.s   .cs_skip
