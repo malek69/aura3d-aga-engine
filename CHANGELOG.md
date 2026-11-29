@@ -1,3 +1,10 @@
+## v1.16.0 — Integracja Silnika Wektorowego & Narratora (`EngineIPCBlock` `VECT`) (2026-11-29)
+
+- **Moduł przerywników wektorowych (`engine/vec_cutscene_module.i`, `engine/engine_ipc.i`, `engine/eon_poly_player.i`, `engine/narrator_fx.i`):** bezszwowe wywoływanie intr i odpraw wektorowych z gry 3D przez 64-bajtowy blok `EngineIPCBlock` (`VECT`) ze współdzieleniem `chunky_buf`, płynnym wjazdem Letterboxa, ciągłością `.MOD` i zwrotem decyzji gracza (`` / ``).
+- **Generator fabuły z ziarna (`tools/story_seed_gen.py`):** proceduralne generowanie sektorów, frakcji i rozgałęzień dialogowych pod ziarno świata.
+
+---
+
 ## [v1.15.1] - 2026-11-28
 - **Synchronizacja z *Aether Falcon: Vanguard v0.3.0.0* (`engine/thea1200_hw.i`, `engine/flight_ctrl.i`):**
   - Pełna 8-bitowa rozdzielczość liczników myszy `$DFF00A` bez obcinania małych ruchów oraz akumulator ułamkowy precyzyjnego celowania.

@@ -1,3 +1,10 @@
+## v1.16.0 — Vector Cutscene & Narrator Integration (`EngineIPCBlock` `VECT`) (2026-11-29)
+
+- **Vector Cutscene Bridge (`engine/vec_cutscene_module.i`, `engine/engine_ipc.i`, `engine/eon_poly_player.i`, `engine/narrator_fx.i`):** seamless invocation of multi-color vector intros and briefings from the 3D engine via the 64-byte `EngineIPCBlock` (`VECT`) ABI with shared `chunky_buf`, smooth Letterbox transitions, continuous `.MOD` playback, and returned player choices (`` / ``).
+- **Seed-Driven Story Generator (`tools/story_seed_gen.py`):** procedural sector, faction, and branching dialogue generator driven by world seed.
+
+---
+
 ## [v1.15.1] - 2026-11-28
 - **Synced with *Aether Falcon: Vanguard v0.3.0.0* (`engine/thea1200_hw.i`, `engine/flight_ctrl.i`):**
   - Full 8-bit `$DFF00A` mouse counter precision without sub-pixel truncation and fractional aim accumulator.

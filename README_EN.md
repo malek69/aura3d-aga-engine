@@ -2,38 +2,38 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v1.15.1</h1>
+  <h1>AURA-3D AGA Engine v1.16.0</h1>
   <p><strong>Bare-metal 3D Software Engine for Commodore Amiga 1200 (M68020+ / AGA / 256 Colors)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.15.1/aura3d_demo_v2_AGA_THEA1200.lha">Download .LHA</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.15.1/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download FS-UAE .ZIP</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.15.1/aura3d_demo_v1.15.1_AGA.adf">Download .ADF</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.15.1/aura3d-aga-engine-v1.15.1-src.zip">Source .ZIP</a>
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v2_AGA_THEA1200.lha">Download .LHA</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download FS-UAE .ZIP</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v1.16.0_AGA.adf">Download .ADF</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d-aga-engine-v1.16.0-src.zip">Source .ZIP</a>
   </p>
 </div>
 
 ---
 
 
-## Target Platform (v1.15.1) & Other Hardware Support
+## Target Platform (v1.16.0) & Other Hardware Support
 
-Starting with **`v1.15.1`**, all new engine modules (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i`, and the 32-bit `FULL_RES` C2P pipeline) are developed **exclusively for the THEA1200 architecture (`MC68040 + Fast RAM + AGA`, full PAL `320×256`, 256 colors)**.
+Starting with **`v1.16.0`**, all new engine modules (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i`, and the 32-bit `FULL_RES` C2P pipeline) are developed **exclusively for the THEA1200 architecture (`MC68040 + Fast RAM + AGA`, full PAL `320×256`, 256 colors)**.
 
-- **Compatible setups for the full `v1.15.1` engine:**
+- **Compatible setups for the full `v1.16.0` engine:**
   - **THEA1200** console (native `--profile thea1200` build).
   - **Real Amiga 1200 / Amiga 4000 (AGA)** equipped with an **`MC68040` or `MC68060` accelerator** and **Fast RAM** (via `.LHA` / WHDLoad).
   - **Amiberry**, **FS-UAE**, and **WinUAE** configured as `A1200 + 68040/060 + Fast RAM + AGA`.
 - **What about other platforms:**
-  - **Stock Amiga 1200 (`68EC020` without Fast RAM):** limited strictly to the legacy `320×128` demo profile (`--profile standard`) without the `v1.15.1` expansion modules.
+  - **Stock Amiga 1200 (`68EC020` without Fast RAM):** limited strictly to the legacy `320×128` demo profile (`--profile standard`) without the `v1.16.0` expansion modules.
   - **Amiga 500 / 600 (`OCS/ECS`):** not supported (the engine requires the 256-color **AGA** chipset and an **M68020+ / M68040** CPU).
 
-## Downloads (v1.15.1 — Hardware Profiles)
+## Downloads (v1.16.0 — Hardware Profiles)
 
 Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
 ---|---|---|---
-**THEA1200 (`--profile thea1200`)** *(primary)* | **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Full `v1.15.1` Engine** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_THEA1200_FSUAE.zip)
-**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 with **MC68060** accelerator (`320×256 AGA`, `-m68060`, 50 Hz) | **Full `v1.15.1` Engine** (THEA1200 compatible + `060` superscalar path) | [.LHA](docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_060_FSUAE.zip)
-**Standard 020 (`--profile standard`)** *(legacy)* | Stock **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Legacy `F1–F8` demo scenes only (`v1.14.x`, excludes `v1.15.1` modules) | [.LHA](docs/Aura3D_AGA_020.lha) · [.ZIP](docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](docs/Aura3D_AGA_Demo.adf)
+**THEA1200 (`--profile thea1200`)** *(primary)* | **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Full `v1.16.0` Engine** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_THEA1200_FSUAE.zip)
+**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 with **MC68060** accelerator (`320×256 AGA`, `-m68060`, 50 Hz) | **Full `v1.16.0` Engine** (THEA1200 compatible + `060` superscalar path) | [.LHA](docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_060_FSUAE.zip)
+**Standard 020 (`--profile standard`)** *(legacy)* | Stock **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Legacy `F1–F8` demo scenes only (`v1.14.x`, excludes `v1.16.0` modules) | [.LHA](docs/Aura3D_AGA_020.lha) · [.ZIP](docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](docs/Aura3D_AGA_Demo.adf)
 
 
 ### Package Variants & Compatibility
@@ -61,7 +61,7 @@ Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
 
 ---
 
-## Engine Features (v1.15.1)
+## Engine Features (v1.16.0)
 
 - **8-Bitplane AGA Title Screen (`320x256`, 256 Colors):** converted from `.png` via `tools/png_to_aga.py` with streaming RLE decompression.
 - **Waving Water Surface & Planar Reflections (`M`):** perspective water scanlines with sinusoidal wave modulation and 16-bit Z-Buffer sorted reflections.
@@ -74,7 +74,7 @@ Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
 ---
 
 
-### Engine v1.15.1 Live Showcase (THEA1200 — 320×256 AGA)
+### Engine v1.16.0 Live Showcase (THEA1200 — 320×256 AGA)
 
 | <img src="docs/shot_v1150_1.png" width="240"> | <img src="docs/shot_v1150_2.png" width="240"> | <img src="docs/shot_v1150_3.png" width="240"> |
 |:---:|:---:|:---:|
@@ -117,6 +117,11 @@ Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
 | **`LMB` / `ESC`** | Exit cleanly back to AmigaOS / WHDLoad |
 
 ---
+
+## Vector Engine Integration (`amiga1200-vector-engine`)
+
+- **`engine/vec_cutscene_module.i` & `engine/engine_ipc.i`:** bidirectional inter-engine IPC bridge (`EngineIPCBlock` `VECT`, `64 B`) allowing the 3D engine to invoke multi-color vector cutscenes (`bsr.w vec_play_ipc_cutscene`) sharing `chunky_buf`, uninterrupted `.MOD` playback, and returning player choices (`` / `` in `IPC_CHOICE_OUT`).
+- **`tools/story_seed_gen.py`:** seed-driven procedural campaign, sector, enemy faction, and branching narrative generator.
 
 ## Engine Architecture & Modules (`engine/`)
 
