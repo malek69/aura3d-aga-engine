@@ -161,3 +161,23 @@ splash_pal_data:
 splash_bpl_rle:
     incbin  "splash_bpl.rle"
     section code,code
+
+    section code,code
+    include "vec_cutscene_module.i"
+
+    even
+aura_vec_ipc_ctx:
+    dc.l    IPC_MAGIC_ID
+    dc.w    IPC_MODE_COLOR
+    dc.w    IPC_F_KEEP_AUDIO+IPC_F_ALLOW_SKIP
+    dc.l    fluke_frame_table
+    dc.w    150
+    dc.l    fluke_pal256
+    dc.l    0
+    dc.w    1
+    dc.l    cue_table
+    dc.l    cue_texts
+    dc.l    1200
+    dc.l    0
+    ds.b    24
+    include "cutscene_export.i"
