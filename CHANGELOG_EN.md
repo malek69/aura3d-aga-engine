@@ -1,3 +1,11 @@
+## v1.16.1 — Z-Near Guard (`$ffff`) & Guard-Band Screen Cull (`engine/aura3d_v2.i`) (2026-12-01)
+
+- **Camera-Space Z-Near Guard (`transform_and_project_verts`):** vertices behind or too close to the near plane (`Z < 20`) are tagged with `$ffff` instead of projecting with near-zero/negative depth, eliminating projection overflows and full-screen rasterizer glitches during close flybys of large 3D meshes.
+- **Guard-Band Screen Cull in `draw_mesh_v2`:** immediate culling of triangles containing `$ffff` vertices or exceeding safe screen guard-band bounds (`-480..800`), while preserving the `lsl.w #4` 16-bit Z-Buffer scale required by water (`ground_grid.i`), planar shadows (`planar_shadow.i`), and reflections (`mirror_reflect.i`).
+- **Release Packages (THEA1200 / MC68060 / Standard 020):** rebuilt `.lha`, `_FSUAE.zip`, `.adf`, and `v1.16.1` source archive.
+
+---
+
 ## v1.16.0 — Vector Cutscene & Narrator Integration (`EngineIPCBlock` `VECT`) (2026-11-29)
 
 - **Vector Cutscene Bridge (`engine/vec_cutscene_module.i`, `engine/engine_ipc.i`, `engine/eon_poly_player.i`, `engine/narrator_fx.i`):** seamless invocation of multi-color vector intros and briefings from the 3D engine via the 64-byte `EngineIPCBlock` (`VECT`) ABI with shared `chunky_buf`, smooth Letterbox transitions, continuous `.MOD` playback, and returned player choices (`` / ``).

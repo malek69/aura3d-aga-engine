@@ -1,3 +1,11 @@
+## v1.16.1 — Zabezpieczenie Z-Near (`$ffff`) & Guard-Band Screen Cull (`engine/aura3d_v2.i`) (2026-12-01)
+
+- **Przycinanie Z-Near w przestrzeni kamery (`transform_and_project_verts`):** wierzchołki znajdujące się za lub zbyt blisko płaszczyzny kamery (`Z < 20`) otrzymują znacznik `$ffff` zamiast rzutowania z ujemnym/zerowym `Z`, co całkowicie eliminuje przepełnienia dzielenia i glitche rasteryzera podczas bliskich przelotów obok dużych brył 3D.
+- **Guard-Band Screen Cull w `draw_mesh_v2`:** natychmiastowe odrzucanie trójkątów ze znacznikiem `$ffff` oraz poza bezpiecznym zakresem współrzędnych ekranowych (`-480..800`), przy pełnym zachowaniu 16-bitowej skali głębi Z-Buffera (`lsl.w #4`) zgodnej z modułami wody (`ground_grid.i`), cieni (`planar_shadow.i`) i odbić (`mirror_reflect.i`).
+- **Paczki wydaniowe THEA1200 / MC68060 / Standard 020:** przebudowane archiwa `.lha`, `_FSUAE.zip`, `.adf` oraz archiwum źródeł `v1.16.1`.
+
+---
+
 ## v1.16.0 — Integracja Silnika Wektorowego & Narratora (`EngineIPCBlock` `VECT`) (2026-11-29)
 
 - **Moduł przerywników wektorowych (`engine/vec_cutscene_module.i`, `engine/engine_ipc.i`, `engine/eon_poly_player.i`, `engine/narrator_fx.i`):** bezszwowe wywoływanie intr i odpraw wektorowych z gry 3D przez 64-bajtowy blok `EngineIPCBlock` (`VECT`) ze współdzieleniem `chunky_buf`, płynnym wjazdem Letterboxa, ciągłością `.MOD` i zwrotem decyzji gracza (`` / ``).

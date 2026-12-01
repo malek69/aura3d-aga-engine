@@ -2,38 +2,38 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v1.16.0</h1>
+  <h1>AURA-3D AGA Engine v1.16.1</h1>
   <p><strong>Bare-metalowy silnik graficzny 3D dla Commodore Amiga 1200 (M68020+ / AGA / 256 Colors)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz .LHA</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz FS-UAE .ZIP</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d_demo_v1.16.0_AGA.adf">Pobierz .ADF</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.0/aura3d-aga-engine-v1.16.0-src.zip">Zrodla .ZIP</a> &bull; <a href="CHANGELOG.md">Changelog</a>
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz .LHA</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz FS-UAE .ZIP</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v1.16.1_AGA.adf">Pobierz .ADF</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d-aga-engine-v1.16.1-src.zip">Zrodla .ZIP</a> &bull; <a href="CHANGELOG.md">Changelog</a>
   </p>
 </div>
 
 ---
 
 
-## Platforma docelowa v1.16.0 i wsparcie dla innych systemów
+## Platforma docelowa v1.16.1 i wsparcie dla innych systemów
 
-Od wersji **`v1.16.0`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, pełny PAL `320×256`, 256 kolorów)**.
+Od wersji **`v1.16.1`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, pełny PAL `320×256`, 256 kolorów)**.
 
-- **Kompatybilne konfiguracje dla pełnego silnika `v1.16.0`:**
+- **Kompatybilne konfiguracje dla pełnego silnika `v1.16.1`:**
   - Konsola **THEA1200** (natywny profil `--profile thea1200`).
   - Prawdziwa **Amiga 1200 / Amiga 4000 (AGA)** wyposażona w kartę turbo **`MC68040` lub `MC68060`** oraz pamięć **Fast RAM** (paczki `.LHA` / WHDLoad).
   - **Amiberry**, **FS-UAE** oraz **WinUAE** skonfigurowane jako `A1200 + 68040/060 + Fast RAM + AGA`.
 - **Co z pozostałymi platformami:**
-  - **Bazowa Amiga 1200 (`68EC020` bez Fast RAM):** obsługuje wyłącznie starszy, okrojony tryb demonstracyjny `320×128` (`--profile standard`) bez nowych modułów `v1.16.0`.
+  - **Bazowa Amiga 1200 (`68EC020` bez Fast RAM):** obsługuje wyłącznie starszy, okrojony tryb demonstracyjny `320×128` (`--profile standard`) bez nowych modułów `v1.16.1`.
   - **Amiga 500 / 600 (`OCS/ECS`):** brak wsparcia (silnik wymaga 256-kolorowego chipsetu **AGA** oraz procesora **M68020+ / M68040**).
 
-## Pobieranie (v1.16.0 — Konfiguracje Sprzętowe)
+## Pobieranie (v1.16.1 — Konfiguracje Sprzętowe)
 
 Profil (`--profile`) | Platforma docelowa | Zakres silnika | Paczki do pobrania
 ---|---|---|---
-**THEA1200 (`--profile thea1200`)** *(główny)* | Konsola **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Pełny silnik `v1.16.0`** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_THEA1200_FSUAE.zip)
-**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 z kartą **MC68060** (`320×256 AGA`, `-m68060`, 50 Hz) | **Pełny silnik `v1.16.0`** (zgodny z THEA1200 + tryb superskalarny `060`) | [.LHA](docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_060_FSUAE.zip)
-**Standard 020 (`--profile standard`)** *(legacy)* | Bazowa **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Tylko starsze sceny demo `F1–F8` (`v1.14.x`, bez modułów `v1.16.0`) | [.LHA](docs/Aura3D_AGA_020.lha) · [.ZIP](docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](docs/Aura3D_AGA_Demo.adf)
+**THEA1200 (`--profile thea1200`)** *(główny)* | Konsola **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Pełny silnik `v1.16.1`** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_THEA1200_FSUAE.zip)
+**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 z kartą **MC68060** (`320×256 AGA`, `-m68060`, 50 Hz) | **Pełny silnik `v1.16.1`** (zgodny z THEA1200 + tryb superskalarny `060`) | [.LHA](docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_060_FSUAE.zip)
+**Standard 020 (`--profile standard`)** *(legacy)* | Bazowa **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Tylko starsze sceny demo `F1–F8` (`v1.14.x`, bez modułów `v1.16.1`) | [.LHA](docs/Aura3D_AGA_020.lha) · [.ZIP](docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](docs/Aura3D_AGA_Demo.adf)
 
 
 ### Warianty Paczek i Kompatybilność
@@ -61,9 +61,9 @@ Profil (`--profile`) | Platforma docelowa | Zakres silnika | Paczki do pobrania
 
 ---
 
-## Co mamy w wersji v1.16.0
+## Co mamy w wersji v1.16.1
 
-- **Pakiet MC68040 / THEA1200 (`v1.16.0`):** przyrostowy silnik terenu 360° (`engine/voxel_space.i` z `vx_row_lut`, `cam_pitch` i odbiciami wody), moduł filmowo-narracyjny (`engine/cinematic_fx.i` — pasy letterbox, animowany portret i dialogi), warstwa sprzętowa THEA1200 (`engine/thea1200_hw.i` — 24-bitowy fader/oświetlenie AGA, hot-swap myszy `$DFF00A` i pada `$DFF016`), kontroler lotu 360° (`engine/flight_ctrl.i`) oraz 32-bitowy C2P dla `FULL_RES` (`engine/c2p_chunky.i`).
+- **Pakiet MC68040 / THEA1200 (`v1.16.1`):** przyrostowy silnik terenu 360° (`engine/voxel_space.i` z `vx_row_lut`, `cam_pitch` i odbiciami wody), moduł filmowo-narracyjny (`engine/cinematic_fx.i` — pasy letterbox, animowany portret i dialogi), warstwa sprzętowa THEA1200 (`engine/thea1200_hw.i` — 24-bitowy fader/oświetlenie AGA, hot-swap myszy `$DFF00A` i pada `$DFF016`), kontroler lotu 360° (`engine/flight_ctrl.i`) oraz 32-bitowy C2P dla `FULL_RES` (`engine/c2p_chunky.i`).
 
 - **Silnik Terenu Wokselowego 3D i Chmur Wolumetrycznych (`engine/voxel_space.i`):** raycaster *Voxel Space* (Y-buffer horyzontu) przeniesiony z *Aether Falcon: Vanguard* z 3 biomami terenu oraz 16 wielowarstwowymi formacjami chmur 3D.
 - **Natywna obsługa MC68060 w WHDLoad Slave (`engine/whdload_slave.s`):** flaga `$0026`, **7.5 MB Fast RAM** (`$00780000`) oraz 32-bitowy rejestr **`CACR = $A0808000`** (*Superscalar*, *Branch Target Cache*, *Instruction/Data Cache*).
@@ -78,7 +78,7 @@ Profil (`--profile`) | Platforma docelowa | Zakres silnika | Paczki do pobrania
 ---
 
 
-### Demo Silnika v1.16.0 w Akcji (THEA1200 — 320×256 AGA)
+### Demo Silnika v1.16.1 w Akcji (THEA1200 — 320×256 AGA)
 
 | <img src="docs/shot_v1150_1.png" width="240"> | <img src="docs/shot_v1150_2.png" width="240"> | <img src="docs/shot_v1150_3.png" width="240"> |
 |:---:|:---:|:---:|
