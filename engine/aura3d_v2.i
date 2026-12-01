@@ -238,9 +238,12 @@ transform_and_project_verts:
     move.l  (sp)+,d4
 .cam_done:
 
-    cmp.w   #12,d2
+    cmp.w   #20,d2
     bge.s   .z_clip_ok
-    move.w  #12,d2
+    clr.l   (a1)+                   ; sx = 0, sy = 0
+    move.w  #$ffff,(a1)+            ; sz = -1 (znacznik Z-near cull)
+    dbf     d7,.tp_lp
+    bra.w   .tp_done
 .z_clip_ok:
     move.w  d2,-(sp)                ; zapisz sz (glebokosc Z do Z-Buffera)
     cmp.w   #2048,d2
@@ -309,6 +312,27 @@ draw_mesh_v2:
     lea     (a1,d0.w),a3            ; v0 (sx, sy, sz)
     lea     (a1,d1.w),a4            ; v1
     lea     (a1,d2.w),a5            ; v2
+
+    move.w  4(a3),d0
+    or.w    4(a4),d0
+    or.w    4(a5),d0
+    bmi.w   .dm_skip_tri
+
+    move.w  (a3),d0
+    cmp.w   #-480,d0
+    blt.w   .dm_skip_tri
+    cmp.w   #800,d0
+    bgt.w   .dm_skip_tri
+    move.w  (a4),d0
+    cmp.w   #-480,d0
+    blt.w   .dm_skip_tri
+    cmp.w   #800,d0
+    bgt.w   .dm_skip_tri
+    move.w  (a5),d0
+    cmp.w   #-480,d0
+    blt.w   .dm_skip_tri
+    cmp.w   #800,d0
+    bgt.w   .dm_skip_tri
 
     ; Backface culling + pole 2D: cross = (x1-x0)*(y2-y0) - (y1-y0)*(x2-x0)
     move.w  (a4),d0
