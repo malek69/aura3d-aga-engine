@@ -31,9 +31,9 @@ Starting with **`v1.16.1`**, all new engine modules (`voxel_space.i`, `cinematic
 
 Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
 ---|---|---|---
-**THEA1200 (`--profile thea1200`)** *(primary)* | **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Full `v1.16.1` Engine** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_THEA1200_FSUAE.zip)
-**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 with **MC68060** accelerator (`320×256 AGA`, `-m68060`, 50 Hz) | **Full `v1.16.1` Engine** (THEA1200 compatible + `060` superscalar path) | [.LHA](docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](docs/Aura3D_AGA_060_FSUAE.zip)
-**Standard 020 (`--profile standard`)** *(legacy)* | Stock **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Legacy `F1–F8` demo scenes only (`v1.14.x`, excludes `v1.16.1` modules) | [.LHA](docs/Aura3D_AGA_020.lha) · [.ZIP](docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](docs/Aura3D_AGA_Demo.adf)
+**THEA1200 (`--profile thea1200`)** *(primary)* | **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (`320×256 AGA`) | **Full `v1.16.1` Engine** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200_FSUAE.zip)
+**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 with **MC68060** accelerator (`320×256 AGA`, `-m68060`, 50 Hz) | **Full `v1.16.1` Engine** (THEA1200 compatible + `060` superscalar path) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_060_FSUAE.zip)
+**Standard 020 (`--profile standard`)** *(legacy)* | Stock **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Legacy `F1–F8` demo scenes only (`v1.14.x`, excludes `v1.16.1` modules) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_020.lha) · [.ZIP](https://github.com/raw/main/docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](https://github.com/raw/main/docs/Aura3D_AGA_Demo.adf)
 
 
 ### Package Variants & Compatibility
