@@ -1,9 +1,21 @@
+![Logo](docs/logo_v2.png)
+
+<p align="right"><a href="CHANGELOG.md">Polski</a> | <strong>English</strong> | <a href="README_EN.md">README</a></p>
+
+# Changelog — AURA-3D AGA Engine
+
 ## v2.0.0 — Native 3D AGA Engine: 640×480 Non-Interlaced (256 Colors), 16-bit Z-Buffer & HAL/IPC Unification (2026-12-10)
 
 - **Native `640×480 Non-Interlaced AGA` (256 colors):** Upgraded `--profile thea1200` to full `640×480` (`307,200 B` Chunky + `614,400 B` 16-bit Z-Buffer, `2 MB ExpMem` in WHDLoad Slave) using `intuition.library` (`OpenScreenTagList` + `AllocScreenBuffer`) without locking AmigaDOS.
 - **Full HAL & IPC v2.0 Unification with `amiga1200-vector-engine`:** Shares 7 modular core files (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
 - **New 4-Act Engine Showcase (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Titanium-gold Trefoil Knot 3D (672 tris), *Aether Falcon 3D* starfighter, Reactor Ring with Z-buffered orbiting energy cores, and 128 Z-tested 3D stars.
 - **MC68040 Fixes & Cleanup:** Fixed register `d4` (`ul`) clobbering in `draw_uv_gouraud_z_tri`, expanded `v2_g_edge_buf` to `480×40` bytes (`19,200 B`), preserved zero `d0` in `clear_chunky`, and cleaned up legacy `tools/` scripts.
+
+
+
+| 1. Titanium-Gold Trefoil Knot 3D | 2. *Aether Falcon 3D* Starfighter | 3. Reactor Ring + 2 Orbiting Cores | 4. Trefoil Knot + Orbiting Cores |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/v2_showcase_1.png" width="180"> | <img src="docs/v2_showcase_2.png" width="180"> | <img src="docs/v2_showcase_3.png" width="180"> | <img src="docs/v2_showcase_4.png" width="180"> |
 
 ---
 

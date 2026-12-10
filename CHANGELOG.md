@@ -1,9 +1,21 @@
+![Logo](docs/logo_v2.png)
+
+<p align="right"><strong>Polski</strong> | <a href="CHANGELOG_EN.md">English</a> | <a href="README.md">README</a></p>
+
+# Historia Zmian — AURA-3D AGA Engine
+
 ## v2.0.0 — Natywny Silnik 3D AGA: 640×480 Non-Interlaced (256 Kolorów), 16-bit Z-Buffer & Unifikacja HAL/IPC (2026-12-10)
 
 - **Natywna rozdzielczość `640×480 Non-Interlaced AGA` (256 kolorów):** Przejście głównego profilu `--profile thea1200` na pełny ekran `640×480` (`307 200 B` Chunky + `614 400 B` 16-bit Z-Buffer, `2 MB ExpMem` w WHDLoad Slave) otwierany systemowo przez `intuition.library` (`OpenScreenTagList` + `AllocScreenBuffer`) bez blokowania AmigaDOS.
 - **Pełna unifikacja warstwy HAL & IPC (`v2.0.0`) z `amiga1200-vector-engine`:** Współdzielenie 7 hermetycznych modułów rdzenia (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
 - **Nowy 4-aktowy pokaz silnika (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Tytanowo-złoty Węzeł Trefoil 3D (672 trójkąty), myśliwiec *Aether Falcon 3D*, Pierścień Reaktora z dwoma orbitującymi rdzeniami energetycznymi w Z-Buforze oraz pole 128 gwiazd 3D z testem głębi Z.
 - **Poprawki i optymalizacje MC68040:** Naprawiono nadpisywanie rejestru `d4` (`ul`) w `draw_uv_gouraud_z_tri`, powiększono `v2_g_edge_buf` do `480×40` bajtów (`19 200 B`), zachowano rejestr `d0 = 0` w `clear_chunky` oraz uporządkowano katalog `tools/`.
+
+
+
+| 1. Tytanowo-Złoty Węzeł Trefoil 3D | 2. Myśliwiec *Aether Falcon 3D* | 3. Pierścień Reaktora + 2 Rdzenie | 4. Węzeł Trefoil + Orbitujące Rdzenie |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/v2_showcase_1.png" width="180"> | <img src="docs/v2_showcase_2.png" width="180"> | <img src="docs/v2_showcase_3.png" width="180"> | <img src="docs/v2_showcase_4.png" width="180"> |
 
 ---
 
