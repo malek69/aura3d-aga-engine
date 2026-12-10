@@ -15,6 +15,12 @@
 ---
 
 
+## Pokaz Technologiczny v2.0.0 (`640×480 Non-Interlaced AGA`)
+
+| 1. Tytanowo-Złoty Węzeł Trefoil 3D | 2. Myśliwiec *Aether Falcon 3D* | 3. Pierścień Reaktora + Rdzenie (Z-Buffer) | 4. 128 Gwiazd 3D & Test Głębi Z |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/v2_showcase_1.png" width="210"> | <img src="docs/v2_showcase_2.png" width="210"> | <img src="docs/v2_showcase_3.png" width="210"> | <img src="docs/v2_showcase_4.png" width="210"> |
+
 ## Platforma docelowa v1.16.1 i wsparcie dla innych systemów
 
 Od wersji **`v1.16.1`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, natywny **`640×480 Non-Interlaced AGA`**, 256 kolorów)**.

@@ -1096,7 +1096,8 @@ vec_draw_3d_debris:
         asl.l   #8,d0
         divs.w  d2,d0
         add.w   d0,d0
-        add.w   #320,d0  move.w  d0,d4                   ; sx srodka odlamka
+        add.w   #320,d0
+        move.w  d0,d4                   ; sx srodka odlamka
 
         rol.w   #3,d6
         move.w  d6,d1
