@@ -17,7 +17,7 @@
 
 **Native AGA `640×480` Non-Interlaced (8 bitplanes = 256 colors)** • **System-friendly HAL (`OpenScreenTagList` + `AllocScreenBuffer`) without locking AmigaDOS** • **16-bit Z-Buffer (`614,400 B`)** • **64×64 UV Texture Mapping + Environment Mapping** • **128 Z-tested 3D Stars** • **4-Channel ProTracker `.MOD` Audio (50 Hz VBL)**
 
-| 1. Titanium-Gold Trefoil Knot 3D | 2. *Aether Falcon 3D* Starfighter | 3. Reactor Ring + Orbiting Cores (Z-Buffer) | 4. 128 3D Stars & Z-Depth Occlusion |
+| 1. Titanium-Gold Trefoil Knot 3D | 2. *Aether Falcon 3D* Starfighter | 3. Reactor Ring + 2 Orbiting Cores | 4. Trefoil Knot + Orbiting Cores (Z-Buffer) |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/v2_showcase_1.png" width="210"> | <img src="docs/v2_showcase_2.png" width="210"> | <img src="docs/v2_showcase_3.png" width="210"> | <img src="docs/v2_showcase_4.png" width="210"> |
 
