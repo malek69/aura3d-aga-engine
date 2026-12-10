@@ -5,8 +5,8 @@
   <h1>AURA-3D AGA Engine v2.0.0</h1>
   <p><strong>Bare-metalowy silnik graficzny 3D dla Commodore Amiga 1200 (M68020+ / AGA / 256 Colors)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v2.0.0/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz .LHA</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v2.0.0/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz FS-UAE .ZIP</a> &bull;
+    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200.lha">Pobierz .LHA</a> &bull;
+    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz FS-UAE .ZIP</a> &bull;
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v1.16.1_AGA.adf">Pobierz .ADF</a> &bull;
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d-aga-engine-v1.16.1-src.zip">Zrodla .ZIP</a> &bull; <a href="CHANGELOG.md">Changelog</a>
   </p>
@@ -23,7 +23,7 @@
 
 ## Platforma docelowa v1.16.1 i wsparcie dla innych systemów
 
-Od wersji **`v1.16.1`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, natywny **`640×480 Non-Interlaced AGA`**, 256 kolorów)**.
+Od wersji **`v1.16.1`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, natywny `640×480 Non-Interlaced AGA`, 256 kolorów)**.
 
 - **Kompatybilne konfiguracje dla pełnego silnika `v1.16.1`:**
   - Konsola **THEA1200** (natywny profil `--profile thea1200`).

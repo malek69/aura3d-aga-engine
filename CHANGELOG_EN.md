@@ -1,3 +1,12 @@
+## v2.0.0 — Native 3D AGA Engine: 640×480 Non-Interlaced (256 Colors), 16-bit Z-Buffer & HAL/IPC Unification (2026-12-10)
+
+- **Native `640×480 Non-Interlaced AGA` (256 colors):** Upgraded `--profile thea1200` to full `640×480` (`307,200 B` Chunky + `614,400 B` 16-bit Z-Buffer, `2 MB ExpMem` in WHDLoad Slave) using `intuition.library` (`OpenScreenTagList` + `AllocScreenBuffer`) without locking AmigaDOS.
+- **Full HAL & IPC v2.0 Unification with `amiga1200-vector-engine`:** Shares 7 modular core files (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
+- **New 4-Act Engine Showcase (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Titanium-gold Trefoil Knot 3D (672 tris), *Aether Falcon 3D* starfighter, Reactor Ring with Z-buffered orbiting energy cores, and 128 Z-tested 3D stars.
+- **MC68040 Fixes & Cleanup:** Fixed register `d4` (`ul`) clobbering in `draw_uv_gouraud_z_tri`, expanded `v2_g_edge_buf` to `480×40` bytes (`19,200 B`), preserved zero `d0` in `clear_chunky`, and cleaned up legacy `tools/` scripts.
+
+---
+
 ## v1.16.1 — Z-Near Guard (`$ffff`) & Guard-Band Screen Cull (`engine/aura3d_v2.i`) (2026-12-01)
 
 - **Camera-Space Z-Near Guard (`transform_and_project_verts`):** vertices behind or too close to the near plane (`Z < 20`) are tagged with `$ffff` instead of projecting with near-zero/negative depth, eliminating projection overflows and full-screen rasterizer glitches during close flybys of large 3D meshes.

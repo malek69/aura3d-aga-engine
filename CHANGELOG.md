@@ -1,3 +1,12 @@
+## v2.0.0 — Natywny Silnik 3D AGA: 640×480 Non-Interlaced (256 Kolorów), 16-bit Z-Buffer & Unifikacja HAL/IPC (2026-12-10)
+
+- **Natywna rozdzielczość `640×480 Non-Interlaced AGA` (256 kolorów):** Przejście głównego profilu `--profile thea1200` na pełny ekran `640×480` (`307 200 B` Chunky + `614 400 B` 16-bit Z-Buffer, `2 MB ExpMem` w WHDLoad Slave) otwierany systemowo przez `intuition.library` (`OpenScreenTagList` + `AllocScreenBuffer`) bez blokowania AmigaDOS.
+- **Pełna unifikacja warstwy HAL & IPC (`v2.0.0`) z `amiga1200-vector-engine`:** Współdzielenie 7 hermetycznych modułów rdzenia (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
+- **Nowy 4-aktowy pokaz silnika (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Tytanowo-złoty Węzeł Trefoil 3D (672 trójkąty), myśliwiec *Aether Falcon 3D*, Pierścień Reaktora z dwoma orbitującymi rdzeniami energetycznymi w Z-Buforze oraz pole 128 gwiazd 3D z testem głębi Z.
+- **Poprawki i optymalizacje MC68040:** Naprawiono nadpisywanie rejestru `d4` (`ul`) w `draw_uv_gouraud_z_tri`, powiększono `v2_g_edge_buf` do `480×40` bajtów (`19 200 B`), zachowano rejestr `d0 = 0` w `clear_chunky` oraz uporządkowano katalog `tools/`.
+
+---
+
 ## v1.16.1 — Zabezpieczenie Z-Near (`$ffff`) & Guard-Band Screen Cull (`engine/aura3d_v2.i`) (2026-12-01)
 
 - **Przycinanie Z-Near w przestrzeni kamery (`transform_and_project_verts`):** wierzchołki znajdujące się za lub zbyt blisko płaszczyzny kamery (`Z < 20`) otrzymują znacznik `$ffff` zamiast rzutowania z ujemnym/zerowym `Z`, co całkowicie eliminuje przepełnienia dzielenia i glitche rasteryzera podczas bliskich przelotów obok dużych brył 3D.
