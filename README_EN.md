@@ -1,154 +1,164 @@
-<p align="right"><a href="README.md">Polski</a> | <strong>English</strong> | <a href="CHANGELOG_EN.md">Changelog</a></p>
+<p align="right"><strong>Polski</strong> | <a href="README_EN.md">English</a> | <a href="CHANGELOG.md">Changelog</a></p>
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
   <h1>AURA-3D AGA Engine v2.0.0</h1>
-  <p><strong>Bare-metal 3D Software Engine for Commodore Amiga 1200 (M68020+ / AGA / 256 Colors)</strong></p>
+  <p><strong>Bare-metalowy silnik graficzny 3D dla Commodore Amiga 1200 (M68020+ / AGA / 256 Colors)</strong></p>
   <p>
-    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200.lha">Download .LHA</a> &bull;
-    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download FS-UAE .ZIP</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v1.16.1_AGA.adf">Download .ADF</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d-aga-engine-v1.16.1-src.zip">Source .ZIP</a>
+    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200.lha">Pobierz .LHA</a> &bull;
+    <a href="https://https://github.comaura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz FS-UAE .ZIP</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d_demo_v1.16.1_AGA.adf">Pobierz .ADF</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/download/v1.16.1/aura3d-aga-engine-v1.16.1-src.zip">Zrodla .ZIP</a> &bull; <a href="CHANGELOG.md">Changelog</a>
   </p>
 </div>
 
 ---
 
 
-## Target Platform (v1.16.1) & Other Hardware Support
+## Pokaz Technologiczny v2.0.0 (`640×480 Non-Interlaced AGA`)
 
-Starting with **`v1.16.1`**, all new engine modules (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i`, and the 32-bit `FULL_RES` C2P pipeline) are developed **exclusively for the THEA1200 architecture (`MC68040 + Fast RAM + AGA`, full PAL `320×256`, 256 colors)**.
+| 1. Tytanowo-Złoty Węzeł Trefoil 3D | 2. Myśliwiec *Aether Falcon 3D* | 3. Pierścień Reaktora + Rdzenie (Z-Buffer) | 4. 128 Gwiazd 3D & Test Głębi Z |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/v2_showcase_1.png" width="210"> | <img src="docs/v2_showcase_2.png" width="210"> | <img src="docs/v2_showcase_3.png" width="210"> | <img src="docs/v2_showcase_4.png" width="210"> |
 
-- **Compatible setups for the full `v1.16.1` engine:**
-  - **THEA1200** console (native `--profile thea1200` build).
-  - **Real Amiga 1200 / Amiga 4000 (AGA)** equipped with an **`MC68040` or `MC68060` accelerator** and **Fast RAM** (via `.LHA` / WHDLoad).
-  - **Amiberry**, **FS-UAE**, and **WinUAE** configured as `A1200 + 68040/060 + Fast RAM + AGA`.
-- **What about other platforms:**
-  - **Stock Amiga 1200 (`68EC020` without Fast RAM):** limited strictly to the legacy `320×128` demo profile (`--profile standard`) without the `v1.16.1` expansion modules.
-  - **Amiga 500 / 600 (`OCS/ECS`):** not supported (the engine requires the 256-color **AGA** chipset and an **M68020+ / M68040** CPU).
+## Platforma docelowa v1.16.1 i wsparcie dla innych systemów
 
-## Downloads (v1.16.1 — Hardware Profiles)
+Od wersji **`v1.16.1`** nowe moduły silnika (`voxel_space.i`, `cinematic_fx.i`, `thea1200_hw.i`, `flight_ctrl.i` oraz 32-bitowy potok `FULL_RES` C2P) są rozwijane **wyłącznie pod architekturę THEA1200 (`MC68040 + Fast RAM + AGA`, natywny `640×480 Non-Interlaced AGA`, 256 kolorów)**.
 
-Profile (`--profile`) | Target Hardware | Engine Feature Set | Packages
+- **Kompatybilne konfiguracje dla pełnego silnika `v1.16.1`:**
+  - Konsola **THEA1200** (natywny profil `--profile thea1200`).
+  - Prawdziwa **Amiga 1200 / Amiga 4000 (AGA)** wyposażona w kartę turbo **`MC68040` lub `MC68060`** oraz pamięć **Fast RAM** (paczki `.LHA` / WHDLoad).
+  - **Amiberry**, **FS-UAE** oraz **WinUAE** skonfigurowane jako `A1200 + 68040/060 + Fast RAM + AGA`.
+- **Co z pozostałymi platformami:**
+  - **Bazowa Amiga 1200 (`68EC020` bez Fast RAM):** obsługuje wyłącznie starszy, okrojony tryb demonstracyjny `320×128` (`--profile standard`) bez nowych modułów `v1.16.1`.
+  - **Amiga 500 / 600 (`OCS/ECS`):** brak wsparcia (silnik wymaga 256-kolorowego chipsetu **AGA** oraz procesora **M68020+ / M68040**).
+
+## Pobieranie (v1.16.1 — Konfiguracje Sprzętowe)
+
+Profil (`--profile`) | Platforma docelowa | Zakres silnika | Paczki do pobrania
 ---|---|---|---
-**THEA1200 (`--profile thea1200`)** *(primary)* | **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (**`640×480 Non-Interlaced AGA`**) | **Full `v1.16.1` Engine** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200_FSUAE.zip)
-**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 with **MC68060** accelerator (**`640×480 Non-Interlaced AGA`**, `-m68060`, 50 Hz) | **Full `v1.16.1` Engine** (THEA1200 compatible + `060` superscalar path) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_060_FSUAE.zip)
-**Standard 020 (`--profile standard`)** *(legacy)* | Stock **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Legacy `F1–F8` demo scenes only (`v1.14.x`, excludes `v1.16.1` modules) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_020.lha) · [.ZIP](https://github.com/raw/main/docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](https://github.com/raw/main/docs/Aura3D_AGA_Demo.adf)
+**THEA1200 (`--profile thea1200`)** *(główny)* | Konsola **THEA1200**, **A1200/A4000 + 68040**, **Amiberry**, **FS-UAE** (**`640×480 Non-Interlaced AGA`**) | **Pełny silnik `v1.16.1`** (Voxel Space 3D, Gouraud, Cinematics, 32-bit C2P) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_THEA1200_FSUAE.zip)
+**Turbo MC68060 (`--profile 060`)** | Amiga 1200/4000 z kartą **MC68060** (**`640×480 Non-Interlaced AGA`**, `-m68060`, 50 Hz) | **Pełny silnik `v1.16.1`** (zgodny z THEA1200 + tryb superskalarny `060`) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_060.lha) · [.ZIP (FS-UAE/WinUAE)](https://github.com/raw/main/docs/Aura3D_AGA_060_FSUAE.zip)
+**Standard 020 (`--profile standard`)** *(legacy)* | Bazowa **Amiga 1200 (`68EC020`)**, **RetroArch** (`320×128`) | Tylko starsze sceny demo `F1–F8` (`v1.14.x`, bez modułów `v1.16.1`) | [.LHA](https://github.com/raw/main/docs/Aura3D_AGA_020.lha) · [.ZIP](https://github.com/raw/main/docs/Aura3D_AGA_020_FSUAE.zip) · [.ADF](https://github.com/raw/main/docs/Aura3D_AGA_Demo.adf)
 
 
-### Package Variants & Compatibility
+### Warianty Paczek i Kompatybilność
 - **`.lha` (WHDLoad + zapasowy `S/startup-sequence`):** działa od strzała w **RetroArch (`PUAE`)**, **Amiberry** (nawet bez pliku `C:WHDLoad`), **THEA1200** oraz na prawdziwej **Amidze 1200**.
 - **`_FSUAE.zip`:** gotowy dysk twardy `DH0:` z auto-bootem dla **FS-UAE** i **WinUAE**.
 
 ---
 
-## Gallery (8 Stages on the Real AGA Pipeline)
+## Galeria (8 Etapow na Prawdziwym Potoku AGA)
 
 <table>
   <tr>
-    <td align="center"><img src="docs/shot_v1144_1.png" width="240" /><br/><sub><b>1. AGA Title Screen</b> (8-Bitplane RLE)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_2.png" width="240" /><br/><sub><b>2. 3D Vertex Morphing</b> (1008 Triangles)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_3.png" width="240" /><br/><sub><b>3. 3D Shuttle + Lens Flare</b> (576 Tris)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_4.png" width="240" /><br/><sub><b>4. Planetary System</b> (1008-Tri Chrome + UV)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_1.png" width="240" /><br/><sub><b>1. Plansza Startowa AGA</b> (8-bitplan RLE)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_2.png" width="240" /><br/><sub><b>2. Vertex Morphing</b> (1008 trojkatow)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_3.png" width="240" /><br/><sub><b>3. Wahadlowiec + Flara 3D</b> (576 tris)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_4.png" width="240" /><br/><sub><b>4. System Planetarny</b> (1008-tri Chrom)</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/shot_v1144_5.png" width="240" /><br/><sub><b>5. Torus Flythrough</b> (6DOF Camera)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_6.png" width="240" /><br/><sub><b>6. Wavefront .OBJ Suzanne</b> (968 Triangles)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_7.png" width="240" /><br/><sub><b>7. 3D Heightmap Terrain</b> (Point Light + Z-Fog)</sub></td>
-    <td align="center"><img src="docs/shot_v1144_8.png" width="240" /><br/><sub><b>8. 3D Finale &amp; Orbit</b> (Vector Character)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_5.png" width="240" /><br/><sub><b>5. Przelot przez Torus</b> (Kamera 6DOF)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_6.png" width="240" /><br/><sub><b>6. Model .OBJ Suzanne</b> (968 trojkatow)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_7.png" width="240" /><br/><sub><b>7. Teren 3D Heightmap</b> (Kanion + Woda)</sub></td>
+    <td align="center"><img src="docs/shot_v1144_8.png" width="240" /><br/><sub><b>8. Final 3D &amp; Orbita</b> (Postac Wektorowa)</sub></td>
   </tr>
 </table>
 
 ---
 
-## Engine Features (v1.16.1)
+## Co mamy w wersji v1.16.1
 
-- **8-Bitplane AGA Title Screen (`320x256`, 256 Colors):** converted from `.png` via `tools/png_to_aga.py` with streaming RLE decompression.
-- **Waving Water Surface & Planar Reflections (`M`):** perspective water scanlines with sinusoidal wave modulation and 16-bit Z-Buffer sorted reflections.
-- **3D Lens Flare (`K`):** anamorphic light streaks and 3 diffraction discs with Z-Buffer occlusion testing.
-- **Specular Highlights:** sharp metallic light reflections (`transform_normals_envmap` optimized with M68020 `bfextu`).
-- **3D Heightmap Terrain (`engine/terrain_3d.i`):** procedural `64x64` heightmap canyon with directional slope shading, dynamic point light, lakes, and peaks.
-- **Multi-Material 3D Meshes + `.obj` / `.png` Converters:** up to four `64x64` textures per mesh (`tools/mesh_conv.py` and `tools/png_to_aga.py`).
-- **24-Bit Copper Sky (`1`-`4`), Planar Shadows (`C`), Depth Z-Fog (`F`), Phong + Fresnel Rim Glow (`P`), Animated UV, Dynamic Point Light & Bilingual HUD (`H`, `L`, `I`).
+- **Pakiet MC68040 / THEA1200 (`v1.16.1`):** przyrostowy silnik terenu 360° (`engine/voxel_space.i` z `vx_row_lut`, `cam_pitch` i odbiciami wody), moduł filmowo-narracyjny (`engine/cinematic_fx.i` — pasy letterbox, animowany portret i dialogi), warstwa sprzętowa THEA1200 (`engine/thea1200_hw.i` — 24-bitowy fader/oświetlenie AGA, hot-swap myszy `$DFF00A` i pada `$DFF016`), kontroler lotu 360° (`engine/flight_ctrl.i`) oraz 32-bitowy C2P dla `FULL_RES` (`engine/c2p_chunky.i`).
+
+- **Silnik Terenu Wokselowego 3D i Chmur Wolumetrycznych (`engine/voxel_space.i`):** raycaster *Voxel Space* (Y-buffer horyzontu) przeniesiony z *Aether Falcon: Vanguard* z 3 biomami terenu oraz 16 wielowarstwowymi formacjami chmur 3D.
+- **Natywna obsługa MC68060 w WHDLoad Slave (`engine/whdload_slave.s`):** flaga `$0026`, **7.5 MB Fast RAM** (`$00780000`) oraz 32-bitowy rejestr **`CACR = $A0808000`** (*Superscalar*, *Branch Target Cache*, *Instruction/Data Cache*).
+- **8-Bitplanowy Ekran Startowy AGA (`320x256`, 256 kolorow):** konwertowany z pliku `.png` przez `tools/png_to_aga.py` ze strumieniowa dekompresja RLE.
+- **Falujaca Tafla Wody i Lustrzane Odbicia (`M`):** perspektywiczna woda z modulacja sinusoidalna oraz odbicia obiektow sortowane w 16-bitowym Z-Bufferze.
+- **Rozblyski Soczewkowe 3D / Lens Flare (`K`):** promienie anamorficzne oraz 3 krazki dyfrakcyjne z testem zasloniecia w Z-Bufferze.
+- **Blyski Lustrzane (Specular Highlights):** ostre refleksy swietlne na krzywiznie metalu (`transform_normals_envmap` z optymalizacja `bfextu` na M68020).
+- **Teren 3D z Mapy Wysokosci (`engine/terrain_3d.i`):** proceduralny kanion `64x64` z kierunkowym cieniowaniem zboczy, blekitnymi jeziorami i osniezonymi szczytami.
+- **Wielomaterialowe Siatki 3D + Konwerter `.obj` / `.png`:** obsluga do 4 tekstur `64x64` na jedna bryle (`tools/mesh_conv.py` oraz `tools/png_to_aga.py`).
+- **24-bitowe Niebo Coppera (`1`-`4`), Cienie Rzucane (`C`), Mgla Glebi (`F`) i Phong + Fresnel Rim Glow (`P`), Dynamic Terrain Point Light, Animated UV oraz dwujezyczny HUD (`H`, `L`, `I`).
 
 ---
 
 
-### Engine v1.16.1 Live Showcase (THEA1200 — 320×256 AGA)
+### Demo Silnika v1.16.1 w Akcji (THEA1200 — 320×256 AGA)
 
 | <img src="docs/shot_v1150_1.png" width="240"> | <img src="docs/shot_v1150_2.png" width="240"> | <img src="docs/shot_v1150_3.png" width="240"> |
 |:---:|:---:|:---:|
-| **1. Cinema Letterbox & 24-Bit AGA Fade** | **2. Narrative & Portrait Engine (`cinematic_fx.i`)** | **3. 360° Voxel Space, Water & Gouraud 3D Meshes** |
+| **1. Kinowy Letterbox & 24-Bit AGA Fade** | **2. Moduł Narracyjny & Portret (`cinematic_fx.i`)** | **3. Voxel Space 360°, Woda & Bryły 3D Gouraud** |
 
-## Scene Breakdown (`F1`–`F8` & `Tab`)
+## Opis Wszystkich Scen (Klawisze `F1`–`F8` oraz `Tab`)
 
-| Key | Scene | Content & Active Effects |
+| Klawisz | Scena | Zawartosc i aktywne efekty |
 | :--- | :--- | :--- |
-| **`F1`** | **AGA Title Screen** | `320x256` 8-bitplane (256-color) splash screen decompressed from RLE |
-| **`F2`** | **Scene 1: 3D Vertex Morphing** | Smooth `1008`-triangle mesh morphing (Torus <-> Sphere <-> Star) over waving water with shadows |
-| **`F3`** | **Scene 2: Multi-Material Shuttle** | `576`-triangle model (titanium, cyber-circuits, thermal shield), twin-nozzle trail, Lens Flare (`K`), and water reflection (`M`) |
-| **`F4`** | **Scene 3: Planetary System** | Central Torus (`1008` triangles, satin chrome) + 2 orbiting satellites with animated UV textures over waving water |
-| **`F5`** | **Scene 4: Torus Camera Flythrough** | Full 6DOF 3D camera flying through the center of a `1008`-triangle chrome Torus |
-| **`F6`** | **Scene 5: Wavefront `.OBJ` Model (Suzanne)** | `968`-triangle mesh imported from `.obj` via `tools/mesh_conv.py` rendered in satin chrome + Fresnel Rim Glow |
-| **`F7`** | **Scene 6: 3D Heightmap Terrain Flyover** | Procedural `64x64` heightmap terrain with dynamic point light, depth Z-Fog, and flying shuttle |
-| **`F8`** | **Scene 7: 3D Finale & Orbit** | Classic 3D vector character on a rotating platform, starfield, and 4-channel ProTracker `.MOD` music |
+| **`F1`** | **Plansza Tytulowa AGA** | 8-bitplanowy ekran startowy `320x256` (256 kolorow) zdekompresowany z RLE |
+| **`F2`** | **Scena 1: 3D Vertex Morphing** | Plynna morfologia siatki `1008` trojkatow (Torus <-> Kula <-> Gwiazda) nad falujaca woda z cieniami |
+| **`F3`** | **Scena 2: Wielomaterialowy Wahadlowiec** | Model `576` trojkatow (tytan, cyber-obwody, oslona termiczna), smuga z 2 dysz, rozblysk Lens Flare (`K`) oraz odbicie wodne (`M`) |
+| **`F4`** | **Scena 3: System Planetarny** | Centralny Torus (`1008` trojkatow, satynowy chrom) + 2 teksturowane ksiezyce na orbicie i falujaca woda |
+| **`F5`** | **Scena 4: Przelot Kamery przez Torus** | Pelna kamera 3D 6DOF przelatujaca przez srodek chromowanego Torusa `1008` trojkatow |
+| **`F6`** | **Scena 5: Model Wavefront `.OBJ` (Suzanne)** | Siatka `968` trojkatow zaimportowana z pliku `.obj` przez `tools/mesh_conv.py` w satynowym chromie nad woda |
+| **`F7`** | **Scena 6: Przelot nad Terenem 3D** | Proceduralny teren z mapy wysokosci `64x64` z cieniowaniem zboczy, blekitna woda w dolinach i przelatujacym wahadlowcem |
+| **`F8`** | **Scena 7: Final 3D & Orbita** | Klasyczna bryla wektorowa 3D, gwizdziste tlo i 4-kanalowy odtwarzacz ProTracker `.MOD` |
 
 ---
 
-## Controls (`H` Help, `L` Lang PL/EN, `P` Phong, `I` HUD)
+## Pelna Klawiszologia
 
-| Key / Controller | Action |
+| Klawisz / Kontroler | Dzialanie |
 | :--- | :--- |
-| **`F1` – `F8`** | Jump directly to any scene (from title screen to 3D finale) |
-| **`Tab`** | Cycle to the next scene |
-| **`H`** | Toggle on-screen **Help Overlay (HELP)** |
-| **`L`** | Switch language **PL / ENG** (Help + Scene Info) |
-| **`P`** | Toggle **Phong + Fresnel Rim Glow Shader** |
-| **`Arrow Keys` / Joystick Port 2** | Rotate camera and 3D objects (`Yaw` / `Pitch`) |
-| **`W` / `S` or `Fire + Up/Down`** | Camera zoom in / out (`Zoom`) |
-| **`1` – `4`** | Switch 24-bit Copper sky theme (Night, Sunset, Aurora, Nebula) |
-| **`M`** | Toggle **3D Water Mirror Reflections** |
-| **`K`** | Toggle **3D Lens Flare** |
-| **`G`** | Toggle **Waving Water / 3D Ground Floor** |
-| **`C`** | Toggle **3D Planar Shadows** |
-| **`F`** | Toggle **Depth Z-Fog** |
-| **`I`** | Toggle **FPS Counter & Info Bar (HUD)** |
-| **`Space` / `R`** | Reset camera orientation and zoom |
-| **`LMB` / `ESC`** | Exit cleanly back to AmigaOS / WHDLoad |
+| **`F1` – `F8`** | Natychmiastowy skok do wybranej sceny (od planszy startowej po final 3D) |
+| **`Tab`** | Przelaczenie do kolejnej sceny w petli |
+| **`H`** | Otworz / zamknij **panel pomocy (HELP)** |
+| **`L`** | Przelacz jezyk **PL / ENG** (Help + Info) |
+| **`P`** | Wlacz / wylacz **cieniowanie Phonga z mapa normalnych** |
+| **`I`** | Wlacz / wylacz **licznik FPS i pasek sceny (HUD)** |
+| **`Strzalki` / Joystick Port 2** | Obrot kamery i obiektow 3D (`Yaw` / `Pitch`) |
+| **`W` / `S` lub `Fire + Gora/Dol`** | Przyblizenie / oddalenie kamery (`Zoom`) |
+| **`1` – `4`** | Zmiana 24-bitowego motywu nieba Coppera (Noc, Zachod slonca, Zorza, Mglawica) |
+| **`M`** | Wlacz / wylacz **lustrzane odbicia 3D** na wodzie |
+| **`K`** | Wlacz / wylacz **rozblyski soczewkowe 3D (Lens Flare)** |
+| **`G`** | Wlacz / wylacz **falujaca tafle wody / podloge 3D** |
+| **`C`** | Wlacz / wylacz **cienie rzucane 3D** (Planar Shadows) |
+| **`F`** | Wlacz / wylacz **mgle glebi Z-Fog** |
+| **`Spacja` / `R`** | Reset pozycji kamery |
+| **`LMB` / `ESC`** | Wyjscie do AmigaOS / WHDLoad |
 
 ---
 
-## Vector Engine Integration (`amiga1200-vector-engine`)
+## Integracja z Silnikiem Wektorowym (`amiga1200-vector-engine`)
 
-- **`engine/vec_cutscene_module.i` & `engine/engine_ipc.i`:** bidirectional inter-engine IPC bridge (`EngineIPCBlock` `VECT`, `64 B`) allowing the 3D engine to invoke multi-color vector cutscenes (`bsr.w vec_play_ipc_cutscene`) sharing `chunky_buf`, uninterrupted `.MOD` playback, and returning player choices (`` / `` in `IPC_CHOICE_OUT`).
-- **`tools/story_seed_gen.py`:** seed-driven procedural campaign, sector, enemy faction, and branching narrative generator.
+- **`engine/vec_cutscene_module.i` & `engine/engine_ipc.i`:** dwukierunkowy most komunikacji międzysilnikowej (`EngineIPCBlock` `VECT`, `64 B`) umożliwiający wywołanie wielokolorowych przerywników wektorowych (`bsr.w vec_play_ipc_cutscene`) bezpośrednio z gry 3D ze współdzieleniem `chunky_buf`, ciągłością muzyki `.MOD` oraz zwrotem wyboru gracza (`` / `` w `IPC_CHOICE_OUT`).
+- **`tools/story_seed_gen.py`:** proceduralny generator fabuły kampanii, sektorów, frakcji wroga i rozgałęzień narracyjnych z ziarna świata (`seed`).
 
-## Engine Architecture & Modules (`engine/`)
+## Architektura i Moduly Silnika (`engine/`)
 
-| Module | Role in Engine | Hardware Mechanisms & Algorithms |
+| Modul | Rola w silniku | Mechanizmy sprzetowe i algorytmy |
 | :--- | :--- | :--- |
-| **`gfx_engine.i`** | AGA & Copper Initialization | System takeover (`sys_takeover`), 8 bitplanes (`320x256`, 256 colors), `50 Hz` VBL double buffering, 24-bit Copper sky (`1`-`4`) |
-| **`c2p_chunky.i`** | Chunky-to-Planar Converter | Real-time 32-bit conversion of `320x128` 8-bit chunky buffer into 8 AGA bitplanes (`320x256`) on M68020+ |
-| **`aura3d_v2.i`** | Core 3D Pipeline & Rasterizer | 3D matrix transforms, perspective projection, Gouraud + UV (`bfextu`), Phong + Fresnel Rim Glow, animated UV, `Z-Fog`, 16-bit **Z-Buffer** |
-| **`ground_grid.i`** | Waving 3D Water Surface | Perspective scanline water renderer with sinusoidal modulation (`sin_tab`), Z-scrolling, and Z-Buffer writes (`G`) |
-| **`mirror_reflect.i`** | 3D Planar Reflections | Mirrored vertex projection across the water plane with surface masking and Z-Buffer depth testing (`M`) |
-| **`planar_shadow.i`** | 3D Cast Shadows | Ground-plane shadow projection with Z-Buffer depth sorting (`C`) |
-| **`lens_flare.i`** | 3D Lens Flare | Light source projection, Z-Buffer occlusion test, anamorphic streaks, and diffraction discs (`K`) |
-| **`voxel_space.i`** | 3D Heightmap Terrain | Procedural `64x64` heightmap generator, directional slope shading, dynamic point light, and `Z-Fog` |
-| **`particle_trail.i`** | 3D Particle System | World-space twin-nozzle exhaust emitter with lifetime fade in Z-Buffer |
-| **`starfield.i`** | 3D Starfield Background | 256 multi-layer depth-parallax stars |
-| **`hud_fps.i`** | Bilingual HUD & Help | `50 Hz` VBL frame rate counter (`FPS:XX`, key `I`), `PL/ENG` switcher (`L`), and help overlay (`H`) |
-| **`input_ctrl.i`** | Keyboard & Joystick Input | Direct hardware reading of CIA-A (`$BFEC01` + `ACK` pulse) and Joystick Port 2 (`JOY1DAT` + `Fire`) |
-| **`voxel_space.i`** | 360° Voxel Space 3D Terrain | Incremental 68040 raymarching (`vx_row_lut`), dynamic horizon pitch (`cam_pitch`), 320-column depth buffer (`vx_ybuf`), and animated water reflections |
-| **`cinematic_fx.i`** | Cinematic & Dialogue Engine | Cinema letterbox bars, typewriter dialogue panel, animated character portrait renderer, and smooth camera interpolation |
-| **`thea1200_hw.i`** | THEA1200 Hardware & AGA Palette | 24-bit 8-bank AGA palette fader & mood tinting (`BPLCON3`), mouse (`$DFF00A` + LMB), and multi-button gamepad (`$DFF016`) hot-swap |
-| **`flight_ctrl.i`** | 360° 3D Flight Controller | Smooth 360° yaw with wing bank, horizon pitch (`cam_pitch`), and terrain collision floor protection |
-| **`pt_player.i`** | ProTracker Music Player | 4-channel Paula audio DMA `.MOD` replayer (`16,497 Hz`) |
+| **`gfx_engine.i`** | Inicjalizacja AGA i Coppera | Przejecie systemu (`sys_takeover`), 8 bitplanow (`320x256`, 256 kolorow), podwojne buforowanie VBL `50 Hz`, 24-bitowe niebo Coppera (`1`-`4`) |
+| **`c2p_chunky.i`** | Konwersja Chunky-to-Planar | Przeliczanie bufora `320x128` (8-bit) na 8 bitplanow AGA (`320x256`) w czasie rzeczywistym na M68020+ |
+| **`aura3d_v2.i`** | Glowny potok 3D i rasteryzer | Transformacje macierzowe 3D, rzutowanie perspektywiczne, cieniowanie Gourauda + UV (`bfextu`), Specular Highlights, `Z-Fog`, 16-bitowy **Z-Buffer** |
+| **`ground_grid.i`** | Falujaca tafla wody 3D | Perspektywiczne skanowanie wierszy tafli z modulacja sinusoidalna (`sin_tab`), przewijaniem wzdłuż `Z` i zapisem do Z-Buffera (`G`) |
+| **`mirror_reflect.i`** | Lustrzane odbicia 3D na wodzie | Symetryczne odbicie wierzcholkow pod tafla wody z falowaniem poziomym i sortowaniem glebi w Z-Bufferze (`M`) |
+| **`planar_shadow.i`** | Cienie rzucane 3D | Rzutowanie geometrii na plaszczyzne podloza z testem Z-Buffera (`C`) |
+| **`lens_flare.i`** | Rozblyski soczewkowe 3D | Promienie anamorficzne oraz 3 krazki dyfrakcyjne z testem zasloniecia w Z-Bufferze (`K`) |
+| **`voxel_space.i`** | Teren 3D z mapy wysokosci | Proceduralny kanion `64x64` (`360` trojkatow), kierunkowe cieniowanie nachylenia stokow, jeziora w dolinach i szczyty |
+| **`particle_trail.i`** | System czasteczek 3D | Podwojna smuga spalin z dysz wahadlowca z zanikaniem jasnosci w Z-Bufferze |
+| **`starfield.i`** | Gwiezdziste tlo 3D | 256 wielowarstwowych gwiazd z paralaksa glebi |
+| **`hud_fps.i`** | Nakladka HUD i pomoc | Pomiar klatek na sekunde (`FPS:XX` z VBL `50 Hz`, klawisz `I`), zmiana jezyka `PL/ENG` (`L`) oraz panel pomocy (`H`) |
+| **`input_ctrl.i`** | Klawiatura i Joystick | Bezposredni odczyt CIA-A (`$BFEC01` + impuls `ACK`) oraz portu 2 joysticka (`JOY1DAT` + `Fire`) |
+| **`voxel_space.i`** | Teren 3D Voxel Space 360° | Przyrostowy raymarching 68040 (`vx_row_lut`), pochylenie horyzontu `cam_pitch`, 320-kolumnowy bufor głębokości `vx_ybuf` oraz falujące odbicia na wodzie |
+| **`cinematic_fx.i`** | Silnik filmowy i dialogowy | Kinowe pasy letterbox, okno dialogowe z efektem maszyny do pisania, animowany portret postaci oraz płynna interpolacja kamery |
+| **`thea1200_hw.i`** | Sprzęt THEA1200 i paleta AGA | 24-bitowy fader i oświetlenie nastroju na 8 bankach palety AGA (`BPLCON3`), obsługa myszy (`$DFF00A` + LPM) oraz 2-przyciskowego pada (`$DFF016`) |
+| **`flight_ctrl.i`** | Kontroler lotu 3D 360° | Płynny obrót 360° z przechyłem skrzydeł, pochylenie horyzontu `cam_pitch` oraz ochrona przed kolizją z powierzchnią terenu |
+| **`pt_player.i`** | Odtwarzacz ProTracker | 4-kanalowy odtwarzacz modulow `.MOD` z DMA Paula (`16 497 Hz`) |
 
 ---
 
-## Developer Tools (`tools/`)
+## Narzedzia Deweloperskie (`tools/`)
 
-- **`tools/mesh_conv.py`** — converts Wavefront **`.obj`** 3D models into native M68k assembly vertex, normal, and triangle tables (`--obj`, `--prefix`, `--out`, `--radius`, `--tex`).
-- **`tools/png_to_aga.py`** — converts **`.png`** images into `64x64` chunky textures (`--mode texture`) or full-screen `320x256` 8-bitplane AGA images with 24-bit palettes (`--mode bitplanes`).
-- **`tools/build_demo.py`** — automated build script assembling the M68020+ executable (`vasmm68k_mot`), WHDLoad Slave, and packaging **`.adf`**, **`.lha`**, and **`_FSUAE.zip`** releases.
+- **`tools/mesh_conv.py`** — konwerter modeli 3D Wavefront **`.obj`** na natywne tablice wierzcholkow, normalnych i trojkatow w asemblerze M68k (`--obj`, `--prefix`, `--out`, `--radius`, `--tex`).
+- **`tools/png_to_aga.py`** — konwerter obrazow **`.png`** na tekstury `64x64` chunky (`--mode texture`) lub pelnoekranowe obrazy `320x256` w 8 bitplanach AGA + 24-bitowa paleta (`--mode bitplanes`).
+- **`tools/build_demo.py`** — automatyczny skrypt kompilujacy kod M68020+ (`vasmm68k_mot`), WHDLoad Slave oraz budujacy obrazy **`.adf`**, archiwa **`.lha`** i paczki **`_FSUAE.zip`**.
