@@ -82,15 +82,15 @@ draw_256_starfield:
     move.w  (a1)+,d0
     add.w   d5,d0
     and.w   #511,d0
-    cmp.w   #320,d0
+    cmp.w   #640,d0
     blo.s   .st1_x
-    sub.w   #320,d0
+    sub.w   #640,d0
 .st1_x:
     move.w  (a1)+,d1
     ifnd FULL_RES
     lsr.w   #1,d1
     endif
-    mulu.w  #320,d1
+    mulu.w  #640,d1
     add.w   d0,d1
     move.b  #255,(a0,d1.w)
     dbf     d6,.st_lp1
@@ -105,9 +105,9 @@ draw_256_starfield:
     add.w   #107,d0
     add.w   d4,d0
     and.w   #511,d0
-    cmp.w   #320,d0
+    cmp.w   #640,d0
     blo.s   .st2_x
-    sub.w   #320,d0
+    sub.w   #640,d0
 .st2_x:
     move.w  (a1)+,d1
     add.w   #23,d1
@@ -115,7 +115,7 @@ draw_256_starfield:
     ifnd FULL_RES
     lsr.w   #1,d1
     endif
-    mulu.w  #320,d1
+    mulu.w  #640,d1
     add.w   d0,d1
     move.b  #246,(a0,d1.w)
     dbf     d6,.st_lp2
@@ -129,9 +129,9 @@ draw_256_starfield:
     add.w   #219,d0
     add.w   d4,d0
     and.w   #511,d0
-    cmp.w   #320,d0
+    cmp.w   #640,d0
     blo.s   .st3_x
-    sub.w   #320,d0
+    sub.w   #640,d0
 .st3_x:
     move.w  (a1)+,d1
     add.w   #59,d1
@@ -139,7 +139,7 @@ draw_256_starfield:
     ifnd FULL_RES
     lsr.w   #1,d1
     endif
-    mulu.w  #320,d1
+    mulu.w  #640,d1
     add.w   d0,d1
     move.b  #238,(a0,d1.w)
     dbf     d6,.st_lp3
@@ -362,7 +362,7 @@ draw_256_firefly:
     endif
     bhi.s   .fe
     lea     chunky_buf,a0
-    mulu.w  #320,d1
+    mulu.w  #640,d1
     add.w   d0,d1
     add.w   d1,a0
     move.b  d7,d2

@@ -1,8 +1,6 @@
 demo_act0_v2_zbuffer:
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -172,8 +170,6 @@ v2_tex_bank:
 demo_act0b_v2_gouraud_torus:
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -246,8 +242,6 @@ demo_act0c_v2_planetary:
     clr.w   v2_uv_anim_v
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -436,8 +430,6 @@ demo_act0d_v2_cam_flythrough:
     clr.w   v2_uv_anim_v
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     ; Dynamiczny lot kamery 6DOF z przechylem (Roll) i pochyleniem (Pitch)
     lea     sin_tab,a2
@@ -506,8 +498,6 @@ demo_act0e_v2_shuttle:
 .no_ptrail_rst:
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -604,8 +594,6 @@ demo_act0e_v2_shuttle:
 demo_act0f_v2_morph:
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
-    jsr     draw_3d_ground_grid
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -694,7 +682,6 @@ demo_act0g_v2_terrain:
     clr.w   v2_uv_anim_v
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -752,7 +739,6 @@ demo_act0g_v2_terrain:
 demo_act0h_v2_net_obj:
     jsr     clear_chunky
     jsr     clear_zbuffer_v2
-    jsr     draw_256_starfield
 
     clr.w   cam_ox
     clr.w   cam_oy
@@ -760,7 +746,6 @@ demo_act0h_v2_net_obj:
     move.w  #0,cam_sin
     move.w  #256,cam_cos
 
-    jsr     draw_3d_ground_grid
 
     move.l  vbl_tick(pc),d7
     move.w  d7,d1

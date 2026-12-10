@@ -1,8 +1,7 @@
 render_realtime_3d:
     movem.l d0-d7/a0-a5,-(sp)
     move.l  vbl_tick(pc),d7
-    cmp.l   #150,d7
-    bhs.s   .after_splash
+    bra.s   .after_splash
     cmp.b   #2,pal_loaded
     beq.s   .sp_cached
     move.b  #2,pal_loaded
@@ -15,7 +14,6 @@ render_realtime_3d:
     rts
 
 .after_splash:
-    sub.l   #150,d7
     cmp.b   #1,pal_loaded
     beq.s   .pal_ok
     move.b  #1,pal_loaded
@@ -36,9 +34,8 @@ render_realtime_3d:
 .run_sc:
     sub.l   d0,d7                   ; lokalny czas sceny (t = 0..N)
     jsr     (a1)
-    bsr.w   c2p_160x128_to_aga
-    jsr     ground_fill_screen_margins
-    jsr     hud_draw_overlay
+    move.b  #1,swap_ready
+    jsr     c2p_640x480_to_aga
     cmp.b   #1,pal_loaded
     beq.s   .pal_done
     move.b  #1,pal_loaded
@@ -97,7 +94,7 @@ copy_draw_to_disp_bpl:
     move.l  (a3),a1
     addq.l  #8,a2
     addq.l  #8,a3
-    move.w  #2560-1,d0
+    move.w  #9600-1,d0
 .cb_l:
     move.l  (a0)+,(a1)+
     dbf     d0,.cb_l
@@ -107,14 +104,17 @@ copy_draw_to_disp_bpl:
 
 clear_both_bpl_buffers:
     movem.l d0-d1/a0-a1,-(sp)
-    lea     disp_bpl1(pc),a0
-    moveq   #15,d1
+    lea     draw_bpl1,a0
+    moveq   #7,d1
 .cbb_lp:
-    move.l  (a0)+,a1
-    move.w  #2560-1,d0
+    move.l  (a0)+,d0
+    beq.s   .cbb_nx
+    move.l  d0,a1
+    move.w  #9600-1,d0
 .cbb_z:
     clr.l   (a1)+
     dbf     d0,.cbb_z
+.cbb_nx:
     dbf     d1,.cbb_lp
     movem.l (sp)+,d0-d1/a0-a1
     rts

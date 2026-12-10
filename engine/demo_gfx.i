@@ -30,7 +30,7 @@ draw_aga_overlays:
     move.w  (a0,d2.w*2),d2
     asr.w   #4,d2                   ; amplituda +-16 px
     add.w   #224,d2                 ; baza Y = 224
-    mulu.w  #40,d2
+    mulu.w  #80,d2
     move.l  draw_bpl2(pc),a4
     add.l   d2,a4
     moveq   #15,d7
@@ -59,7 +59,7 @@ draw_aga_overlays:
     or.w    d1,(a4)
     move.w  d3,d0
     sub.w   d6,d0
-.next_y: lea 40(a4),a4
+.next_y: lea 80(a4),a4
     dbf     d7,.sc_y
     add.w   #16,d3
     addq.w  #1,d4
@@ -100,7 +100,7 @@ draw_starfield_3d:
     blt.s   .st_nx
     cmp.w   #210,d1
     bgt.s   .st_nx
-    mulu.w  #40,d1
+    mulu.w  #80,d1
     move.w  d0,d3
     lsr.w   #3,d3
     add.w   d3,d1

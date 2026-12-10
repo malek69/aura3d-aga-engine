@@ -191,7 +191,7 @@ hud_draw_overlay:
     move.l  (a2)+,d1
     or.l    d1,4(a1)
 
-    lea     40(a1),a1
+    lea     80(a1),a1
     dbf     d7,.y_lp
     dbf     d6,.bpl_lp
 
@@ -211,7 +211,7 @@ hud_draw_overlay:
 .hb_y:
     move.l  (a2)+,d0
     or.l    d0,(a1)
-    lea     40(a1),a1
+    lea     80(a1),a1
     dbf     d7,.hb_y
     dbf     d6,.hb_lp
 
@@ -241,7 +241,7 @@ hud_draw_overlay:
     move.l  (a2)+,20(a1)
     move.l  (a2)+,24(a1)
     move.l  (a2)+,28(a1)
-    lea     40(a1),a1
+    lea     80(a1),a1
     dbf     d7,.km_y
     dbf     d6,.km_bpl
 .hdo_done:
@@ -303,7 +303,7 @@ hud_bake_keymap:
     cmp.w   #7,d4
     blo.s   .km_gy
     addq.w  #1,d5
-    cmp.w   #40,d5
+    cmp.w   #80,d5
     blo.s   .km_ch
     addq.w  #1,d7
     cmp.w   #6,d7
@@ -451,9 +451,9 @@ hud_draw_scene_info:
     move.l  (a0),a1
     addq.l  #8,a0
     ifd FULL_RES
-    lea     246*40(a1),a1
+    lea     466*80(a1),a1
     else
-    lea     216*40(a1),a1
+    lea     436*80(a1),a1
     endif
 
     ; Gorny czarny margines 1 px (Y=246)
@@ -533,7 +533,7 @@ hud_bake_scene_info:
     lsl.w   #3,d0
     lsr.w   d1,d0
     move.w  d4,d3
-    mulu.w  #40,d3
+    mulu.w  #80,d3
     add.w   d2,d3
     or.b    d0,1(a1,d3.w)
     lsr.w   #8,d0

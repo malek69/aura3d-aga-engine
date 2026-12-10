@@ -29,7 +29,7 @@ def build_profile(root, profile):
     sl = open(sl_p).read().replace("dc.w 17,$0024", "dc.w 17,$0026")
     if profile in ("thea1200", "060"):
         # FULL_RES needs more ExpMem for bss_p hunks (~320 KB chunky + zbuf + edges)
-        sl = sl.replace("dc.l $00400000", "dc.l $00780000")
+        sl = sl.replace("dc.l $00400000", "dc.l $00200000")
     open(sl_p, "w").write(sl)
     sfx = {"standard": "_020", "thea1200": "_THEA1200", "060": "_060"}[profile]
     pkg_name = f"Aura3DDemo_AGA{sfx}"
@@ -38,11 +38,11 @@ def build_profile(root, profile):
     os.makedirs(pkg, exist_ok=True)
     exe = os.path.join(pkg, "AURA3D_DEMO")
     slv = os.path.join(pkg, f"{pkg_name}.slave")
-    cpu = "-m68060" if profile == "060" else "-m68020"
+    cpu = "-m68060" if profile == "060" else ("-m68040" if profile == "thea1200" else "-m68020")
     defs = ["-DFULL_RES"] if profile in ("thea1200", "060") else []
     if profile == "060":
         defs.append("-DM68060")
-    subprocess.run(["vasmm68k_mot", cpu, *defs, "-Fhunkexe", "-kick1hunks", "-nosym", "-I.", "-I../engine", "main.s", "-o", exe], cwd=dd, check=True)
+    subprocess.run(["vasmm68k_mot", cpu, *defs, "-Fhunkexe", "-nosym", "-I.", "-I../engine", "main.s", "-o", exe], cwd=dd, check=True)
     subprocess.run(["vasmm68k_mot", cpu, *defs, "-Fhunkexe", "-nosym", "-I.", "whdload_slave.s", "-o", slv], cwd=ed, check=True)
     os.chmod(exe, 0o755)
     tt = (f"SLAVE={pkg_name}.slave", "NoMMU")
