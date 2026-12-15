@@ -53,7 +53,7 @@ sys_takeover:
         move.l  d0,scr_ptr
         bne.s   .scr_ok
 
-        move.l  #$00008000,scr_disp_id
+        move.l  #$00008004,scr_disp_id
         sub.l   a0,a0
         lea     scr_tags(pc),a1
         jsr     -612(a6)
@@ -63,11 +63,14 @@ sys_takeover:
         move.l  scr_ptr(pc),a0
         lea     44(a0),a1
         move.l  36(a1),a2
-        move.w  #112,10(a2)
+        clr.w   10(a2)
         jsr     -378(a6)
         jsr     -390(a6)
 .scr_ok:
-
+        move.l  scr_ptr(pc),a0
+        clr.b   30(a0)
+        move.l  scr_ptr(pc),a0
+        clr.b   30(a0)
         move.l  int_base(pc),a6
         move.l  scr_ptr(pc),a0
         sub.l   a1,a1
@@ -110,9 +113,15 @@ sys_takeover:
         move.l  gfx_base(pc),a6
         jsr     -882(a6)
 .pal_skip_vec:
+        move.l  int_base(pc),a6
+        move.l  scr_ptr(pc),a0
+        jsr     -252(a6)                ; ScreenToFront(scr_ptr)
+        jsr     -390(a6)                ; RethinkDisplay() -> odswieza Copperliste ekranu!
         move.w  #$0020,$dff096
+        move.w  #$0008,$dff09a          ; wylacz PORTS IRQ dla Intuition (0 przesuwania ekranu LPM!)
 
         move.l  4.w,a6
+        jsr     -132(a6)                ; Exec Forbid() -> blokuje Intuition/Kickstart przed sciaganiem ekranu!
         moveq   #5,d0
         lea     vbl_int_node(pc),a1
         jsr     -168(a6)
@@ -134,7 +143,10 @@ sys_restore:
         movem.l d0-d7/a0-a6,-(sp)
         tst.b   hal_is_embedded
         bne.w   .done_rst
-
+        move.l  4.w,a6
+        move.l  4.w,a6
+        move.w  #$c008,$dff09a          ; przywroc PORTS IRQ
+        jsr     -138(a6)                ; Exec Permit() przy zamykaniu gry
         tst.b   vbl_srv_on
         beq.s   .no_vs
         move.l  4.w,a6
@@ -142,8 +154,7 @@ sys_restore:
         lea     vbl_int_node(pc),a1
         jsr     -174(a6)
         clr.b   vbl_srv_on
-.no_vs:
-        move.w  #$8020,$dff096
+.no_vs: move.w  #$8020,$dff096
         move.l  int_base(pc),a6
         move.l  sb_buf1(pc),d0
         beq.s   .f_sb0
@@ -203,7 +214,11 @@ wait_vbl:
         moveq   #7,d1
 .sw_p:  move.l  (a2)+,(a4)+
         dbf     d1,.sw_p
-.wv_t:  move.l  gfx_base(pc),a6
+.wv_t:  move.w  #$0020,$dff096
+        clr.l   $dff140
+        clr.l   $dff142
+        clr.l   $dff142
+        move.l  gfx_base(pc),a6
         jsr     -270(a6)
         addq.l  #1,vbl_tick
         movem.l (sp)+,d0-d1/a0-a2/a6
@@ -217,6 +232,7 @@ vbl_tick:        dc.l 0
 vbr_base:        dc.l 0
 swap_ready:      dc.b 0
 hal_is_embedded: dc.b 0
+old_acti_view:   dc.l 0
 int_base:        dc.l 0
 gfx_base:        dc.l 0
 scr_ptr:         dc.l 0
@@ -237,15 +253,18 @@ scr_depth_val:
         dc.l    $80000032
 scr_disp_id:
         dc.l    $00039024
+        dc.l    $8000003e,0
+        dc.l    $8000003f,1
         dc.l    $80000038,1
-        dc.l    $80000039,1
+        dc.l    $80000039,0
         dc.l    $8000003a,0
-        dc.l    $8000003b,0
+        dc.l    $8000003b,1
+        dc.l    $80000034,0
         dc.l    $8000003c,1
         dc.l    0,0
 vbl_int_node:
         dc.l    0,0
-        dc.b    2,0                     ; NT_INTERRUPT, pri 0
+        dc.b    2,0
         dc.l    vbl_srv_name
         dc.l    0
         dc.l    vbl_music_server
@@ -256,6 +275,7 @@ vbl_srv_on:
         even
 vbl_music_server:
         movem.l d0-d7/a0-a6,-(sp)
+        move.w  #$0020,$dff096
         bsr.w   pt_music
         movem.l (sp)+,d0-d7/a0-a6
         moveq   #0,d0

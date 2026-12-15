@@ -189,3 +189,8 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 </p>
 - **Architektura M68020+ / AGA:** potok zablokowany na `50.00 Hz PAL` (`wait_vbl`), podwójne buforowanie ekranów, wypełnianie wielokątów z tablicą prefiksów XOR (`fill_lut`) oraz sprzętowy antyaliasing Blitterem (`BLTCON0=$1dfc`).
 - **Dźwięk Paula 4CH DMA i WHDLoad Slave v17:** odtwarzanie audio bez zależności od plików Kickstart ROM (`ws_KickSize=0`).
+
+## [2026-12-15] Pełna Modularyzacja Rdzenia Aura 3D & Audio Paula
+- Rozbito potok 3D na 5 niezależnych modułów (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`).
+- Dodano oświetlenie kierunkowe 3D z wektora słońca (`aura3d_calc_cam_sun`), hierarchiczne pod-obiekty 3D (`draw_subobject_v2`), pole gwiazd 3D (`aura3d_draw_starfield`) oraz 64 cząsteczki 3D z Z-Bufferem (`aura3d_particles.i`).
+- Przebudowano silnik audio na bezprzerwaniowy HAL DMA 28 kHz (`paula_hal.i` + `paula_mixer.i`) z synchronizacją sprzętową `INTREQR`.
