@@ -77,7 +77,7 @@ python3 tools/build_demo.py --profile thea1200
 
 ---
 
-## Nowości w Silniku `v2.1.0` — Modułowy Potok 3D & Nowy System Dźwiękowy Paula DMA
+## Nowości w Silniku `v2.0.3` — Modułowy Potok 3D & Nowy System Dźwiękowy Paula DMA
 
 ### 1. Nowe Efekty i Moduły 3D (`engine/aura3d_*.i`)
 - **Pełna modularyzacja potoku 3D (5 niezależnych plików):** `aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i` oraz `aura3d_particles.i`.

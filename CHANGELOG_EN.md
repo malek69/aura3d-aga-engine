@@ -190,8 +190,8 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 - **M68020+ / AGA Architecture:** locked `50.00 Hz PAL` frame pipeline (`wait_vbl`), double-buffered screens, XOR prefix polygon filler (`fill_lut`), and Blitter hardware anti-aliasing (`BLTCON0=$1dfc`).
 - **Paula 4CH DMA Audio & WHDLoad Slave v17:** Kickstart-free boot (`ws_KickSize=0`) relocating Hunk segments directly into Fast/Chip RAM.
 
-## [2026-12-15] Modular Aura 3D & Paula DMA Architecture (`v2.1.0`)
+## [2026-12-15] Modular Aura 3D & Paula DMA Architecture (`v2.0.3`)
 
-## Modular Architecture Update (`v2.1.0` — `engine/`)
+## Modular Architecture Update (`v2.0.3` — `engine/`)
 - **3D Pipeline (`aura3d_v2.i`):** split into 5 self-contained modules (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) featuring 3D directional sun lighting, 128-star 3D Z-buffered starfield (`aura3d_draw_starfield`), hierarchical 3D subobjects (`draw_subobject_v2` — turrets and radar rings), and 64 Z-buffered 3D particles.
 - **Paula Audio Subsystem (`paula14_dsp.i`):** split into `paula_hal.i` and `paula_mixer.i` (interrupt-free `28 kHz` double-buffered DMA with `INTREQR` hardware block sync on `AUD0/1` and priority SFX/voice channel on `AUD2/3`).
