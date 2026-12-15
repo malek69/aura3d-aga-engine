@@ -14,3 +14,7 @@
   - `paula_mixer.i` — strumieniowanie muzyki stereo z synchronizacją sprzętową `INTREQR` (`8192 B` na półbufor) oraz mikser SFX i priorytetowy kanał głosowy (`AUD2/3`).
 - **Warstwa Sprzętowa & I/O:**
   - `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`, `engine_ipc.i` (`ABI v2.0`), `disk_loader.i`.
+
+## Aktualizacja Architektury Modułowej (`v2.1.0` — `engine/`)
+- **Potok 3D (`aura3d_v2.i`):** rozdzielony na 5 hermetycznych modułów (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) z oświetleniem kierunkowym 3D z wektora słońca, polem 128 gwiazd/pyłu 3D (`aura3d_draw_starfield`), hierarchicznymi pod-obiektami (`draw_subobject_v2` — wieżyczki i radary) oraz 64 cząsteczkami 3D z testem Z-Buffera.
+- **Podsystem Audio Paula (`paula14_dsp.i`):** rozdzielony na `paula_hal.i` oraz `paula_mixer.i` (bezprzerwaniowe podwójne buforowanie DMA `28 kHz` z synchronizacją sprzętową `INTREQR` na `AUD0/1` i priorytetowym kanałem SFX/głosu na `AUD2/3`).
