@@ -47,3 +47,9 @@ python3 tools/build_demo.py --profile thea1200
 
 ---
 
+
+## Wspólne Moduły z `amiga1200-vector-engine` (`v2.0.3` — Współdzielony HAL, Audio & IPC)
+- **Warstwa Sprzętowa AGA (`640×480 Non-Interlaced`):** `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`.
+- **Komunikacja Międzysilnikowa & I/O:** `engine_ipc.i` (`ABI v2.0` — osadzanie scen wektorowych w 3D ze współdzieleniem ekranu i ciągłością muzyki) oraz `disk_loader.i`.
+- **Podsystem Audio Paula DMA (`28 kHz`):** `paula_hal.i`, `paula_mixer.i`, `paula14_dsp.i` (bezprzerwaniowe DMA bez konfliktów Level 4 IRQ).
+- **Czysty Rdzeń Wektorowy:** `vector_engine_unified.i` (w 100% niezależny od konkretnych gier).
