@@ -1,8 +1,9 @@
-![Logo](docs/logo_v2.png)
+## v2.0.3 — Architektura Modułowa 3D (16 Modułów), Oświetlenie Kierunkowe 3D, Pod-obiekty & Bezprzerwaniowe Audio Paula DMA (2026-12-15)
 
-<p align="right"><strong>Polski</strong> | <a href="CHANGELOG_EN.md">English</a> | <a href="README.md">README</a></p>
-
-# Historia Zmian — AURA-3D AGA Engine
+- **Pełna modularyzacja potoku 3D (`engine/aura3d_*.i`):** Rozbito monolit `aura3d_v2.i` na 5 niezależnych modułów rdzenia (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) bez żadnych zależności od konkretnych gier.
+- **Prawdziwe oświetlenie kierunkowe 3D (`aura3d_calc_cam_sun`):** Stały wektor słońca w przestrzeni świata transformowany co klatkę do przestrzeni kamery dla spójnego cieniowania Lamberta przy dowolnym obrocie kamery `360°`.
+- **Hierarchiczne pod-obiekty 3D (`draw_subobject_v2`) i cząsteczki 3D (`aura3d_particles.i`):** Wsparcie dla niezależnie obracających się wieżyczek działowych i pierścieni radarowych, pola 128 gwiazd/pyłu 3D (`aura3d_draw_starfield`) oraz 64 cząsteczek 3D z 16-bitowym testem Z-Buffera.
+- **Nowy bezprzerwaniowy podsystem audio Paula (`engine/paula_hal.i` + `engine/paula_mixer.i`):** Wyeliminowano konflikty Level 4 IRQ; kanały `AUD0/1` strumieniują muzykę stereo `28 kHz` z synchronizacją sprzętową `INTREQR` (`8192 B` na półbufor), a `AUD2/3` obsługują efekty SFX i priorytetowy głos pilota z automatycznym wyciszeniem.
 
 ## v2.0.0 — Natywny Silnik 3D AGA: 640×480 Non-Interlaced (256 Kolorów), 16-bit Z-Buffer & Unifikacja HAL/IPC (2026-12-10)
 
@@ -10,12 +11,6 @@
 - **Pełna unifikacja warstwy HAL & IPC (`v2.0.0`) z `amiga1200-vector-engine`:** Współdzielenie 7 hermetycznych modułów rdzenia (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
 - **Nowy 4-aktowy pokaz silnika (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Tytanowo-złoty Węzeł Trefoil 3D (672 trójkąty), myśliwiec *Aether Falcon 3D*, Pierścień Reaktora z dwoma orbitującymi rdzeniami energetycznymi w Z-Buforze oraz pole 128 gwiazd 3D z testem głębi Z.
 - **Poprawki i optymalizacje MC68040:** Naprawiono nadpisywanie rejestru `d4` (`ul`) w `draw_uv_gouraud_z_tri`, powiększono `v2_g_edge_buf` do `480×40` bajtów (`19 200 B`), zachowano rejestr `d0 = 0` w `clear_chunky` oraz uporządkowano katalog `tools/`.
-
-
-
-| 1. Tytanowo-Złoty Węzeł Trefoil 3D | 2. Myśliwiec *Aether Falcon 3D* | 3. Pierścień Reaktora + 2 Rdzenie | 4. Węzeł Trefoil + Orbitujące Rdzenie |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/v2_showcase_1.png" width="180"> | <img src="docs/v2_showcase_2.png" width="180"> | <img src="docs/v2_showcase_3.png" width="180"> | <img src="docs/v2_showcase_4.png" width="180"> |
 
 ---
 
@@ -189,8 +184,3 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 </p>
 - **Architektura M68020+ / AGA:** potok zablokowany na `50.00 Hz PAL` (`wait_vbl`), podwójne buforowanie ekranów, wypełnianie wielokątów z tablicą prefiksów XOR (`fill_lut`) oraz sprzętowy antyaliasing Blitterem (`BLTCON0=$1dfc`).
 - **Dźwięk Paula 4CH DMA i WHDLoad Slave v17:** odtwarzanie audio bez zależności od plików Kickstart ROM (`ws_KickSize=0`).
-
-## [2026-12-15] Pełna Modularyzacja Rdzenia Aura 3D & Audio Paula
-- Rozbito potok 3D na 5 niezależnych modułów (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`).
-- Dodano oświetlenie kierunkowe 3D z wektora słońca (`aura3d_calc_cam_sun`), hierarchiczne pod-obiekty 3D (`draw_subobject_v2`), pole gwiazd 3D (`aura3d_draw_starfield`) oraz 64 cząsteczki 3D z Z-Bufferem (`aura3d_particles.i`).
-- Przebudowano silnik audio na bezprzerwaniowy HAL DMA 28 kHz (`paula_hal.i` + `paula_mixer.i`) z synchronizacją sprzętową `INTREQR`.

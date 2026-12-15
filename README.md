@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.0</h1>
+  <h1>AURA-3D AGA Engine v2.0.3</h1>
   <p><strong>Bare-metalowy, zunifikowany silnik 3D AGA dla Commodore Amiga 1200 (MC68040) oraz THEA1200 — natywne 640×480 Non-Interlaced (256 kolorów)</strong></p>
   <p>
     <a href="https://https://github.com/releases/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz v2.0.0 .LHA (THEA1200 / A1200)</a> &bull;
@@ -74,17 +74,3 @@ python3 tools/build_demo.py --profile thea1200
     <td align="center"><img src="docs/shot_v1144_8.png" width="210" /><br/><sub><b>8. Finał 3D &amp; Orbita</b></sub></td>
   </tr>
 </table>
-
----
-
-## Nowości w Silniku `v2.0.3` — Modułowy Potok 3D & Nowy System Dźwiękowy Paula DMA
-
-### 1. Nowe Efekty i Moduły 3D (`engine/aura3d_*.i`)
-- **Pełna modularyzacja potoku 3D (5 niezależnych plików):** `aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i` oraz `aura3d_particles.i`.
-- **Oświetlenie kierunkowe 3D z wektora słońca (`aura3d_calc_cam_sun`):** stały wektor słońca w przestrzeni świata transformowany co klatkę do przestrzeni kamery.
-- **Hierarchiczne pod-obiekty 3D (`draw_subobject_v2`):** niezależnie obracające się wieżyczki działowe i pierścienie radarowe osadzone na większych okrętach.
-- **Pole 128 gwiazd / pyłu kosmicznego 3D (`aura3d_draw_starfield`)** oraz **system 64 cząsteczek 3D (`aura3d_particles.i`)** z 16-bitowym testem Z-Buffera.
-
-### 2. Nowy Bezprzerwaniowy System Dźwiękowy Paula (`engine/paula_hal.i` + `engine/paula_mixer.i`)
-- **Zero konfliktów Level 4 IRQ:** wyeliminowano przerywanie odtwarzania przez przerwania audio podczas operacji AmigaDOS i przełączania ekranów AGA.
-- **Muzyka stereo `28 kHz` (`AUD0/1`) z synchronizacją sprzętową `INTREQR` (`8192 B` na półbufor)** oraz **kanały SFX i priorytetowy głos pilota (`AUD2/3`)** z automatycznym wyciszeniem po zakończeniu próbki.

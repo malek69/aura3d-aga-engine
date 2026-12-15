@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.0</h1>
+  <h1>AURA-3D AGA Engine v2.0.3</h1>
   <p><strong>Bare-metal, unified 3D AGA engine for Commodore Amiga 1200 (MC68040) and THEA1200 — native 640×480 Non-Interlaced (256 colors)</strong></p>
   <p>
     <a href="https://https://github.com/releases/aura3d_demo_v2_AGA_THEA1200.lha">Download v2.0.0 .LHA (THEA1200 / A1200)</a> &bull;
@@ -68,7 +68,3 @@ Starting with **`v2.0.0`**, both engines (`aura3d-aga-engine` and [`amiga1200-ve
     <td align="center"><img src="docs/shot_v1144_8.png" width="210" /><br/><sub><b>8. 3D Finale &amp; Orbit</b></sub></td>
   </tr>
 </table>
-
-## Modular Architecture Update (`v2.0.3` — `engine/`)
-- **3D Pipeline (`aura3d_v2.i`):** split into 5 self-contained modules (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) featuring 3D directional sun lighting, 128-star 3D Z-buffered starfield (`aura3d_draw_starfield`), hierarchical 3D subobjects (`draw_subobject_v2` — turrets and radar rings), and 64 Z-buffered 3D particles.
-- **Paula Audio Subsystem (`paula14_dsp.i`):** split into `paula_hal.i` and `paula_mixer.i` (interrupt-free `28 kHz` double-buffered DMA with `INTREQR` hardware block sync on `AUD0/1` and priority SFX/voice channel on `AUD2/3`).

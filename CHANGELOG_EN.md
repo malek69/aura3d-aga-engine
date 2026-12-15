@@ -1,8 +1,9 @@
-![Logo](docs/logo_v2.png)
+## v2.0.3 — Modular 3D Architecture (16 Modules), 3D Directional Lighting, Subobjects & Interrupt-Free Paula DMA Audio (2026-12-15)
 
-<p align="right"><a href="CHANGELOG.md">Polski</a> | <strong>English</strong> | <a href="README_EN.md">README</a></p>
-
-# Changelog — AURA-3D AGA Engine
+- **Full 3D Pipeline Modularization (`engine/aura3d_*.i`):** Split `aura3d_v2.i` into 5 self-contained core modules (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) with zero game-specific dependencies.
+- **True 3D Directional Sun Lighting (`aura3d_calc_cam_sun`):** Fixed world-space sun vector transformed per frame into camera space for consistent 3D Lambertian shading across full `360°` rotation.
+- **Hierarchical 3D Subobjects (`draw_subobject_v2`) & 3D Particles (`aura3d_particles.i`):** Added independently rotating 3D turrets and radar rings, a 128-star Z-buffered 3D starfield (`aura3d_draw_starfield`), and a 64-particle Z-buffered 3D particle system.
+- **Interrupt-Free Paula DMA Audio Subsystem (`engine/paula_hal.i` + `engine/paula_mixer.i`):** Eliminated Level 4 IRQ audio glitches; channels `AUD0/1` stream `28 kHz` stereo music via hardware `INTREQR` double-buffer sync (`8192 B` per half-buffer), while `AUD2/3` drive priority SFX and voice playback with automatic silence gating.
 
 ## v2.0.0 — Native 3D AGA Engine: 640×480 Non-Interlaced (256 Colors), 16-bit Z-Buffer & HAL/IPC Unification (2026-12-10)
 
@@ -10,12 +11,6 @@
 - **Full HAL & IPC v2.0 Unification with `amiga1200-vector-engine`:** Shares 7 modular core files (`engine_ipc.i` v2.0, `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `disk_loader.i`, `vector_engine_unified.i`, `hp_meshes.i`).
 - **New 4-Act Engine Showcase (`tools/gen_aura_showcase.py` + `demo_v1/main.s`):** Titanium-gold Trefoil Knot 3D (672 tris), *Aether Falcon 3D* starfighter, Reactor Ring with Z-buffered orbiting energy cores, and 128 Z-tested 3D stars.
 - **MC68040 Fixes & Cleanup:** Fixed register `d4` (`ul`) clobbering in `draw_uv_gouraud_z_tri`, expanded `v2_g_edge_buf` to `480×40` bytes (`19,200 B`), preserved zero `d0` in `clear_chunky`, and cleaned up legacy `tools/` scripts.
-
-
-
-| 1. Titanium-Gold Trefoil Knot 3D | 2. *Aether Falcon 3D* Starfighter | 3. Reactor Ring + 2 Orbiting Cores | 4. Trefoil Knot + Orbiting Cores |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/v2_showcase_1.png" width="180"> | <img src="docs/v2_showcase_2.png" width="180"> | <img src="docs/v2_showcase_3.png" width="180"> | <img src="docs/v2_showcase_4.png" width="180"> |
 
 ---
 
@@ -189,9 +184,3 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 </p>
 - **M68020+ / AGA Architecture:** locked `50.00 Hz PAL` frame pipeline (`wait_vbl`), double-buffered screens, XOR prefix polygon filler (`fill_lut`), and Blitter hardware anti-aliasing (`BLTCON0=$1dfc`).
 - **Paula 4CH DMA Audio & WHDLoad Slave v17:** Kickstart-free boot (`ws_KickSize=0`) relocating Hunk segments directly into Fast/Chip RAM.
-
-## [2026-12-15] Modular Aura 3D & Paula DMA Architecture (`v2.0.3`)
-
-## Modular Architecture Update (`v2.0.3` — `engine/`)
-- **3D Pipeline (`aura3d_v2.i`):** split into 5 self-contained modules (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) featuring 3D directional sun lighting, 128-star 3D Z-buffered starfield (`aura3d_draw_starfield`), hierarchical 3D subobjects (`draw_subobject_v2` — turrets and radar rings), and 64 Z-buffered 3D particles.
-- **Paula Audio Subsystem (`paula14_dsp.i`):** split into `paula_hal.i` and `paula_mixer.i` (interrupt-free `28 kHz` double-buffered DMA with `INTREQR` hardware block sync on `AUD0/1` and priority SFX/voice channel on `AUD2/3`).
