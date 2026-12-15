@@ -27,6 +27,11 @@
 
 ---
 
+## Pełna Architektura Silnika Aura 3D AGA (`v2.0.3` — 16 Modułów M68k)
+- **Potok 3D (`aura3d_v2.i`):** `aura3d_math.i` (macierze 3×3, rzutowanie `640×480`), `aura3d_mesh.i` (siatki, oświetlenie kierunkowe 3D ze słońca, pod-obiekty `draw_subobject_v2`, pole 128 gwiazd 3D), `aura3d_raster.i` (skanlinie UV + 16-bit Z-Buffer), `aura3d_envmap.i` (odbicia) oraz `aura3d_particles.i` (64 cząsteczki 3D).
+- **Audio Paula DMA (`paula14_dsp.i`):** `paula_hal.i` + `paula_mixer.i` (bezprzerwaniowe DMA `28 kHz`, muzyka `AUD0/1` z `INTREQR`, SFX i głos `AUD2/3`).
+- **Sprzęt AGA & I/O:** `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`, `engine_ipc.i` (`ABI v2.0`), `disk_loader.i`, `vector_engine_unified.i`.
+
 ## Unifikacja Rdzenia v2.0.3 (`engine/` — Współdzielony HAL & IPC z `amiga1200-vector-engine`)
 
 Od wersji **`v2.0.3`** oba silniki (`aura3d-aga-engine` oraz [`amiga1200-vector-engine`](https://github.com)) współdzielą **7 identycznych, hermetycznych modułów rdzenia `640×480 Non-Interlaced`**:
