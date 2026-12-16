@@ -71,8 +71,7 @@ vec_play_ipc_cutscene:
     ; Plynny wjazd Letterbox (0 -> 16 px) + panel narratora
     bsr.w   cine_update_and_draw
 
-    move.b  #1,swap_ready
-    jsr     c2p_640x480_to_aga
+    jsr     c2p_160x128_to_aga
     move.b  #1,swap_ready
 .wv:tst.b   swap_ready
     bne.s   .wv
