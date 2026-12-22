@@ -63,7 +63,7 @@ mainloop:
     move.w  #trefoil3d_vert_count,d7
     moveq   #0,d4
     moveq   #0,d5
-    moveq   #0,d6
+    move.w  #250,d6
     bsr.w   transform_and_project_verts
 
     lea     trefoil3d_uv_mesh(pc),a0
@@ -87,7 +87,7 @@ mainloop:
     move.w  #trefoil3d_vert_count,d7
     moveq   #0,d4
     moveq   #0,d5
-    moveq   #0,d6
+    move.w  #250,d6
     bsr.w   transform_and_project_verts
 
     lea     trefoil3d_uv_mesh(pc),a0
@@ -138,7 +138,7 @@ mainloop:
     move.w  #torus3d_vert_count,d7
     moveq   #0,d4
     moveq   #0,d5
-    moveq   #0,d6
+    move.w  #250,d6
     bsr.w   transform_and_project_verts
 
     lea     torus3d_uv_mesh(pc),a0
@@ -286,7 +286,7 @@ uv_tex_bank:     incbin "uv_textures.bin"
     cnop    0,4
 aga_pal256:      incbin "pal256.bin"
     cnop    0,4
-shade_lut_v2:    incbin "shade_lut_v2.bin"
+; shade_lut_v2:    incbin "shade_lut_v2.bin"
 
     section sintab_p,data_p
     cnop    0,4
@@ -449,6 +449,12 @@ cam_oy:         dc.w 0
 cam_oz:         dc.w -250
 cam_sin:        dc.w 0
 cam_cos:        dc.w 256
+cam_x:          dc.l 0
+cam_y:          dc.l 0
+cam_z:          dc.l 0
+cam_x:          dc.l 0
+cam_y:          dc.l 0
+cam_z:          dc.l 0
 user_yaw:       dc.w 0
 user_pitch:     dc.w 0
 user_zoom:      dc.w 0

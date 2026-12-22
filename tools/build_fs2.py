@@ -1,0 +1,207 @@
+import struct
+
+def write_lha_archive(lha_path, base_dir):
+    out = bytearray()
+    for r_dir, dirs, files in os.walk(base_dir):
+        dirs.sort()
+        for fn in sorted(files):
+            fp = os.path.join(r_dir, fn)
+            rel = os.path.relpath(fp, base_dir).replace("/", "\\")
+            data = open(fp, "rb").read()
+            sz = len(data)
+            crc = 0
+            for b in data:
+                crc ^= b
+                for _ in range(8):
+                    crc = (crc >> 1) ^ 0xA001 if (crc & 1) else (crc >> 1)
+            name_b = rel.encode("ascii", "ignore")
+            hdr = bytearray([0, 0])
+            hdr.extend(b"-lh0-")
+            hdr.extend(struct.pack("<I", sz))
+            hdr.extend(struct.pack("<I", sz))
+            hdr.extend(struct.pack("<I", 0x26210000))
+            hdr.extend(b"\x20\x00")
+            hdr.append(len(name_b))
+            hdr.extend(name_b)
+            hdr.extend(struct.pack("<H", crc))
+            hdr[0] = len(hdr) - 2
+            hdr[1] = sum(hdr[2:]) & 0xFF
+            out.extend(hdr)
+            out.extend(data)
+    out.append(0)
+    open(lha_path, "wb").write(out)
+
+import argparse, os, re, shutil, subprocess, zipfile
+def write_whdload_info(path, slave_name="AstralFrontier.slave"):
+    # Minimalna ikona WHDLoad .info dla AmigaOS / THEA1200
+    hdr = bytearray(78)
+    hdr[0:2] = b"\xe3\x10"
+    hdr[2:4] = b"\x00\x01"
+    hdr[48] = 4  # WBDISK/WBPROJECT
+    open(path, "wb").write(hdr)
+
+
+def build_fs2(root, profile="thea1200", lang="pl"):
+    rd = os.path.join(root, "releases")
+    os.makedirs(rd, exist_ok=True)
+    tmp_w = f"/tmp/_fs2_{profile}"
+    shutil.rmtree(tmp_w, ignore_errors=True)
+    gd, ed, dd = os.path.join(tmp_w, "fs2_game"), os.path.join(tmp_w, "engine"), os.path.join(tmp_w, "engine/sys_amiga")
+    shutil.copytree(os.path.join(root, "fs2_game"), gd)
+    shutil.copytree(os.path.join(root, "engine"), ed)
+    shutil.copytree(os.path.join(root, "engine/sys_amiga"), dd, dirs_exist_ok=True)
+
+    sl_p = os.path.join(ed, "whdload_slave.s")
+    sl = open(sl_p).read().replace("dc.w 17,$0024", "dc.w 17,$0026").replace("dc.l $00400000", "dc.l $00780000")
+    open(sl_p, "w").write(sl)
+
+    pkg_name = "AstralFrontier_OpenSpace_AGA"
+    stage = os.path.join(tmp_w, "stage")
+    pkg = os.path.join(stage, pkg_name)
+    os.makedirs(pkg, exist_ok=True)
+    exe = os.path.join(pkg, "AstralFrontier")
+    slv = os.path.join(pkg, f"{pkg_name}.slave")
+
+    cpu = "-m68060" if profile in ("thea1200", "060", "cleanroom") else "-m68020"
+    defs = ["-DFULL_RES", "-DWIDESCREEN_16_9"] if profile in ("thea1200", "060", "cleanroom") else []
+    if profile in ("thea1200", "060", "cleanroom"):
+        defs.append("-DM68060")
+
+    if profile == "cleanroom":
+        tr_map = [
+            ("FREESPACE 2", "ASTRAL FRONTIER"),
+            ("GTVA", "SOLARIS"),
+            ("SHIVANIE", "KRYONIE"),
+            ("SHIVAN", "KRYON"),
+            ("GTC FENRIS", "VALKYRIE"),
+            ("FENRIS", "VALKYRIE"),
+            ("GTF HERCULES", "FALCON"),
+            ("HERCULES", "FALCON"),
+            ("SF MARA", "VIPER"),
+            ("SD LUCIFER", "LEVIATHAN"),
+            ("LUCIFER", "LEVIATHAN"),
+            ("NEPHILIM", "HORNET"),
+            ("DEIMOS", "TITAN"),
+            ("CAPELLA", "VEGA"),
+            ("SUBACH HL7", "PULSE MK1"),
+            ("PROMETHEUS R", "PLASMA MK2"),
+            ("MX50", "STINGER"),
+            ("HORNET", "STRIKER"),
+        ]
+        for fn in os.listdir(gd):
+            if fn.endswith((".s", ".i")):
+                fp = os.path.join(gd, fn)
+                txt = open(fp, "r", encoding="utf-8", errors="ignore").read()
+                for src_w, dst_w in tr_map:
+                    txt = txt.replace(f'"{src_w}"', f'"{dst_w}"')
+                    txt = re.sub(r'("[^"]*?)\b' + re.escape(src_w) + r'\b([^"]*?")', lambda m: m.group(1) + dst_w + m.group(2), txt)
+                open(fp, "w", encoding="utf-8").write(txt)
+
+    if lang == "en":
+        en_map = [
+            ("XXV WIEK  LUDZKOSC WYRUSZYLA W KOSMOS NIE JAKO ZJEDNOCZONA RASA", "25TH CENTURY  HUMANITY DID NOT REACH THE STARS AS A UNITED RACE"),
+            ("PO WIELKIEJ WOJNIE KOLONIE PRZYSIEGLY  NIGDY WIECEJ", "AFTER THE GREAT WAR THE COLONIES SWORE  NEVER AGAIN"),
+            ("MINELO 40 LAT  FEDERACJA WYSYLA TASK FORCE 55 DO UKLADU DURIUS", "40 YEARS LATER  THE FEDERATION DISPATCHES TASK FORCE 55 TO DURIUS"),
+            ("FNS ARTEMIS  KRAZOWNIK LOTNISKOWIEC PIATEJ FLOTY", "FNS ARTEMIS  FIFTH FLEET CRUISER CARRIER"),
+            ("FNS ARTEMIS   PIATA FLOTA FEDERACJI SOLARIS", "FNS ARTEMIS   FIFTH FLEET ATLANTIC FEDERATION"),
+            ("KPT GILES AHAB CAVILL   DOWODCA SKRZYDLA", "CAPT GILES AHAB CAVILL   WING LEADER CAG"),
+            ("WITAJ NA POKLADZIE PORUCZNIKU ROSS", "WELCOME ABOARD LIEUTENANT ROSS"),
+            ("SPACJA  LPM   PRZEJDZ DO HANGARU FNS ARTEMIS", "SPACE  LMB   ENTER FNS ARTEMIS HANGAR"),
+            ("SPACJA  LPM   ODPRAWA KOMUNIKATORA FLOTY", "SPACE  LMB   FLEET COMMUNIQUE BRIEFING"),
+            ("KLAWISZ 1     ZMIEN OPERACJE KAMPANII SOLARIS", "KEY 1         CYCLE SOLARIS CAMPAIGN OPERATION"),
+            ("KLAWISZ 3     POWTORZ PRZELOT NAD FNS ARTEMIS", "KEY 3         REPLAY FNS ARTEMIS FLYBY"),
+            ("RANGA: KADET SOLARIS", "RANK: SOLARIS CADET"),
+            ("ODPRAWA TAKTYCZNA ESKADRY", "SQUADRON TACTICAL BRIEFING"),
+            ("UZBROJENIE GLOWNE:", "PRIMARY WEAPON:"),
+            ("UZBROJENIE DODATKOWE:", "SECONDARY WEAPON:"),
+            ("SPACJA  LPM   START MISJI BOJOWEJ", "SPACE  LMB   LAUNCH COMBAT SORTIE"),
+            ("SOLARIS AKT 1 UKONCZONY   SEKTOR ZABEZPIECZONY", "SOLARIS ACT I COMPLETE   SECTOR SECURED"),
+            ("FNS ARTEMIS POWRACA DO BAZY FLOTY", "FNS ARTEMIS RETURNS TO FLEET BASE"),
+            ("OPERACJA ZAKONCZONA SUKCESEM", "OPERATION ACCOMPLISHED"),
+            ("WSZYSTKIE JEDNOSTKI WROGA ZNISZCZONE", "ALL HOSTILE FORCES DESTROYED"),
+            ("WYNIK KONCOWY:", "FINAL SCORE:"),
+            ("NACISNIJ SPACJE LUB LPM  NASTEPNA MISJA", "PRESS SPACE OR LMB  NEXT SORTIE"),
+            ("KADET", "CADET"),
+            ("PORUCZNIK", "LIEUTENANT"),
+            ("KAPITAN", "CAPTAIN"),
+            ("KOMANDOR", "COMMANDER"),
+            ("ADMIRAL", "ADMIRAL"),
+            ("KADET SOLARIS", "SOLARIS CADET"),
+            ("PORUCZNIK FLOTY", "FLEET LIEUTENANT"),
+            ("KAPITAN ESKADRY", "SQUADRON CAPTAIN"),
+            ("KOMANDOR TASK FORCE", "TASK FORCE COMMANDER"),
+            ("ADMIRAL FLOTY", "FLEET ADMIRAL"),
+            ("CIAG SILNIKA", "THROTTLE"),
+            ("PODSYS", "SUBSYS"),
+            ("KADLUB GLOWNY", "MAIN HULL"),
+            ("DYSTANS CELU", "TARGET DIST"),
+            ("TARCZE VIPER DEFENDER", "VIPER DEFENDER SHIELDS"),
+            ("ATAKUJ MOJ CEL", "ATTACK MY TARGET"),
+            ("ZESTRZELENIA", "KILLS"),
+            ("AKT I SOLARIS", "ACT I SOLARIS"),
+            ("AKT II BLACK SUN", "ACT II BLACK SUN"),
+            ("AKT III ALBION", "ACT III ALBION"),
+            ("DZIALKA", "PRIMARY"),
+            ("RAKIETY", "SECONDARY"),
+            ("KOMUNIKATOR FLOTY SOLARIS   TRANSKRYPT VN", "SOLARIS FLEET COMMUNIQUE   VN TRANSCRIPT"),
+            ("CELE OPERACJI TASK FORCE 55", "TASK FORCE 55 MISSION OBJECTIVES"),
+            ("SPACJA  LPM   KOLEJNA STRONA DIALOGU VN", "SPACE  LMB   NEXT VN DIALOGUE PAGE"),
+            ("ENTER         NATYCHMIASTOWY START MISJI BOJOWEJ", "ENTER         LAUNCH COMBAT SORTIE NOW"),
+            ("TARCZE:", "SHIELDS:"),
+            ("KADLUB:", "HULL:"),
+            ("PREDKOSC:", "SPEED:"),
+            ("ENERGIA:", "ENERGY:"),
+            ("CEL:", "TARGET:"),
+            ("BRAK CELU", "NO TARGET"),
+            ("RAKIETY:", "MISSILES:"),
+            ("WYNIK:", "SCORE:"),
+            ("FALA:", "WAVE:"),
+        ]
+        for fn in os.listdir(gd):
+            if fn.endswith((".s", ".i")):
+                fp = os.path.join(gd, fn)
+                txt = open(fp, "r", encoding="utf-8", errors="ignore").read()
+                for src_w, dst_w in en_map:
+                    txt = txt.replace(f'"{src_w}"', f'"{dst_w}"')
+                open(fp, "w", encoding="utf-8").write(txt)
+
+    subprocess.run(["vasmm68k_mot", cpu, *defs, "-Fhunkexe", "-kick1hunks", "-nosym", "-I.", "-I../engine", "-I../demo_v1", "freespace2.s", "-o", exe], cwd=gd, check=True)
+    subprocess.run(["vasmm68k_mot", cpu, *defs, "-Fhunkexe", "-nosym", "-I.", "whdload_slave.s", "-o", slv], cwd=ed, check=True)
+    os.chmod(exe, 0o755)
+    if os.path.exists(os.path.join(root, "README.txt")):
+        shutil.copy2(os.path.join(root, "README.txt"), os.path.join(pkg, "README.txt"))
+    for d_src in (os.path.join(root, "data"), os.path.join(gd, "data")):
+        if os.path.isdir(d_src):
+            shutil.copytree(d_src, os.path.join(pkg, "data"), dirs_exist_ok=True)
+
+    tt = (f"SLAVE={pkg_name}.slave", "NoMMU")
+    write_whdload_info(os.path.join(pkg, f"{pkg_name}.info"), tt)
+    write_whdload_info(os.path.join(stage, f"{pkg_name}.info"), tt)
+    os.makedirs(os.path.join(stage, "S"), exist_ok=True)
+    with open(os.path.join(stage, "S", "startup-sequence"), "w") as f:
+        f.write(f"cd {pkg_name}\nAstralFrontier\n")
+
+    sfx = lang.upper()
+    zip_path = os.path.join(rd, f"AstralFrontier_Solaris_AGA_{sfx}_THEA1200.zip")
+    if os.path.exists(zip_path): os.remove(zip_path)
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for r_dir, dirs, files in os.walk(stage):
+            dirs.sort()
+            for fn in sorted(files):
+                fp = os.path.join(r_dir, fn)
+                zf.write(fp, os.path.relpath(fp, stage))
+    lha_path = os.path.join(rd, f"AstralFrontier_Solaris_AGA_{sfx}.lha")
+    if os.path.exists(lha_path): os.remove(lha_path)
+    write_lha_archive(lha_path, stage)
+    shutil.rmtree(tmp_w, ignore_errors=True)
+    print(f"BUILD OK [{profile} / {sfx}]:\n  ZIP: {zip_path}\n  LHA: {lha_path}")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--profile", choices=("standard", "thea1200", "060", "cleanroom"), default="thea1200")
+    ap.add_argument("--lang", choices=("pl", "en", "all"), default="all")
+    args = ap.parse_args()
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    langs = ("pl", "en") if args.lang == "all" else (args.lang,)
+    for lg in langs:
+        build_fs2(root, args.profile, lg)
