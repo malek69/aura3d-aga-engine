@@ -2,7 +2,7 @@
 
 ---
 
-# Indeks Funkcji API (843)
+# Indeks Funkcji API (854)
 
 ## demo_v1/aura_showcase_meshes.i (8)
 
@@ -146,7 +146,7 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [5](code://engine/aura3d_raster.i:5) | **draw_uv_z_tri** | Procedura modulu |
-| [224](code://engine/aura3d_raster.i:224) | **scan_uvz_edge** | Procedura modulu |
+| [230](code://engine/aura3d_raster.i:230) | **scan_uvz_edge** | Procedura modulu |
 
 ## engine/aura_loader.i (2)
 
@@ -155,13 +155,12 @@
 | [6](code://engine/aura_loader.i:6) | **ld_init** | Procedura modulu |
 | [106](code://engine/aura_loader.i:106) | **ld_uncrunch** | Procedura modulu |
 
-## engine/c2p_chunky.i (3)
+## engine/c2p_chunky.i (2)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
-| [2](code://engine/c2p_chunky.i:2) | **c2p_640x480_to_aga** | Procedura modulu |
-| [506](code://engine/c2p_chunky.i:506) | **c2p_exp** | Procedura modulu |
-| [509](code://engine/c2p_chunky.i:509) | **c2p_160x128_to_aga** | Procedura modulu |
+| [60](code://engine/c2p_chunky.i:60) | **c2p_640x480_to_aga** | Procedura modulu |
+| [139](code://engine/c2p_chunky.i:139) | **c2p_160x128_to_aga** | Procedura modulu |
 
 ## engine/cinematic_fx.i (6)
 
@@ -817,6 +816,23 @@
 |---:|---|---|
 | [2](code://engine/flight_ctrl.i:2) | **flight_update_360** | Procedura modulu |
 
+## engine/gfx_engine.i (12)
+
+| Linia | Funkcja | Opis |
+|---:|---|---|
+| [19](code://engine/gfx_engine.i:19) | **sys_takeover** | Procedura modulu |
+| [101](code://engine/gfx_engine.i:101) | **bm_build_copper** | Procedura modulu |
+| [161](code://engine/gfx_engine.i:161) | **bm_set_cop_planes** | Procedura modulu |
+| [177](code://engine/gfx_engine.i:177) | **bm_set_draw_planes** | Procedura modulu |
+| [188](code://engine/gfx_engine.i:188) | **sys_restore** | Procedura modulu |
+| [226](code://engine/gfx_engine.i:226) | **wait_vbl** | Procedura modulu |
+| [263](code://engine/gfx_engine.i:263) | **swap_buffers** | Procedura modulu |
+| [270](code://engine/gfx_engine.i:270) | **load_aga_256_palette** | Procedura modulu |
+| [334](code://engine/gfx_engine.i:334) | **vbl_int_node** | Procedura modulu |
+| [340](code://engine/gfx_engine.i:340) | **vbl_srv_name** | Procedura modulu |
+| [342](code://engine/gfx_engine.i:342) | **vbl_srv_on** | Procedura modulu |
+| [345](code://engine/gfx_engine.i:345) | **vbl_music_server** | Procedura modulu |
+
 ## engine/ground_grid.i (2)
 
 | Linia | Funkcja | Opis |
@@ -905,8 +921,8 @@
 |---:|---|---|
 | [5](code://engine/paula_mixer.i:5) | **p14_fill_mus_blk** | Procedura modulu |
 | [28](code://engine/paula_mixer.i:28) | **p14_trigger_sfx** | Procedura modulu |
-| [70](code://engine/paula_mixer.i:70) | **pt_music** | Procedura modulu |
-| [71](code://engine/paula_mixer.i:71) | **paula14_mix_frame** | Procedura modulu |
+| [74](code://engine/paula_mixer.i:74) | **pt_music** | Procedura modulu |
+| [75](code://engine/paula_mixer.i:75) | **paula14_mix_frame** | Procedura modulu |
 
 ## engine/planar_shadow.i (3)
 

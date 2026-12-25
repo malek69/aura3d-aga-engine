@@ -34,7 +34,7 @@ p14_trigger_sfx:
         tst.w   d1
         bne.s   .do_trg
         tst.w   p14_voice_hold
-        bne.s   .trg_done
+        bne.w   .trg_done
 .do_trg:
         cmp.w   #4,d1
         blt.s   .no_vh
@@ -45,7 +45,7 @@ p14_trigger_sfx:
         lsr.w   #1,d2
         move.w  d0,d3
         subq.w  #1,d3
-        bmi.s   .trg_done
+        bmi.w   .trg_done
 .cv_lp: move.w  (a0)+,d1
         asr.w   #8,d1
         move.b  d1,(a1)+
@@ -62,6 +62,10 @@ p14_trigger_sfx:
         move.w  #126,$d6(a6)
         move.w  #64,$d8(a6)
         move.w  #$820c,$96(a6)
+        move.l  #p14_zero_b0,$c0(a6)
+        move.w  #64,$c4(a6)
+        move.l  #p14_zero_b0,$d0(a6)
+        move.w  #64,$d4(a6)
         move.w  #25,p14_dma_active
 .trg_done:
         movem.l (sp)+,d0-d3/a0-a2/a6
@@ -69,28 +73,29 @@ p14_trigger_sfx:
 
 pt_music:
 paula14_mix_frame:
-        movem.l a2/a6,-(sp)
+        movem.l d0/a2/a6,-(sp)
         lea     $dff000,a6
         ; Utrzymuj glosnosc muzyki (56 gdy gra, 0 gdy brak muzyki lub wyciszona)
         tst.b   p14_mute_flag
         bne.s   .m_off
         tst.l   p14_mus_len
         beq.s   .m_off
-        move.w  #56,$a8(a6)
-        move.w  #56,$b8(a6)
-        ; Sprawdz czy Paula zakonczyla poprzedni polbufor 8192 B (bit 7 w INTREQR $dff01e)
-        btst    #7,$1f(a6)
+        move.w  #26,$a8(a6)
+        move.w  #26,$b8(a6)
+        move.w  $1e(a6),d0
+        btst    #7,d0
         beq.s   .chk_sfx
-        move.w  #$0080,$9c(a6)      ; wyczysc znacznik bloku AUD0
-        eor.w   #1,p14_buf_idx
+        move.w  #$0180,$9c(a6)
         tst.w   p14_buf_idx
-        beq.s   .q_b0
+        bne.s   .q_b1
+        move.w  #1,p14_buf_idx
         lea     p14_mus_b0,a2
         bsr.w   p14_fill_mus_blk
         move.l  #p14_mus_b0,$a0(a6)
         move.l  #p14_mus_b0,$b0(a6)
         bra.s   .chk_sfx
-.q_b0:  lea     p14_mus_b1,a2
+.q_b1:  clr.w   p14_buf_idx
+        lea     p14_mus_b1,a2
         bsr.w   p14_fill_mus_blk
         move.l  #p14_mus_b1,$a0(a6)
         move.l  #p14_mus_b1,$b0(a6)
@@ -109,10 +114,10 @@ paula14_mix_frame:
         bne.s   .mx_dn
         clr.w   $c8(a6)
         clr.w   $d8(a6)
-.mx_dn: movem.l (sp)+,a2/a6
+.mx_dn: movem.l (sp)+,d0/a2/a6
         rts
 
-        section aura_bss,bss_p
+        section aura_bss,data_p
         even
 p14_ext_mus_ptr: ds.l 1
 p14_ext_fb_ptr:  ds.l 1

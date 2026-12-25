@@ -1,3 +1,12 @@
+## v2.0.4 — 2026-12-26 (Bare-Metal AGA 640×480, Paula Chip RAM Audio & 32-bit Kalms C2P)
+
+### Synced from *Astral Frontier: Solaris v2.0.4*
+* **Bare-Metal AGA `640×480` (`engine/gfx_engine.i`):** custom `bm_copper` copperlist (256 colors, 24-bit palette across 8 `BPLCON3` banks, `0× LoadRGB32`), double buffering in `chip_gfx,bss_c`, `LOF` switching in `vbl_music_server`, `DIWSTOP=$1cc1` (exact `480` lines), hardware `VPOSR` `wait_vbl`.
+* **32-bit Mikael Kalms C2P (`engine/c2p_chunky.i`):** single-pass `c2p1x1_8_c5` (zero lookup tables/multiplies, `1000/1000` bit-exact, `7.0×` faster on `Turbo 68040 JIT`).
+* **Paula Chip RAM Audio (`engine/paula_hal.i`, `engine/paula_mixer.i`):** `section chip_mod,data_c` (`MEMF_CHIP`), `32 768` B (`1.16 s`) double buffer @ `28 150 Hz` (`signed 8-bit PCM`), 4-line DMA latch wait.
+* **Rasterizer & Peripherals (`engine/aura3d_raster.i`, `engine/thea1200_hw.i`):** inner loop `.px_lp` cleanup and bare-metal `aga_apply_24bit_fade` via `load_aga_256_palette`.
+* **Docs:** added `docs/wiki/Home.md` links to `README.md` / `README_EN.md` and regenerated Wiki.
+
 ## v2.0.3 — Modular 3D Architecture (16 Modules), 3D Directional Lighting, Subobjects & Interrupt-Free Paula DMA Audio (2026-12-15)
 
 - **Full 3D Pipeline Modularization (`engine/aura3d_*.i`):** Split `aura3d_v2.i` into 5 self-contained core modules (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) with zero game-specific dependencies.

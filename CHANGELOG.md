@@ -1,3 +1,12 @@
+## v2.0.4 — 2026-12-26 (Bare-Metal AGA 640×480, Audio Paula Chip RAM & 32-bit C2P Kalms)
+
+### Zsynchronizowano z *Astral Frontier: Solaris v2.0.4*
+* **Bare-Metal AGA `640×480` (`engine/gfx_engine.i`):** własna copperlista `bm_copper` (256 kolorów, 24-bitowa paleta w 8 bankach `BPLCON3`, `0× LoadRGB32`), podwójne buforowanie w `chip_gfx,bss_c`, `LOF` w `vbl_music_server`, `DIWSTOP=$1cc1` (dokładnie `480` linii), sprzętowy `VPOSR` `wait_vbl`.
+* **32-bitowy C2P Miki Kalmsa (`engine/c2p_chunky.i`):** 1-przebiegowy `c2p1x1_8_c5` (zero lookupów i mnożeń, `1000/1000` bit-for-bit, `7.0×` szybciej na `Turbo 68040 JIT`).
+* **Audio Paula Chip RAM (`engine/paula_hal.i`, `engine/paula_mixer.i`):** `section chip_mod,data_c` (`MEMF_CHIP`), półbufor `32 768` B (`1.16 s`) @ `28 150 Hz` (`signed 8-bit PCM`), 4-liniowe oczekiwanie DMA.
+* **Rasteryzator & peryferia (`engine/aura3d_raster.i`, `engine/thea1200_hw.i`):** mikro-optymalizacja pętli `.px_lp` oraz `aga_apply_24bit_fade` przepisane na bare-metal `load_aga_256_palette`.
+* **Dokumentacja:** dodano linki do `docs/wiki/Home.md` w `README.md` / `README_EN.md` oraz odświeżono Wiki.
+
 ## v2.0.3 — Architektura Modułowa 3D (16 Modułów), Oświetlenie Kierunkowe 3D, Pod-obiekty & Bezprzerwaniowe Audio Paula DMA (2026-12-15)
 
 - **Pełna modularyzacja potoku 3D (`engine/aura3d_*.i`):** Rozbito monolit `aura3d_v2.i` na 5 niezależnych modułów rdzenia (`aura3d_math.i`, `aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_envmap.i`, `aura3d_particles.i`) bez żadnych zależności od konkretnych gier.
