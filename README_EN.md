@@ -1,4 +1,4 @@
-> **Technical Wiki Documentation:** [docs/wiki/Home.md](docs/wiki/Home.md) | [Architecture](docs/wiki/Architecture.md) | [Modules](docs/wiki/Modules.md) | [API Reference](docs/wiki/API-Reference.md)
+> **Technical Wiki Documentation:** [docs/wiki/Home.md](docs/wiki/Home.md) | [Modules](docs/wiki/Modules.md) | [API Reference](docs/wiki/API-Reference.md)
 
 <p align="right"><a href="README.md">Polski</a> | <strong>English</strong> | <a href="CHANGELOG.md">Changelog (PL)</a> | <a href="CHANGELOG_EN.md">Changelog (EN)</a></p>
 
@@ -7,8 +7,8 @@
   <h1>AURA-3D AGA Engine v2.0.4</h1>
   <p><strong>Bare-metal, unified 3D AGA engine for Commodore Amiga 1200 (MC68040) and THEA1200 — native 640×480 Non-Interlaced (256 colors)</strong></p>
   <p>
-    <a href="https://https://github.com/releases/aura3d_demo_v2_AGA_THEA1200.lha">Download v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
-    <a href="https://https://github.com/releases/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download v2.0.3 FS-UAE .ZIP</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Download v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download v2.0.3 FS-UAE .ZIP</a> &bull;
     <a href="CHANGELOG_EN.md">Changelog</a>
   </p>
 </div>
