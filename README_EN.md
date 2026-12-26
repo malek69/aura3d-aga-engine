@@ -15,6 +15,20 @@
 
 ---
 
+## `Aura3D Battle Cinematic` Tech Demo (`v2.0.7` — `demo_battle/`)
+
+New cinematic battle demo running on **`Aura3D v2.0.7`** (`640×480`, 256-color AGA, `50 Hz`, ProTracker `.MOD`):
+- **4 cinematic 3D camera shots** (`SPACE` switches shot, `ESC / LMB` exits): `CRUISER FLYBY`, `VIPER CHASE CAM`, `ENEMY CHASE CAM`, `BATTLE PANORAMA`.
+- **2 capital ships + 4 AI fighters (2v2):** real `a3d_ai_step` + `a3d_phys_step`, automatic capital-ship LOD (`lodm` / `lod1`).
+- **Thick continuous 3D laser beams (`engine/aura3d_beams.i`):** dynamic `16..256` steps, `2×2` core + `4×4` glow, forward-cone firing (`(tgt - src) · fwd > 0`), broadside salvos + particles.
+- **Performance:** **`10–15 FPS` on physical THEA1200**, **`50 FPS` on PC (Amiberry)**.
+
+| CAM 1/4: Cruiser Flyby | CAM 2/4: Viper Chase Cam | CAM 3/4: Enemy Chase Cam |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/aura3d_battle_cruiser_flyby.jpg" width="280"> | <img src="docs/screenshots/aura3d_battle_viper_chase.png" width="280"> | <img src="docs/screenshots/aura3d_battle_enemy_chase.jpg" width="280"> |
+
+---
+
 ## Engine Showcase Demo (`v2.0.3` — latest built demo package)
 
 > **Note:** the engine source in this repository is at **`v2.0.7`** (all `8` AGA hardware sprites `SPR0`–`SPR7`, `a3d_atan2_256`/`AUD2` fixes, `~45°` banking, `asr #5` inertia, arena leash, `(0,0)` needle filter), while the latest prebuilt showcase demo package remains **`v2.0.3`**.

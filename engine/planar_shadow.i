@@ -20,7 +20,7 @@ project_planar_shadows_3d:
     divs.w  d0,d1
     move.w  d1,shd_inv_ly
 
-    lea     rot_m00(pc),a2
+    lea     rot_m00,a2
 .pps_lp:
     move.w  (a0)+,d0
     move.w  (a0)+,d1
@@ -95,7 +95,7 @@ project_planar_shadows_3d:
     beq.s   .scam_y
 
     movem.l d4-d6/a2,-(sp)
-    lea     cam_m00(pc),a2
+    lea     cam_m00,a2
     move.w  d0,d3
     muls.w  (a2),d3
     move.w  d1,d4

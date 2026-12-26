@@ -15,6 +15,20 @@
 
 ---
 
+## Techdemo Bitewne `Aura3D Battle Cinematic` (`v2.0.7` — `demo_battle/`)
+
+Nowe filmowe demo bitewne na rdzeniu **`Aura3D v2.0.7`** (`640×480`, 256 kolorów AGA, `50 Hz`, ProTracker `.MOD`):
+- **4 ujęcia reżyserskie kamery 3D** (`SPACJA` zmienia ujęcie, `ESC / LPM` wychodzi): `CRUISER FLYBY`, `VIPER CHASE CAM`, `ENEMY CHASE CAM`, `BATTLE PANORAMA`.
+- **2 okręty liniowe + 4 myśliwce AI (2v2):** prawdziwe `a3d_ai_step` + `a3d_phys_step`, automatyczny LOD flagowców (`lodm` / `lod1`).
+- **Grube, ciągłe wiązki laserowe 3D (`engine/aura3d_beams.i`):** dynamiczne kroki `16..256`, rdzeń `2×2` + otoczka `4×4`, strzał z dziobu (`(tgt - src) · fwd > 0`), salwy burtowe + cząsteczki.
+- **Wydajność:** **`10–15 FPS` na fizycznym THEA1200**, **`50 FPS` na PC (Amiberry)**.
+
+| CAM 1/4: Cruiser Flyby | CAM 2/4: Viper Chase Cam | CAM 3/4: Enemy Chase Cam |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/aura3d_battle_cruiser_flyby.jpg" width="280"> | <img src="docs/screenshots/aura3d_battle_viper_chase.png" width="280"> | <img src="docs/screenshots/aura3d_battle_enemy_chase.jpg" width="280"> |
+
+---
+
 ## Demo Pokazowe Silnika (`v2.0.3` — ostatnia zbudowana paczka demo)
 
 > **Uwaga:** kod silnika w repozytorium jest w wersji **`v2.0.7`** (wszystkie `8` sprite'ów AGA `SPR0`–`SPR7`, naprawa `a3d_atan2_256`/`AUD2`, filmowy `roll ~45°`, bezwładność `asr #5`, bezpiecznik areny, filtr igieł `(0,0)`), natomiast ostatnia skompilowana paczka dema pokazowego pozostaje z wersji **`v2.0.3`**.
