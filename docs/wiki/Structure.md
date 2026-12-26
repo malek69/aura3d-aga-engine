@@ -1,175 +1,215 @@
-**Nawigacja:** [Strona Główna](Home.md) | [Moduły](Modules.md) | [Stałe & Rejestry](Constants.md) | [Struktura](Structure.md) | [Indeks API](API-Reference.md) | [Architektura](Architecture.md) | [Dystrybucja .HDF](Distribution-HDF.md)
+**Nawigacja:** [Strona Główna](Home.md) | [Architektura](Architecture.md) | [Mapa Pamięci](Memory-Map.md) | [AGA & Paula](Hardware-AGA-Paula.md) | [Moduły](Modules.md) | [Stałe & Rejestry](Constants.md) | [Struktura](Structure.md) | [Indeks API](API-Reference.md)
 
 ---
 
-# Struktura plików (169)
+# Drzewo Plików (207)
 
-- `...`
-- `.aider.chat.history.md`
-- `.aider.input.history`
-- `.aider.tags.cache.v4/cache.db`
-- `.aider.tags.cache.v4/cache.db-shm`
-- `.aider.tags.cache.v4/cache.db-wal`
-- `.clinerules`
-- `.gitignore`
-- `.kilocoderules`
-- `.zed/settings.json`
-- `AGENTS.md`
-- `CHANGELOG.md`
-- `CHANGELOG_EN.md`
-- `LICENSE`
-- `README.md`
-- `README_EN.md`
-- `assets_raw/hero_scene.obj`
-- `assets_raw/models/net_model.obj`
-- `assets_raw/shuttle.obj`
-- `assets_raw/splash_v114.png`
-- `assets_raw/textures/tex0_titanium_panels.png`
-- `assets_raw/textures/tex1_cyber_grid.png`
-- `assets_raw/textures/tex2_amber_stone.png`
-- `assets_raw/textures/tex3_crystal_ice.png`
-- `cutscenes_vec3d/VectorCutscene3D`
-- `cutscenes_vec3d/scene_mesh.vec`
-- `cutscenes_vec3d/shuttle.vec`
-- `cutscenes_vec3d/vespera.vec`
-- `docs/Aura3D_AGA_020.lha`
-- `docs/Aura3D_AGA_020_FSUAE.zip`
-- `docs/Aura3D_AGA_060.lha`
-- `docs/Aura3D_AGA_060_FSUAE.zip`
-- `docs/Aura3D_AGA_THEA1200.lha`
-- `docs/Aura3D_AGA_THEA1200_FSUAE.zip`
-- `docs/ENGINE_v1.0.md`
-- `docs/ENGINE_v1.1.md`
-- `docs/ENGINE_v1.13.md`
-- `docs/ENGINE_v1.14.md`
-- `docs/ENGINE_v1.2.md`
-- `docs/ENGINE_v1.3.md`
-- `docs/demo.png`
-- `docs/demo_v1_preview.jpg`
-- `docs/logo.png`
-- `docs/logo_aura3d.png`
-- `docs/logo_v2.png`
-- `docs/shot_hero.png`
-- `docs/shot_morph.png`
-- `docs/shot_shuttle.png`
-- `docs/shot_torus.png`
-- `docs/shot_v113_1.png`
-- `docs/shot_v113_2.png`
-- `docs/shot_v113_3.png`
-- `docs/shot_v113_4.png`
-- `docs/shot_v1143_1.png`
-- `docs/shot_v1143_2.png`
-- `docs/shot_v1143_3.png`
-- `docs/shot_v1143_4.png`
-- `docs/shot_v1143_5.png`
-- `docs/shot_v1143_6.png`
-- `docs/shot_v1143_7.png`
-- `docs/shot_v1143_8.png`
-- `docs/shot_v1144_1.png`
-- `docs/shot_v1144_2.png`
-- `docs/shot_v1144_3.png`
-- `docs/shot_v1144_4.png`
-- `docs/shot_v1144_5.png`
-- `docs/shot_v1144_6.png`
-- `docs/shot_v1144_7.png`
-- `docs/shot_v1144_8.png`
-- `docs/shot_v114_1.png`
-- `docs/shot_v114_2.png`
-- `docs/shot_v114_3.png`
-- `docs/shot_v114_4.png`
-- `docs/shot_v114_5.png`
-- `docs/shot_v114_6.png`
-- `docs/shot_v114_7.png`
-- `docs/shot_v114_8.png`
-- `docs/shot_v1150_1.png`
-- `docs/shot_v1150_2.png`
-- `docs/shot_v1150_3.png`
-- `docs/shot_v13_1.png`
-- `docs/shot_v13_2.png`
-- `docs/shot_v13_3.png`
-- `docs/shot_v13_4.png`
-- `docs/v2_showcase_1.png`
-- `docs/v2_showcase_2.png`
-- `docs/v2_showcase_3.png`
-- `docs/v2_showcase_4.png`
-- `docs/wiki/API-Reference.md`
-- `docs/wiki/Home.md`
-- `docs/wiki/Structure.md`
-- `engine/aura3d_envmap.i`
-- `engine/aura3d_math.i`
-- `engine/aura3d_mesh.i`
-- `engine/aura3d_particles.i`
-- `engine/aura3d_raster.i`
-- `engine/aura3d_v2.i`
-- `engine/aura_loader.i`
-- `engine/aura_os_stub.i`
-- `engine/c2p_chunky.i`
-- `engine/cinematic_fx.i`
-- `engine/copper_sky.i`
-- `engine/cutscene_export.i`
-- `engine/demo_gfx.i`
-- `engine/disk_loader.i`
-- `engine/engine3d_core.i`
-- `engine/engine_ipc.i`
-- `engine/eon_poly_player.i`
-- `engine/exec/execbase.i`
-- `engine/exec/types.i`
-- `engine/fast_clear.i`
-- `engine/flight_ctrl.i`
-- `engine/gfx_engine.i`
-- `engine/graphics/modeid.i`
-- `engine/ground_grid.i`
-- `engine/hp_meshes.i`
-- `engine/hud_fps.i`
-- `engine/input_ctrl.i`
-- `engine/lens_flare.i`
-- `engine/libraries/dos.i`
-- `engine/mirror_reflect.i`
-- `engine/narrator_fx.i`
-- `engine/particle_trail.i`
-- `engine/paula14_dsp.i`
-- `engine/paula_hal.i`
-- `engine/paula_mixer.i`
-- `engine/phong_norm_lut.bin`
-- `engine/planar_shadow.i`
-- `engine/pt_player.i`
-- `engine/realtime_3d.i`
-- `engine/recip_table_32.bin`
-- `engine/scene_player.i`
-- `engine/sincos_tab.i`
-- `engine/terrain_3d.i`
-- `engine/thea1200_hw.i`
-- `engine/utility/tagitem.i`
-- `engine/vec3d_engine.i`
-- `engine/vec_cutscene_module.i`
-- `engine/vector_engine_unified.i`
-- `engine/voxel_space.i`
-- `engine/whdload.i`
-- `engine/whdload_slave.s`
-- `tools/audio_conv.py`
-- `tools/aura_crunch.py`
-- `tools/build_demo.py`
-- `tools/build_fs2.py`
-- `tools/export_solaris_disk.py`
-- `tools/fetch_open_pack.py`
-- `tools/fs2_ai_extract.py`
-- `tools/fs2_mission_parser.py`
-- `tools/fs2_mod_builder.py`
-- `tools/fs2_pof_extract.py`
-- `tools/fs2_story_extract.py`
-- `tools/fs2_tbl_extract.py`
-- `tools/gen_aura_showcase.py`
-- `tools/gen_phong_lut.py`
-- `tools/gen_recip_table.py`
-- `tools/gen_wiki.py`
-- `tools/import_mod_pack.py`
-- `tools/mesh_conv.py`
-- `tools/mod_synth.py`
-- `tools/pack_scenes.py`
-- `tools/png_to_aga.py`
-- `tools/pof_reader.py`
-- `tools/solaris_audio_import.py`
-- `tools/solaris_pof_exporter.py`
-- `tools/solaris_workbench.py`
-- `tools/texbank_builder.py`
-- `uae/dh0/s/startup-sequence`
+```text
+...
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v4/cache.db
+.aider.tags.cache.v4/cache.db-shm
+.aider.tags.cache.v4/cache.db-wal
+.clinerules
+.gitignore
+.kilocoderules
+.zed/settings.json
+AGENTS.md
+CHANGELOG.md
+CHANGELOG_EN.md
+LICENSE
+README.md
+README_EN.md
+ROADMAP.md
+ROADMAP_EN.md
+assets_raw/hero_scene.obj
+assets_raw/models/net_model.obj
+assets_raw/shuttle.obj
+assets_raw/splash_v114.png
+assets_raw/textures/tex0_titanium_panels.png
+assets_raw/textures/tex1_cyber_grid.png
+assets_raw/textures/tex2_amber_stone.png
+assets_raw/textures/tex3_crystal_ice.png
+cutscenes_vec3d/VectorCutscene3D
+cutscenes_vec3d/scene_mesh.vec
+cutscenes_vec3d/shuttle.vec
+cutscenes_vec3d/vespera.vec
+demo_v1/aura_showcase_meshes.i
+demo_v1/chrome_tex.bin
+demo_v1/custom_png_tex.bin
+demo_v1/demo_scenes.i
+demo_v1/demo_tune.mod
+demo_v1/demo_v2_scene.i
+demo_v1/grotto_assets.pak
+demo_v1/imported_mesh.bin
+demo_v1/imported_mesh.i
+demo_v1/logo_bpl1.bin
+demo_v1/logo_bpl2.bin
+demo_v1/main.s
+demo_v1/morph_target.i
+demo_v1/net_obj_mesh.i
+demo_v1/pal256.bin
+demo_v1/scroll_font.bin
+demo_v1/shade_lut_v2.bin
+demo_v1/shuttle_mesh.i
+demo_v1/splash_bpl.bin
+demo_v1/splash_bpl.rle
+demo_v1/splash_pal.bin
+demo_v1/torus_mesh.i
+demo_v1/tunnel_lut.bin
+demo_v1/uv_textures.bin
+demo_v1/v2_textures.bin
+docs/Aura3D_AGA_020.lha
+docs/Aura3D_AGA_020_FSUAE.zip
+docs/Aura3D_AGA_060.lha
+docs/Aura3D_AGA_060_FSUAE.zip
+docs/Aura3D_AGA_THEA1200.lha
+docs/Aura3D_AGA_THEA1200_FSUAE.zip
+docs/ENGINE_v1.0.md
+docs/ENGINE_v1.1.md
+docs/ENGINE_v1.13.md
+docs/ENGINE_v1.14.md
+docs/ENGINE_v1.2.md
+docs/ENGINE_v1.3.md
+docs/demo.png
+docs/demo_v1_preview.jpg
+docs/logo.png
+docs/logo_aura3d.png
+docs/logo_v2.png
+docs/shot_hero.png
+docs/shot_morph.png
+docs/shot_shuttle.png
+docs/shot_torus.png
+docs/shot_v113_1.png
+docs/shot_v113_2.png
+docs/shot_v113_3.png
+docs/shot_v113_4.png
+docs/shot_v1143_1.png
+docs/shot_v1143_2.png
+docs/shot_v1143_3.png
+docs/shot_v1143_4.png
+docs/shot_v1143_5.png
+docs/shot_v1143_6.png
+docs/shot_v1143_7.png
+docs/shot_v1143_8.png
+docs/shot_v1144_1.png
+docs/shot_v1144_2.png
+docs/shot_v1144_3.png
+docs/shot_v1144_4.png
+docs/shot_v1144_5.png
+docs/shot_v1144_6.png
+docs/shot_v1144_7.png
+docs/shot_v1144_8.png
+docs/shot_v114_1.png
+docs/shot_v114_2.png
+docs/shot_v114_3.png
+docs/shot_v114_4.png
+docs/shot_v114_5.png
+docs/shot_v114_6.png
+docs/shot_v114_7.png
+docs/shot_v114_8.png
+docs/shot_v1150_1.png
+docs/shot_v1150_2.png
+docs/shot_v1150_3.png
+docs/shot_v13_1.png
+docs/shot_v13_2.png
+docs/shot_v13_3.png
+docs/shot_v13_4.png
+docs/v2_showcase_1.png
+docs/v2_showcase_2.png
+docs/v2_showcase_3.png
+docs/v2_showcase_4.png
+docs/wiki/API-Reference.md
+docs/wiki/Architecture.md
+docs/wiki/Constants.md
+docs/wiki/Hardware-AGA-Paula.md
+docs/wiki/Home.md
+docs/wiki/Memory-Map.md
+docs/wiki/Modules.md
+docs/wiki/Structure.md
+engine/aura3d_ai.i
+engine/aura3d_beams.i
+engine/aura3d_camera.i
+engine/aura3d_clip.i
+engine/aura3d_envmap.i
+engine/aura3d_math.i
+engine/aura3d_mesh.i
+engine/aura3d_particles.i
+engine/aura3d_physics.i
+engine/aura3d_raster.i
+engine/aura3d_scene.i
+engine/aura3d_v2.i
+engine/aura_loader.i
+engine/aura_os_stub.i
+engine/c2p_chunky.i
+engine/cinematic_fx.i
+engine/copper_sky.i
+engine/cutscene_export.i
+engine/demo_gfx.i
+engine/disk_loader.i
+engine/engine3d_core.i
+engine/engine_ipc.i
+engine/eon_poly_player.i
+engine/exec/execbase.i
+engine/exec/types.i
+engine/fast_clear.i
+engine/flight_ctrl.i
+engine/gfx_engine.i
+engine/graphics/modeid.i
+engine/ground_grid.i
+engine/hp_meshes.i
+engine/hud_fps.i
+engine/input_ctrl.i
+engine/lens_flare.i
+engine/libraries/dos.i
+engine/mirror_reflect.i
+engine/narrator_fx.i
+engine/particle_trail.i
+engine/paula14_dsp.i
+engine/paula_hal.i
+engine/paula_mixer.i
+engine/phong_norm_lut.bin
+engine/planar_shadow.i
+engine/pt_player.i
+engine/realtime_3d.i
+engine/recip_table_32.bin
+engine/scene_player.i
+engine/sincos_tab.i
+engine/terrain_3d.i
+engine/thea1200_hw.i
+engine/utility/tagitem.i
+engine/vec3d_engine.i
+engine/vec_cutscene_module.i
+engine/vector_engine_unified.i
+engine/voxel_space.i
+engine/whdload.i
+engine/whdload_slave.s
+tools/audio_conv.py
+tools/aura_crunch.py
+tools/build_demo.py
+tools/build_fs2.py
+tools/export_solaris_disk.py
+tools/fetch_open_pack.py
+tools/fs2_ai_extract.py
+tools/fs2_mission_parser.py
+tools/fs2_mod_builder.py
+tools/fs2_pof_extract.py
+tools/fs2_story_extract.py
+tools/fs2_tbl_extract.py
+tools/gen_aura_showcase.py
+tools/gen_phong_lut.py
+tools/gen_recip_table.py
+tools/gen_wiki.py
+tools/import_mod_pack.py
+tools/mesh_conv.py
+tools/mod_synth.py
+tools/pack_scenes.py
+tools/png_to_aga.py
+tools/pof_reader.py
+tools/solaris_audio_import.py
+tools/solaris_pof_exporter.py
+tools/solaris_workbench.py
+tools/texbank_builder.py
+uae/dh0/s/startup-sequence
+```

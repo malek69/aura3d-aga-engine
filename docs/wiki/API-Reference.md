@@ -1,4 +1,4 @@
-**Wiki:** [Home](Home.md) | [Architektura](Architecture.md) | [Mapa Pamieci](Memory-Map.md) | [AGA & Paula](Hardware-AGA-Paula.md) | [WHDLoad](WHDLoad-HAL.md) | [API](API-Reference.md)
+**Nawigacja:** [Strona Główna](Home.md) | [Architektura](Architecture.md) | [Mapa Pamięci](Memory-Map.md) | [AGA & Paula](Hardware-AGA-Paula.md) | [Moduły](Modules.md) | [Stałe & Rejestry](Constants.md) | [Struktura](Structure.md) | [Indeks API](API-Reference.md)
 
 ---
 
@@ -1198,7 +1198,7 @@
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
-| [4](code://tools/gen_wiki.py:4) | **generate** | Procedura modulu |
+| [12](code://tools/gen_wiki.py:12) | **generate** | Procedura modulu |
 
 ## tools/import_mod_pack.py (4)
 
