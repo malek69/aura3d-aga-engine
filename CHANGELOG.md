@@ -6,6 +6,18 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
+## [v2.0.6] — 2026-12-26 (100% JIT-Clean `section code`, Turbo Rasterizer & Hardware `hw_vbl_cnt`)
+- **Pełna czystość `section code` pod JIT (zero zapisywalnych zmiennych w `code`, zero FPU/68040):** przeniesiono gorące zmienne w `c2p_chunky.i`, `gfx_engine.i`, `engine3d_core.i`, `aura3d_envmap.i`, `particle_trail.i`, `engine_ipc.i`, `hud_fps.i` i `copper_sky.i` do `data_p`/`bss_p`.
+- **Sprzętowy licznik `hw_vbl_cnt` (`50 Hz INTB_VERTB`)** w `engine/gfx_engine.i`.
+- **Przyspieszenie rasteryzatora i czyszczenia:**
+  - `flat-shaded textured` + `unroll 4×` (`A3D_FLAT_PX`) w `draw_uv_gouraud_z_tri` (`engine/aura3d_envmap.i`).
+  - `scan_gouraud_edge` bez `mulu.w #40` i clippingu w pętli, kroki w rejestrach `d0/a0/a1/a2`.
+  - `draw_mesh_v2` bez `3× mulu.w #6` (`engine/aura3d_mesh.i`) oraz usunięte `mulu.w #40/#640` i `divs.w #3`.
+  - `12-reg movem.l` w `clear_chunky` i `clear_zbuffer_v2` (`engine/fast_clear.i`).
+- **Gotowość pod `Emu68` / `AGAStorm`** (czysty bare-metal `M68020` integer + AGA `640×480` 256 kol. `50 Hz`).
+
+---
+
 ## [v2.0.5] — 2026-12-26 (Modularny Rdzeń 3D, Wolna Kamera LookAt & Dual-Bus Audio 2-Głosowe)
 - **Nowe, w 100% niezależne moduły silnika (`engine/aura3d_v2.i`, 0% zależności od gry i kamery):**
   - `engine/aura3d_scene.i`: generyczny rejestr bytów 3D (`a3d_ents`, `16 × 64 B`, masa, promień, flagi `ALIVE/CAPITAL/PLAYER`) + `a3d_scene_local_to_world` (pełna transformacja macierzą `3×3` dla luf, szyb i dysz).

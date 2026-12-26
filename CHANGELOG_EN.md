@@ -6,6 +6,18 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
+## [v2.0.6] — 2026-12-26 (100% JIT-Clean `section code`, Turbo Rasterizer & Hardware `hw_vbl_cnt`)
+- **Full JIT-clean `section code` (zero writable variables in `code`, zero FPU/68040):** moved hot variables in `c2p_chunky.i`, `gfx_engine.i`, `engine3d_core.i`, `aura3d_envmap.i`, `particle_trail.i`, `engine_ipc.i`, `hud_fps.i`, and `copper_sky.i` to `data_p`/`bss_p`.
+- **Hardware `hw_vbl_cnt` counter (`50 Hz INTB_VERTB`)** in `engine/gfx_engine.i`.
+- **Rasterizer & fast-clear optimizations:**
+  - `flat-shaded textured` + `4× unroll` (`A3D_FLAT_PX`) in `draw_uv_gouraud_z_tri` (`engine/aura3d_envmap.i`).
+  - `scan_gouraud_edge` without `mulu.w #40` or in-loop clipping; steps kept in registers `d0/a0/a1/a2`.
+  - `draw_mesh_v2` without `3× mulu.w #6` (`engine/aura3d_mesh.i`) plus removed `mulu.w #40/#640` and `divs.w #3`.
+  - `12-reg movem.l` in `clear_chunky` and `clear_zbuffer_v2` (`engine/fast_clear.i`).
+- **Ready for `Emu68` / `AGAStorm`** (pure bare-metal `M68020` integer + AGA `640×480` 256 colors `50 Hz`).
+
+---
+
 ## [v2.0.5] — 2026-12-26 (Modular 3D Core, Free LookAt Camera & 2-Voice Dual-Bus Audio)
 - **New fully decoupled engine modules (`engine/aura3d_v2.i`, 0% game & camera coupling):**
   - `engine/aura3d_scene.i`: generic 3D entity registry (`a3d_ents`, `16 × 64 B`, mass, radius, `ALIVE/CAPITAL/PLAYER` flags) + `a3d_scene_local_to_world` (full `3×3` transform for hardpoints/cockpits/nozzles).

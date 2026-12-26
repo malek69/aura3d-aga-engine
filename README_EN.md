@@ -4,8 +4,8 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.5</h1>
-  <p><strong>Bare-metal, modular 3D AGA engine for Commodore Amiga 1200 (MC68040/060) and THEA1200 — native 640×480 Non-Interlaced (256 colors)</strong></p>
+  <h1>AURA-3D AGA Engine v2.0.6</h1>
+  <p><strong>Bare-metal, modular 3D AGA engine for Commodore Amiga 1200 (MC68020+) and THEA1200 — native 640×480 Non-Interlaced (256 colors, 50 Hz)</strong></p>
   <p>
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Download showcase demo v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Download showcase demo v2.0.3 FS-UAE .ZIP</a> &bull;
@@ -17,7 +17,7 @@
 
 ## Engine Showcase Demo (`v2.0.3` — latest built demo package)
 
-> **Note:** the engine source in this repository is at **`v2.0.5`**, while the latest prebuilt showcase demo package remains **`v2.0.3`** (no newer demo binary has been built yet).
+> **Note:** the engine source in this repository is at **`v2.0.6`** (`v2.0.7` plan: watertight *edge-collapse* LODs), while the latest prebuilt showcase demo package remains **`v2.0.3`**.
 
 The demo showcases **native AGA `640×480` Non-Interlaced (8 bitplanes = 256 colors)**, system-friendly HAL (`OpenScreenTagList` + `AllocScreenBuffer`), **16-bit Z-Buffer (`614,400 B`)**, `64×64` UV texture mapping + Environment Mapping, 128 Z-tested 3D stars, and 4-channel ProTracker `.MOD` audio (`pt_player.i`, 50 Hz VBL).
 
@@ -27,12 +27,12 @@ The demo showcases **native AGA `640×480` Non-Interlaced (8 bitplanes = 256 col
 
 ### Requirements & Measured Performance
 - **Target Hardware:** **THEA1200**, **Amiga 1200 / 4000 (`MC68040` / `MC68060`)**, **FS-UAE / WinUAE / Amiberry** (`2–4 MB Chip RAM + 8 MB Fast RAM`, AGA, WHDLoad Slave v17).
-- **Performance Note:** on PC (Amiberry/WinUAE `MC68040 + JIT`) the engine runs smoothly. On **physical THEA1200** hardware, the full `640×480` 256-color pipeline with 16-bit Z-Buffer (`614,400 B`) and C2P (`307,200 B`) still requires optimization — complex scenes (e.g. *Astral Frontier: Solaris v2.0.5*) currently run at `~1–5 FPS`.
+- **Performance Note (`640×480`, 256 colors, `50 Hz`):** in *Astral Frontier: Solaris v2.0.6* on **PC (Amiberry `68020` JIT, identical `.cfg`)** it runs at **`25–50 FPS`**, and on **physical THEA1200** (Allwinner H6 + Linux + Amiberry) at **`2–5 FPS`** in full battle (with `LOD_MID`) and up to **`12 FPS`** with fighters only. Engine code is 100% JIT-clean (`0` writable variables in `section code`, zero FPU/040) and ready for future **`Emu68` / `AGAStorm`**.
 - **Exit demo:** `LMB` (left mouse button) or `ESC`.
 
 ---
 
-## Aura3D AGA Engine Architecture (`v2.0.5` — actual `engine/` state)
+## Aura3D AGA Engine Architecture (`v2.0.6` — actual `engine/` state)
 
 Written in pure **Motorola M68k assembly (`vasmm68k_mot`)** with zero C/C++ overhead or external libraries:
 
