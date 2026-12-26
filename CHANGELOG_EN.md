@@ -6,6 +6,17 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
+## [v2.0.7] — 2026-12-26 (8 AGA Sprites `SPR0..7`, `a3d_atan2_256` & `AUD2` Fixes, `~45°` Banking & Faster Rasterizer)
+- **All 8 AGA hardware sprites (`SPR0`–`SPR7`, `50 Hz`, `BPLCON4=$00ff`)** in `engine/gfx_engine.i`: `bm_update_sprites`, `spr_hud_timeout` watchdog, crosshair (`SPR0`), hit marker (`SPR1`), `LOCK` (`SPR2`), arrows `← → ↑ ↓` (`SPR3`–`SPR6`), and pulsing `ALERT` (`SPR7`).
+- **Critical `a3d_atan2_256` register fix:** both call sites in `engine/aura3d_ai.i` and `engine/aura3d_math.i` now pass **`(d1=dx, d3=dz)`** (fixes diagonal `45°` AI flight and `cam_yaw`).
+- **`AUD2` SFX dropout fix (`engine/paula_mixer.i`):** removed the `p14_sfx_running` early exit so `AUD2` always restarts DMA on `p14_sfx_b0` instead of looping on silence `p14_zero_b0`.
+- **3D AI physics (`engine/aura3d_ai.i`):** curved perpendicular `EVADE`, **`asr.l #5`** engine inertia, cinematic **`~45°`** banking (`roll LERP /8`), steady heading for `CAPITAL` ships, and arena leash (`±9500`, `Z: -3500..14500`).
+- **Performance & render quality:**
+  - `engine/aura3d_mesh.i`: dynamic **`a3d_flash_boost`** lighting, `aura3d_draw_starfield` via **`recip_table_32`** (zero `divs.l d2` and `mulu.w #640`), tighter **`180 × 180 px`** edge filter + degenerate **`(0, 0)`** vertex rejection;
+  - `engine/aura3d_envmap.i`: replaced **`7× mulu.w #6,d0`** with `68020` scaled indexing (`lea (a1,d0.w*2)` + `2× add.w` + `adda.w`).
+
+---
+
 ## [v2.0.6] — 2026-12-26 (100% JIT-Clean `section code`, Turbo Rasterizer & Hardware `hw_vbl_cnt`)
 - **Full JIT-clean `section code` (zero writable variables in `code`, zero FPU/68040):** moved hot variables in `c2p_chunky.i`, `gfx_engine.i`, `engine3d_core.i`, `aura3d_envmap.i`, `particle_trail.i`, `engine_ipc.i`, `hud_fps.i`, and `copper_sky.i` to `data_p`/`bss_p`.
 - **Hardware `hw_vbl_cnt` counter (`50 Hz INTB_VERTB`)** in `engine/gfx_engine.i`.

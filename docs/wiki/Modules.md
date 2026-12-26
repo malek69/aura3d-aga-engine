@@ -15,13 +15,13 @@
 | `demo_v1/net_obj_mesh.i` | 1992 |
 | `demo_v1/shuttle_mesh.i` | 1150 |
 | `demo_v1/torus_mesh.i` | 2026 |
-| `engine/aura3d_ai.i` | 230 |
+| `engine/aura3d_ai.i` | 265 |
 | `engine/aura3d_beams.i` | 182 |
 | `engine/aura3d_camera.i` | 85 |
 | `engine/aura3d_clip.i` | 262 |
-| `engine/aura3d_envmap.i` | 1160 |
-| `engine/aura3d_math.i` | 548 |
-| `engine/aura3d_mesh.i` | 438 |
+| `engine/aura3d_envmap.i` | 1174 |
+| `engine/aura3d_math.i` | 547 |
+| `engine/aura3d_mesh.i` | 464 |
 | `engine/aura3d_particles.i` | 218 |
 | `engine/aura3d_physics.i` | 218 |
 | `engine/aura3d_raster.i` | 348 |
@@ -42,7 +42,7 @@
 | `engine/exec/types.i` | 68 |
 | `engine/fast_clear.i` | 54 |
 | `engine/flight_ctrl.i` | 84 |
-| `engine/gfx_engine.i` | 379 |
+| `engine/gfx_engine.i` | 685 |
 | `engine/graphics/modeid.i` | 0 |
 | `engine/ground_grid.i` | 280 |
 | `engine/hp_meshes.i` | 1088 |
@@ -55,7 +55,7 @@
 | `engine/particle_trail.i` | 253 |
 | `engine/paula14_dsp.i` | 5 |
 | `engine/paula_hal.i` | 85 |
-| `engine/paula_mixer.i` | 258 |
+| `engine/paula_mixer.i` | 256 |
 | `engine/planar_shadow.i` | 515 |
 | `engine/pt_player.i` | 220 |
 | `engine/realtime_3d.i` | 120 |

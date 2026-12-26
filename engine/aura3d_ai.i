@@ -19,7 +19,7 @@ a3d_ai_step:
         ble.w   .aa_nx
         addq.b  #1,A3D_E_PHASE(a4)
 
-        ; Okret liniowy (CAPITAL): spokojny kurs, bez skretow
+        ; Okret liniowy (CAPITAL): ciezki, niewzruszony kurs (zero krecenia sie jak karuzela!)
         btst    #1,A3D_E_FLAGS(a4)
         beq.s   .aa_fgt
         clr.w   A3D_E_PITCH(a4)
@@ -97,25 +97,26 @@ a3d_ai_step:
         tst.w   A3D_E_AI_TIMER(a4)
         beq.s   .aa_ev_end
         subq.w  #1,A3D_E_AI_TIMER(a4)
-        ; TM-100: wysokie odejscie lukiem ponad/pod okretami (nie chowanie sie za kadlubem!)
+        ; Szerokie odejscie lukiem w bok (wektor prostopadly, bez baczka w miejscu!)
+        move.w  d1,d0
+        move.w  d3,d1
         neg.w   d1
-        neg.w   d3
+        move.w  d0,d3
         btst    #0,d7
         beq.s   .aa_ev_l
-        add.w   #680,d2
+        neg.w   d1
+        neg.w   d3
+        add.w   #480,d2
         bra.s   .aa_steer
 .aa_ev_l:
-        sub.w   #680,d2
+        sub.w   #480,d2
         bra.s   .aa_steer
 .aa_ev_end:
         clr.b   A3D_E_AI_MODE(a4)
 
 .aa_steer:
-        ; target yaw = a3d_atan2_256(-dx, dz)
+        ; target yaw = a3d_atan2_256(d1=dx, d3=dz) - bez nadpisywania d1!
         movem.w d1-d3,-(sp)
-        move.w  d1,d0
-        neg.w   d0
-        move.w  d3,d1
         jsr     a3d_atan2_256
         move.w  A3D_E_YAW(a4),d4
         sub.w   d4,d0
@@ -156,13 +157,19 @@ a3d_ai_step:
         and.w   #255,d4
         move.w  d4,A3D_E_YAW(a4)
 
-        ; Naturalny przechył skrzydel (roll) przy skrecie (LERP /4)
+        ; Filmowy przechył skrzydel (roll ~45 st.) przy skrecie (plynny LERP /8)
         move.w  d0,d4
-        asl.w   #3,d4
+        asl.w   #5,d4
         neg.w   d4
-        move.w  A3D_E_ROLL(a4),d5
+        cmp.w   #36,d4
+        ble.s   .aa_r1
+        moveq   #36,d4
+.aa_r1: cmp.w   #-36,d4
+        bge.s   .aa_r2
+        moveq   #-36,d4
+.aa_r2: move.w  A3D_E_ROLL(a4),d5
         sub.w   d5,d4
-        asr.w   #2,d4
+        asr.w   #3,d4
         add.w   d4,d5
         move.w  d5,A3D_E_ROLL(a4)
         movem.w (sp)+,d1-d3
@@ -195,6 +202,33 @@ a3d_ai_step:
         move.w  d4,A3D_E_PITCH(a4)
 
 .aa_cruising:
+        ; Bezpiecznik areny: jesli mysliwiec wyleci poza +-9500, zawroc go w strone centrum bitwy!
+        move.l  A3D_E_POS_X(a4),d0
+        asr.l   #8,d0
+        asr.l   #6,d0
+        cmp.w   #9500,d0
+        bgt.s   .aa_leash
+        cmp.w   #-9500,d0
+        blt.s   .aa_leash
+        move.l  A3D_E_POS_Z(a4),d0
+        asr.l   #8,d0
+        asr.l   #6,d0
+        cmp.w   #14500,d0
+        bgt.s   .aa_leash
+        cmp.w   #-3500,d0
+        bge.s   .aa_vel_go
+.aa_leash:
+        clr.b   A3D_E_AI_MODE(a4)
+        move.w  #10,A3D_E_AI_TIMER(a4)
+        move.l  A3D_E_VEL_X(a4),d0
+        asr.l   #1,d0
+        neg.l   d0
+        move.l  d0,A3D_E_VEL_X(a4)
+        move.l  A3D_E_VEL_Z(a4),d0
+        asr.l   #1,d0
+        neg.l   d0
+        move.l  d0,A3D_E_VEL_Z(a4)
+.aa_vel_go:
         bsr.s   .aa_apply_vel
 .aa_nx:
         lea     A3D_ENT_SIZE(a4),a4
@@ -203,12 +237,13 @@ a3d_ai_step:
         rts
 
 .aa_apply_vel:
+        ; Prawdziwa bezwladnosc silnikow w kosmosie (asr #5 -> plynny drift po luku!)
         move.w  A3D_E_MAX_SPD(a4),d4
         move.w  A3D_E_FWD_X(a4),d0
         muls.w  d4,d0
         move.l  A3D_E_VEL_X(a4),d1
         sub.l   d1,d0
-        asr.l   #3,d0
+        asr.l   #5,d0
         add.l   d0,d1
         move.l  d1,A3D_E_VEL_X(a4)
 
@@ -216,7 +251,7 @@ a3d_ai_step:
         muls.w  d4,d0
         move.l  A3D_E_VEL_Y(a4),d1
         sub.l   d1,d0
-        asr.l   #3,d0
+        asr.l   #5,d0
         add.l   d0,d1
         move.l  d1,A3D_E_VEL_Y(a4)
 
@@ -224,7 +259,7 @@ a3d_ai_step:
         muls.w  d4,d0
         move.l  A3D_E_VEL_Z(a4),d1
         sub.l   d1,d0
-        asr.l   #3,d0
+        asr.l   #5,d0
         add.l   d0,d1
         move.l  d1,A3D_E_VEL_Z(a4)
         rts

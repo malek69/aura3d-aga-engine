@@ -2,7 +2,7 @@
 
 ---
 
-# Indeks Funkcji API (869)
+# Indeks Funkcji API (879)
 
 ## demo_v1/aura_showcase_meshes.i (8)
 
@@ -136,15 +136,15 @@
 |---:|---|---|
 | [32](code://engine/aura3d_envmap.i:32) | **transform_normals_envmap** | Procedura modulu |
 | [144](code://engine/aura3d_envmap.i:144) | **draw_env_mesh_v2** | Procedura modulu |
-| [309](code://engine/aura3d_envmap.i:309) | **phong_norm_lut** | Procedura modulu |
-| [312](code://engine/aura3d_envmap.i:312) | **recip_table_32** | Procedura modulu |
-| [315](code://engine/aura3d_envmap.i:315) | **shade_lut_v2** | Procedura modulu |
-| [341](code://engine/aura3d_envmap.i:341) | **draw_gouraud_env_mesh_v2** | Procedura modulu |
-| [475](code://engine/aura3d_envmap.i:475) | **draw_uv_gouraud_z_tri** | Procedura modulu |
-| [752](code://engine/aura3d_envmap.i:752) | **scan_gouraud_edge** | Procedura modulu |
-| [911](code://engine/aura3d_envmap.i:911) | **draw_z_orb_v2** | Procedura modulu |
-| [1073](code://engine/aura3d_envmap.i:1073) | **build_cam_matrix_3d** | Procedura modulu |
-| [1114](code://engine/aura3d_envmap.i:1114) | **morph_verts_3d** | Procedura modulu |
+| [315](code://engine/aura3d_envmap.i:315) | **phong_norm_lut** | Procedura modulu |
+| [318](code://engine/aura3d_envmap.i:318) | **recip_table_32** | Procedura modulu |
+| [321](code://engine/aura3d_envmap.i:321) | **shade_lut_v2** | Procedura modulu |
+| [347](code://engine/aura3d_envmap.i:347) | **draw_gouraud_env_mesh_v2** | Procedura modulu |
+| [489](code://engine/aura3d_envmap.i:489) | **draw_uv_gouraud_z_tri** | Procedura modulu |
+| [766](code://engine/aura3d_envmap.i:766) | **scan_gouraud_edge** | Procedura modulu |
+| [925](code://engine/aura3d_envmap.i:925) | **draw_z_orb_v2** | Procedura modulu |
+| [1087](code://engine/aura3d_envmap.i:1087) | **build_cam_matrix_3d** | Procedura modulu |
+| [1128](code://engine/aura3d_envmap.i:1128) | **morph_verts_3d** | Procedura modulu |
 
 ## engine/aura3d_math.i (5)
 
@@ -154,16 +154,16 @@
 | [116](code://engine/aura3d_math.i:116) | **aura3d_set_camera_angles** | Procedura modulu |
 | [144](code://engine/aura3d_math.i:144) | **aura3d_isqrt32** | Procedura modulu |
 | [178](code://engine/aura3d_math.i:178) | **aura3d_camera_lookat** | Procedura modulu |
-| [313](code://engine/aura3d_math.i:313) | **transform_and_project_verts** | Procedura modulu |
+| [312](code://engine/aura3d_math.i:312) | **transform_and_project_verts** | Procedura modulu |
 
 ## engine/aura3d_mesh.i (4)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [5](code://engine/aura3d_mesh.i:5) | **draw_mesh_v2** | Procedura modulu |
-| [257](code://engine/aura3d_mesh.i:257) | **aura3d_draw_starfield** | Procedura modulu |
-| [361](code://engine/aura3d_mesh.i:361) | **aura3d_calc_cam_sun** | Procedura modulu |
-| [414](code://engine/aura3d_mesh.i:414) | **draw_subobject_v2** | Procedura modulu |
+| [269](code://engine/aura3d_mesh.i:269) | **aura3d_draw_starfield** | Procedura modulu |
+| [382](code://engine/aura3d_mesh.i:382) | **aura3d_calc_cam_sun** | Procedura modulu |
+| [435](code://engine/aura3d_mesh.i:435) | **draw_subobject_v2** | Procedura modulu |
 
 ## engine/aura3d_particles.i (3)
 
@@ -861,22 +861,32 @@
 |---:|---|---|
 | [2](code://engine/flight_ctrl.i:2) | **flight_update_360** | Procedura modulu |
 
-## engine/gfx_engine.i (12)
+## engine/gfx_engine.i (22)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [19](code://engine/gfx_engine.i:19) | **sys_takeover** | Procedura modulu |
 | [103](code://engine/gfx_engine.i:103) | **bm_build_copper** | Procedura modulu |
-| [163](code://engine/gfx_engine.i:163) | **bm_set_cop_planes** | Procedura modulu |
-| [179](code://engine/gfx_engine.i:179) | **bm_set_draw_planes** | Procedura modulu |
-| [190](code://engine/gfx_engine.i:190) | **sys_restore** | Procedura modulu |
-| [228](code://engine/gfx_engine.i:228) | **wait_vbl** | Procedura modulu |
-| [265](code://engine/gfx_engine.i:265) | **swap_buffers** | Procedura modulu |
-| [272](code://engine/gfx_engine.i:272) | **load_aga_256_palette** | Procedura modulu |
-| [339](code://engine/gfx_engine.i:339) | **vbl_int_node** | Procedura modulu |
-| [345](code://engine/gfx_engine.i:345) | **vbl_srv_name** | Procedura modulu |
-| [347](code://engine/gfx_engine.i:347) | **vbl_srv_on** | Procedura modulu |
-| [350](code://engine/gfx_engine.i:350) | **vbl_music_server** | Procedura modulu |
+| [177](code://engine/gfx_engine.i:177) | **bm_set_cop_planes** | Procedura modulu |
+| [193](code://engine/gfx_engine.i:193) | **bm_set_draw_planes** | Procedura modulu |
+| [204](code://engine/gfx_engine.i:204) | **sys_restore** | Procedura modulu |
+| [242](code://engine/gfx_engine.i:242) | **wait_vbl** | Procedura modulu |
+| [279](code://engine/gfx_engine.i:279) | **swap_buffers** | Procedura modulu |
+| [286](code://engine/gfx_engine.i:286) | **load_aga_256_palette** | Procedura modulu |
+| [363](code://engine/gfx_engine.i:363) | **vbl_int_node** | Procedura modulu |
+| [369](code://engine/gfx_engine.i:369) | **vbl_srv_on** | Procedura modulu |
+| [373](code://engine/gfx_engine.i:373) | **vbl_srv_name** | Procedura modulu |
+| [376](code://engine/gfx_engine.i:376) | **vbl_music_server** | Procedura modulu |
+| [400](code://engine/gfx_engine.i:400) | **bm_update_sprites** | Procedura modulu |
+| [527](code://engine/gfx_engine.i:527) | **bm_spr_blank** | Procedura modulu |
+| [531](code://engine/gfx_engine.i:531) | **bm_spr0_crosshair** | Procedura modulu |
+| [551](code://engine/gfx_engine.i:551) | **bm_spr1_hitmark** | Procedura modulu |
+| [571](code://engine/gfx_engine.i:571) | **bm_spr2_lock** | Procedura modulu |
+| [587](code://engine/gfx_engine.i:587) | **bm_spr3_left** | Procedura modulu |
+| [607](code://engine/gfx_engine.i:607) | **bm_spr4_right** | Procedura modulu |
+| [627](code://engine/gfx_engine.i:627) | **bm_spr5_up** | Procedura modulu |
+| [647](code://engine/gfx_engine.i:647) | **bm_spr6_down** | Procedura modulu |
+| [667](code://engine/gfx_engine.i:667) | **bm_spr7_alert** | Procedura modulu |
 
 ## engine/ground_grid.i (2)
 
@@ -966,8 +976,8 @@
 |---:|---|---|
 | [8](code://engine/paula_mixer.i:8) | **p14_fill_mus_blk** | Procedura modulu |
 | [37](code://engine/paula_mixer.i:37) | **p14_trigger_sfx** | Procedura modulu |
-| [162](code://engine/paula_mixer.i:162) | **pt_music** | Procedura modulu |
-| [163](code://engine/paula_mixer.i:163) | **paula14_mix_frame** | Procedura modulu |
+| [160](code://engine/paula_mixer.i:160) | **pt_music** | Procedura modulu |
+| [161](code://engine/paula_mixer.i:161) | **paula14_mix_frame** | Procedura modulu |
 
 ## engine/planar_shadow.i (3)
 

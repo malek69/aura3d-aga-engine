@@ -6,6 +6,17 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
+## [v2.0.7] — 2026-12-26 (8 Sprite'ów AGA `SPR0..7`, Naprawa `a3d_atan2_256` & `AUD2`, Filmowy `roll ~45°`, Szybszy Rasteryzator)
+- **Pełna obsługa wszystkich 8 sprzętowych sprite'ów AGA (`SPR0`–`SPR7`, `50 Hz`, `BPLCON4=$00ff`)** w `engine/gfx_engine.i`: `bm_update_sprites`, watchdog `spr_hud_timeout`, celownik (`SPR0`), hit marker (`SPR1`), `LOCK` (`SPR2`), strzałki `← → ↑ ↓` (`SPR3`–`SPR6`) i pulsacyjny `ALERT` (`SPR7`).
+- **Krytyczna naprawa rejestrów `a3d_atan2_256`:** oba wywołania w `engine/aura3d_ai.i` i `engine/aura3d_math.i` przekazują już właściwe **`(d1=dx, d3=dz)`** (koniec lotu wszystkich statków po skosie `45°` i błędnego `cam_yaw`).
+- **Naprawa zaniku dźwięku SFX na `AUD2` (`engine/paula_mixer.i`):** usunięta blokada `p14_sfx_running`, dzięki czemu po 1. strzale `AUD2` zawsze restartuje DMA na `p14_sfx_b0` zamiast zostawać na ciszy `p14_zero_b0`.
+- **Fizyka AI 3D (`engine/aura3d_ai.i`):** łukowe odejście `EVADE` (wektor prostopadły), bezwładność silników **`asr.l #5`**, filmowy przechył skrzydeł **`~45°`** (`roll LERP /8`), ciężki stabilny kurs dla `CAPITAL` (zero obracania się jak na karuzeli) oraz bezpiecznik areny (`±9500`, `Z: -3500..14500`).
+- **Optymalizacje i jakość renderu:**
+  - `engine/aura3d_mesh.i`: dynamiczny błysk eksplozji **`a3d_flash_boost`**, `aura3d_draw_starfield` przez **`recip_table_32`** (zero `divs.l d2` i `mulu.w #640`), zaostrzony filtr igieł **`180 × 180 px`** + odrzucenie zdegenerowanych wierzchołków **`(0, 0)`**;
+  - `engine/aura3d_envmap.i`: usunięte **`7× mulu.w #6,d0`** (skalowane indeksowanie `68020` `lea (a1,d0.w*2)` + `2× add.w` + `adda.w`).
+
+---
+
 ## [v2.0.6] — 2026-12-26 (100% JIT-Clean `section code`, Turbo Rasterizer & Hardware `hw_vbl_cnt`)
 - **Pełna czystość `section code` pod JIT (zero zapisywalnych zmiennych w `code`, zero FPU/68040):** przeniesiono gorące zmienne w `c2p_chunky.i`, `gfx_engine.i`, `engine3d_core.i`, `aura3d_envmap.i`, `particle_trail.i`, `engine_ipc.i`, `hud_fps.i` i `copper_sky.i` do `data_p`/`bss_p`.
 - **Sprzętowy licznik `hw_vbl_cnt` (`50 Hz INTB_VERTB`)** w `engine/gfx_engine.i`.

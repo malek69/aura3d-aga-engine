@@ -4,7 +4,7 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.6</h1>
+  <h1>AURA-3D AGA Engine v2.0.7</h1>
   <p><strong>Bare-metalowy, modułowy silnik 3D AGA dla Commodore Amiga 1200 (MC68020+) oraz THEA1200 — natywne 640×480 Non-Interlaced (256 kolorów, 50 Hz)</strong></p>
   <p>
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz demo pokazowe v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
@@ -17,7 +17,7 @@
 
 ## Demo Pokazowe Silnika (`v2.0.3` — ostatnia zbudowana paczka demo)
 
-> **Uwaga:** kod silnika w repozytorium jest w wersji **`v2.0.6`** (plan `v2.0.7`: uszczelnione `LOD`-y *edge-collapse*), natomiast ostatnia skompilowana paczka dema pokazowego pozostaje z wersji **`v2.0.3`**.
+> **Uwaga:** kod silnika w repozytorium jest w wersji **`v2.0.7`** (wszystkie `8` sprite'ów AGA `SPR0`–`SPR7`, naprawa `a3d_atan2_256`/`AUD2`, filmowy `roll ~45°`, bezwładność `asr #5`, bezpiecznik areny, filtr igieł `(0,0)`), natomiast ostatnia skompilowana paczka dema pokazowego pozostaje z wersji **`v2.0.3`**.
 
 Demo prezentuje **natywny tryb AGA `640×480` Non-Interlaced (8 bitplanów = 256 kolorów)**, systemowy HAL (`OpenScreenTagList` + `AllocScreenBuffer`), **16-bitowy Z-Bufor (`614 400 B`)**, mapowanie tekstur `64×64` UV + Environment Mapping, 128 gwiazd 3D z testem głębi Z oraz 4-kanałowe audio ProTracker `.MOD` (`pt_player.i`, 50 Hz VBL).
 

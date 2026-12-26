@@ -4,7 +4,7 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.6</h1>
+  <h1>AURA-3D AGA Engine v2.0.7</h1>
   <p><strong>Bare-metal, modular 3D AGA engine for Commodore Amiga 1200 (MC68020+) and THEA1200 — native 640×480 Non-Interlaced (256 colors, 50 Hz)</strong></p>
   <p>
     <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Download showcase demo v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
@@ -17,7 +17,7 @@
 
 ## Engine Showcase Demo (`v2.0.3` — latest built demo package)
 
-> **Note:** the engine source in this repository is at **`v2.0.6`** (`v2.0.7` plan: watertight *edge-collapse* LODs), while the latest prebuilt showcase demo package remains **`v2.0.3`**.
+> **Note:** the engine source in this repository is at **`v2.0.7`** (all `8` AGA hardware sprites `SPR0`–`SPR7`, `a3d_atan2_256`/`AUD2` fixes, `~45°` banking, `asr #5` inertia, arena leash, `(0,0)` needle filter), while the latest prebuilt showcase demo package remains **`v2.0.3`**.
 
 The demo showcases **native AGA `640×480` Non-Interlaced (8 bitplanes = 256 colors)**, system-friendly HAL (`OpenScreenTagList` + `AllocScreenBuffer`), **16-bit Z-Buffer (`614,400 B`)**, `64×64` UV texture mapping + Environment Mapping, 128 Z-tested 3D stars, and 4-channel ProTracker `.MOD` audio (`pt_player.i`, 50 Hz VBL).
 
