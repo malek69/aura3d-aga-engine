@@ -205,7 +205,7 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [60](code://engine/c2p_chunky.i:60) | **c2p_640x480_to_aga** | Procedura modulu |
-| [139](code://engine/c2p_chunky.i:139) | **c2p_160x128_to_aga** | Procedura modulu |
+| [130](code://engine/c2p_chunky.i:130) | **c2p_160x128_to_aga** | Procedura modulu |
 
 ## engine/cinematic_fx.i (6)
 

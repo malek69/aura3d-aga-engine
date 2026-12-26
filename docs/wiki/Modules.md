@@ -29,7 +29,7 @@
 | `engine/aura3d_v2.i` | 14 |
 | `engine/aura_loader.i` | 151 |
 | `engine/aura_os_stub.i` | 0 |
-| `engine/c2p_chunky.i` | 149 |
+| `engine/c2p_chunky.i` | 136 |
 | `engine/cinematic_fx.i` | 240 |
 | `engine/copper_sky.i` | 233 |
 | `engine/cutscene_export.i` | 17906 |
