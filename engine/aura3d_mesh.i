@@ -26,54 +26,54 @@ draw_mesh_v2:
     or.w    4(a5),d0
     bmi.w   .dm_skip_tri
 
-    ; Pelny Guard-band screen cull (X i Y) — zero rozciagnietych paskow przy krawedzi ekranu!
+    ; TM-078: ciasny bezpieczny Guard-band (zero trojkatow ciagnacych do rogu 0,0!)
     move.w  (a3),d0
-    cmp.w   #-320,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #960,d0
+    cmp.w   #671,d0
     bgt.w   .dm_skip_tri
     move.w  2(a3),d0
-    cmp.w   #-240,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #720,d0
+    cmp.w   #511,d0
     bgt.w   .dm_skip_tri
 
     move.w  (a4),d0
-    cmp.w   #-320,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #960,d0
+    cmp.w   #671,d0
     bgt.w   .dm_skip_tri
     move.w  2(a4),d0
-    cmp.w   #-240,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #720,d0
+    cmp.w   #511,d0
     bgt.w   .dm_skip_tri
 
     move.w  (a5),d0
-    cmp.w   #-320,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #960,d0
+    cmp.w   #671,d0
     bgt.w   .dm_skip_tri
     move.w  2(a5),d0
-    cmp.w   #-240,d0
+    cmp.w   #-32,d0
     blt.w   .dm_skip_tri
-    cmp.w   #720,d0
+    cmp.w   #511,d0
     bgt.w   .dm_skip_tri
 
-    ; Odrzucenie nienaturalnie rozciagnietych trojkatow-igiel (rozpietosc ekranowa > 340 px)
+    ; Odrzucenie nienaturalnie rozciagnietych igiel (> 260 x 200 px)
     move.w  (a3),d0
     sub.w   (a4),d0
     bpl.s   .dx01
     neg.w   d0
 .dx01:
-    cmp.w   #320,d0
+    cmp.w   #260,d0
     bgt.w   .dm_skip_tri
     move.w  (a4),d0
     sub.w   (a5),d0
     bpl.s   .dx12
     neg.w   d0
 .dx12:
-    cmp.w   #320,d0
+    cmp.w   #260,d0
     bgt.w   .dm_skip_tri
 
     move.w  2(a3),d0
@@ -81,28 +81,28 @@ draw_mesh_v2:
     bpl.s   .dy01
     neg.w   d0
 .dy01:
-    cmp.w   #240,d0
+    cmp.w   #200,d0
     bgt.w   .dm_skip_tri
     move.w  (a5),d0
     sub.w   (a3),d0
     bpl.s   .dx20
     neg.w   d0
 .dx20:
-    cmp.w   #320,d0
+    cmp.w   #260,d0
     bgt.w   .dm_skip_tri
     move.w  2(a5),d0
     sub.w   2(a3),d0
     bpl.s   .dy20
     neg.w   d0
 .dy20:
-    cmp.w   #240,d0
+    cmp.w   #200,d0
     bgt.w   .dm_skip_tri
     move.w  2(a4),d0
     sub.w   2(a5),d0
     bpl.s   .dy12
     neg.w   d0
 .dy12:
-    cmp.w   #240,d0
+    cmp.w   #200,d0
     bgt.w   .dm_skip_tri
 
     ; Backface culling + pole 2D: cross = (x1-x0)*(y2-y0) - (y1-y0)*(x2-x0)
@@ -421,7 +421,7 @@ draw_subobject_v2:
         movem.l (sp)+,d0-d7/a0-a3
         rts
 
-        section aura_bss,bss_p
+        section aura_bss,data_p
         even
 a3d_sun_lx:     ds.w 1
 a3d_sun_ly:     ds.w 1

@@ -12,10 +12,14 @@ draw_uv_z_tri:
     move.l  a0,v2_shade_ptr
 
     lea     v2_verts,a0
-    move.w  #14,d0
-.cp_v:
+    move.l  (a4)+,(a0)+             ; 3 wierzcholki = 30 B (7x long + 1x word, zero petli!)
+    move.l  (a4)+,(a0)+
+    move.l  (a4)+,(a0)+
+    move.l  (a4)+,(a0)+
+    move.l  (a4)+,(a0)+
+    move.l  (a4)+,(a0)+
+    move.l  (a4)+,(a0)+
     move.w  (a4)+,(a0)+
-    dbf     d0,.cp_v
 
     lea     v2_verts,a0
     move.w  2(a0),d6
@@ -68,13 +72,13 @@ draw_uv_z_tri:
 
     lea     v2_verts,a0
     lea     10(a0),a1
-    jsr     scan_uvz_edge
+    bsr.w   scan_uvz_edge
     lea     v2_verts+10,a0
     lea     10(a0),a1
-    jsr     scan_uvz_edge
+    bsr.w   scan_uvz_edge
     lea     v2_verts+20,a0
     lea     v2_verts,a1
-    jsr     scan_uvz_edge
+    bsr.w   scan_uvz_edge
 
     move.w  v2_ymin,d6
     move.w  v2_ymax,d7
@@ -148,6 +152,14 @@ draw_uv_z_tri:
     move.l  d2,d6
     muls.l  d0,d6
     add.l   d6,d5
+    move.w  v2_uv_anim_u,d6
+    swap    d6
+    clr.w   d6
+    add.l   d6,d4
+    move.w  v2_uv_anim_v,d6
+    swap    d6
+    clr.w   d6
+    add.l   d6,d5
     moveq   #0,d0
     bra.s   .xr_clip
 .xl_clip_ok:
@@ -177,6 +189,7 @@ draw_uv_z_tri:
 
     moveq   #127,d2
     moveq   #0,d6
+    cnop    0,4
 .px_lp:
     move.l  d3,d0
     swap    d0
@@ -227,6 +240,7 @@ draw_uv_z_tri:
 ; ----------------------------------------------------------------------------
 ; scan_uvz_edge
 ; ----------------------------------------------------------------------------
+    cnop    0,4
 scan_uvz_edge:
     movem.l d0-d7/a0-a3,-(sp)
     move.w  2(a0),d1
@@ -286,16 +300,17 @@ scan_uvz_edge:
     move.l  d1,a0                   ; a0 = cur_v (16.16)
     move.w  (sp)+,d1                ; d1 = y0
     lea     v2_edge_buf,a2
-
-.se_step:
-    cmp.w   #479,d3
+    cmp.w   #479,d3                 ; obciecie y_end raz przed petla!
     ble.s   .se_ylim_ok
     move.w  #479,d3
 .se_ylim_ok:
+    cmp.w   d3,d1
+    bgt.w   .se_done
+
+    cnop    0,4
+.se_step:
     tst.w   d1
     bmi.s   .se_adv
-    cmp.w   d3,d1
-    bgt.s   .se_done
     move.w  d1,-(sp)
     lsl.w   #5,d1
     lea     (a2,d1.w),a1
