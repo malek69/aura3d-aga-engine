@@ -1,7 +1,7 @@
 ; ============================================================================
 ; aura3d_envmap.i - Environment Mapping + Zmienne Stanu Aura 3D (BSS)
 ; ============================================================================
-    section aura_bss,bss_p
+    section aura_bss,data_p
     even
 rot_m00:      ds.w 1
 rot_m01:      ds.w 1
@@ -294,6 +294,8 @@ draw_env_mesh_v2:
     movem.l (sp)+,d0-d7/a0-a6
     rts
 
+    section aura_env_data,data_p
+    even
 light_vx:     dc.w 110
 light_vy:     dc.w -140
 light_vz:     dc.w -95
@@ -302,6 +304,8 @@ light_vz:     dc.w -95
 phong_enabled:  dc.b 1,0
 v2_uv_anim_u:   dc.w 0
 v2_uv_anim_v:   dc.w 0
+    section code,code
+    even
 phong_norm_lut:
     incbin  "phong_norm_lut.bin"
 
@@ -312,7 +316,7 @@ shade_lut_v2:
     incbin  "shade_lut_v2.bin"
     dcb.b   256,255
 
-    section fastram_zbuf,bss_p
+    section fastram_zbuf,data_p
     even
 zbuf_3d:      ds.w 640*480
 v2_edge_buf:  ds.b 480*40
@@ -802,6 +806,7 @@ scan_gouraud_edge:
     movem.l (sp)+,d0-d7/a0-a3
     rts
 
+    section aura_env_data,data_p
     even
 g_tex_ptr:  dc.l 0
 g_dz:       dc.l 0
@@ -819,7 +824,7 @@ g_cur_y:    dc.w 0
 g_verts:    ds.w 18
 v2_g_pkt:   ds.w 18
 
-    section fastram_bss,bss_p
+    section fastram_bss,data_p
 v2_g_edge_buf: ds.b 480*40
 
     section code,code
@@ -972,6 +977,7 @@ draw_z_orb_v2:
     movem.l (sp)+,d0-d7/a0-a4
     rts
 
+    section aura_env_data,data_p
     even
 orb_z:        dc.w 0
 orb_cx:       dc.w 0
@@ -982,6 +988,7 @@ orb_core_r2:  dc.w 0
 orb_base_col: dc.b 0
 orb_core_col: dc.b 0
 orb_halo_col: dc.b 0
+    section code,code
 
 ; ============================================================================
 ;  MODUL PELNEJ KAMERY 3D 6DOF (Yaw / Pitch / Roll) - Krok 2
@@ -1009,6 +1016,7 @@ build_cam_matrix_3d:
     movem.l (sp)+,d0-d7/a0-a1
     rts
 
+    section aura_env_data,data_p
     even
 cam_m00: dc.w 256
 cam_m01: dc.w 0
@@ -1020,6 +1028,7 @@ cam_m20: dc.w 0
 cam_m21: dc.w 0
 cam_m22: dc.w 256
 cam_3d_active: dc.b 0,0
+    section code,code
 
 ; ============================================================================
 ;  MODUL 3D VERTEX MORPHING (Krok 4 - Interpolacja siatek 3D na M68020)
@@ -1065,7 +1074,7 @@ morph_verts_3d:
     movem.l (sp)+,d0-d7/a0-a2
     rts
 
-    section fastram_bss,bss_p
+    section fastram_bss,data_p
 v2_morph_buf: ds.w 2048*3
     section code,code
 
