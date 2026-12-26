@@ -19,7 +19,7 @@ draw_3d_ground_grid:
     blt.w   .flr_done                   ; kamera pod ziemia -> nie rysuj
 
     ; Przesuw wzdluz osi Z w rytm vbl_tick
-    move.l  vbl_tick(pc),d0
+    move.l  vbl_tick,d0
     add.l   d0,d0
     move.w  d0,floor_scroll_z
 

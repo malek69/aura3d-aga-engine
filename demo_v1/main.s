@@ -40,7 +40,7 @@ mainloop:
     bsr.w   clear_chunky
     bsr.w   clear_zbuffer_v2
 
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     asr.w   #8,d0
     and.w   #3,d0                   ; 4 akty po 256 klatek (~5s kazdy)
@@ -167,7 +167,7 @@ shutdown:
     move.w  #$000f,$dff096
     moveq   #IPC_ST_OK,d0
     moveq   #0,d1
-    move.w  vbl_tick+2(pc),d2
+    move.w  vbl_tick+2,d2
     bsr.w   vec_ipc_commit_out
     bsr.w   sys_restore
 exit_program:
@@ -178,7 +178,7 @@ exit_program:
 ; Dwa mniejsze rdzenie energetyczne krazace w 3D wokol glownego obiektu
 draw_orbiting_cores:
     movem.l d0-d7/a0-a2,-(sp)
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     lsl.w   #2,d0
     move.w  d0,d1
@@ -228,7 +228,7 @@ render_starfield_640x480:
     lea     star_coords,a0
     lea     chunky_buf,a1
     lea     zbuf_3d,a2
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     moveq   #127,d6
 .st_lp:
     move.w  (a0)+,d0                ; sx (0..639)
@@ -452,12 +452,17 @@ cam_cos:        dc.w 256
 cam_x:          dc.l 0
 cam_y:          dc.l 0
 cam_z:          dc.l 0
-cam_x:          dc.l 0
-cam_y:          dc.l 0
-cam_z:          dc.l 0
+cam_yaw:        dc.w 0
+cam_pitch:      dc.w 0
 user_yaw:       dc.w 0
 user_pitch:     dc.w 0
 user_zoom:      dc.w 0
+
+        section code,code
+vbl_poll_kbd_lmb:
+        rts
+paula14_mix_frame:
+        rts
 
     section chip_mod,data_c
     cnop    0,4

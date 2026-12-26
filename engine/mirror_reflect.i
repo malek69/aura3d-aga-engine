@@ -6,7 +6,7 @@ project_mirror_verts_3d:
     subq.w  #1,d7
     bmi.w   .pmv_done
 
-    move.l  vbl_tick(pc),d0
+    move.l  vbl_tick,d0
     lsl.w   #2,d0
     move.w  d0,mir_wave_phase
 

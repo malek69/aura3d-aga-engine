@@ -74,7 +74,7 @@ demo_act3_hero_closeup:
 
 draw_256_starfield:
     lea     chunky_buf,a0
-    move.l  vbl_tick(pc),d5
+    move.l  vbl_tick,d5
     ; Warstwa 1 (32 jasne gwiazdy z przodu, szybsza paralaksa, pelna szerokosc 320 px)
     lea     hero_stars(pc),a1
     moveq   #31,d6
@@ -147,7 +147,7 @@ draw_256_starfield:
 
 draw_orbiting_lights:
     lea     sin_tab,a2
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     add.w   d0,d0
     and.w   #$ff,d0
@@ -160,7 +160,7 @@ draw_orbiting_lights:
     jsr     proj_uv_160
     moveq   #62,d7
     jsr     draw_256_firefly
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     add.w   d0,d0
     add.w   #128,d0

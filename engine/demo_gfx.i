@@ -2,7 +2,7 @@
 draw_aga_overlays:
     movem.l d0-d6/a0-a3,-(sp)
     ; 2. Sine-Scroller na dole ekranu (Y = 216 + sin)
-    move.l  vbl_tick(pc),d6
+    move.l  vbl_tick,d6
     add.l   d6,d6                   ; speed 2 px/frame
     move.w  d6,d4
     lsr.w   #4,d4                   ; char index
@@ -24,7 +24,7 @@ draw_aga_overlays:
     lea     (a3,d1.w),a1
     move.w  d3,d0
     sub.w   d6,d0                   ; x na ekranie
-    move.l  vbl_tick(pc),d2
+    move.l  vbl_tick,d2
     add.w   d0,d2
     and.w   #$ff,d2
     move.w  (a0,d2.w*2),d2

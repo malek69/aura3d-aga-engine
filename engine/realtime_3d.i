@@ -1,6 +1,6 @@
 render_realtime_3d:
     movem.l d0-d7/a0-a5,-(sp)
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     cmp.l   #150,d7
     bhs.s   .after_splash
     cmp.b   #2,pal_loaded

@@ -58,7 +58,7 @@ render_3d_terrain_flyover:
 .ter_ready:
     ; Oblicz pozycje dynamicznego swiatla punktowego nad terenem (X, Z)
     lea     sin_tab,a1
-    move.l  vbl_tick(pc),d0
+    move.l  vbl_tick,d0
     lsl.w   #1,d0
     and.w   #$ff,d0
     move.w  (a1,d0.w*2),d1
@@ -72,7 +72,7 @@ render_3d_terrain_flyover:
     add.w   #120,d1                 ; light_z w zakresie 88..152
     move.w  d1,ter_light_z
 
-    move.l  vbl_tick(pc),d0
+    move.l  vbl_tick,d0
     move.l  d0,d1
     lsr.l   #2,d1
     move.w  d1,ter_scroll_z
@@ -169,7 +169,7 @@ render_3d_terrain_flyover:
     moveq   #0,d3
     move.b  (a0,d2.w),d3
     lea     terrain_hmap,a0
-    move.l  vbl_tick(pc),d2
+    move.l  vbl_tick,d2
     lsr.l   #3,d2
     add.w   d7,d2
     and.w   #1,d2

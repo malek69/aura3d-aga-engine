@@ -28,7 +28,7 @@ demo_act0_v2_zbuffer:
     lea     v2_tex_bank,a2
     jsr     draw_mesh_v2
 
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     add.w   d0,d0
     move.w  d7,d1
@@ -314,12 +314,12 @@ demo_act0c_v2_planetary:
     jsr     draw_mirror_env_mesh_v2
 
     ; Wlacz plynaca teksture UV na satelitach energetycznych
-    move.l  vbl_tick(pc),d0
+    move.l  vbl_tick,d0
     move.w  d0,v2_uv_anim_u
     lsr.w   #1,d0
     move.w  d0,v2_uv_anim_v
     ; 2. Satelita A: Szescian 64x64 UV na orbicie poziomej (przelatuje przez otwor Torusa!)
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     add.w   d0,d0
     move.w  d7,d1
@@ -365,7 +365,7 @@ demo_act0c_v2_planetary:
     jsr     draw_shadow_mesh_v2
 
     ; 3. Satelita B: Drugi szescian 64x64 UV na orbicie pionowej (przeciwna faza)
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d0
     neg.w   d0
     move.w  d7,d1
@@ -618,7 +618,7 @@ demo_act0f_v2_morph:
     jsr     morph_verts_3d
 
     ; Orbitujace swiatlo 3D
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     lea     sin_tab,a2
     move.w  d7,d0
     add.w   d0,d0
@@ -691,7 +691,7 @@ demo_act0g_v2_terrain:
 
     jsr     render_3d_terrain_flyover
 
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     tst.b   ter_ptrail_rst(pc)
     bne.s   .ter_pt_ok
     move.b  #1,ter_ptrail_rst
@@ -747,7 +747,7 @@ demo_act0h_v2_net_obj:
     move.w  #256,cam_cos
 
 
-    move.l  vbl_tick(pc),d7
+    move.l  vbl_tick,d7
     move.w  d7,d1
     add.w   d1,d1
     move.w  #128,d0                     ; pionowa orientacja glowy Suzanne
