@@ -16,7 +16,7 @@ ws_exp:	dc.l	$00780000
 	dc.w	0
 	dc.l	0
 	dc.w	0,0
-_n:	dc.b	"Aura 3D AGA Engine v2.0.3",0
+_n:	dc.b	"Aura 3D AGA Engine v2.0.7",0
 _c:	dc.b	"malek69 & Gemini AI (2026)",0
 _i:	dc.b	"AuraLoader ACRN + AGA 640x480",0
 _e:	dc.b	"GAME.PAK",0
@@ -52,4 +52,6 @@ _start:	lea	rl(pc),a1
 rl:	dc.l	0
 	include	"aura_loader.i"
 	include	"aura_os_stub.i"
+os_init:
+	rts
 	end
