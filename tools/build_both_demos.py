@@ -146,7 +146,9 @@ def main():
     v3 = os.path.join(root, "demo_v3")
     fs2 = "/home/malek69/freespace2-thea1200/fs2_game"
 
-    subprocess.run(("python3", os.path.join(v3, "gen_demo_assets.py")), cwd=root, check=True)
+    gen_script = os.path.join(v3, "gen_demo_assets.py")
+    if args.demo in ("showcase", "all") and os.path.exists(gen_script):
+        subprocess.run(("python3", gen_script), cwd=root, check=True)
     profs = ("standard", "thea1200", "060") if args.profile == "all" else (args.profile,)
 
     for p in profs:
