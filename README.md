@@ -5,69 +5,76 @@
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
   <h1>AURA-3D AGA Engine v2.0.5</h1>
-  <p><strong>Bare-metalowy, zunifikowany silnik 3D AGA dla Commodore Amiga 1200 (MC68040) oraz THEA1200 — natywne 640×480 Non-Interlaced (256 kolorów)</strong></p>
+  <p><strong>Bare-metalowy, modułowy silnik 3D AGA dla Commodore Amiga 1200 (MC68040/060) oraz THEA1200 — natywne 640×480 Non-Interlaced (256 kolorów)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz v2.0.3 FS-UAE .ZIP</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200.lha">Pobierz demo pokazowe v2.0.3 .LHA (THEA1200 / A1200)</a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/aura3d_demo_v2_AGA_THEA1200_FSUAE.zip">Pobierz demo pokazowe v2.0.3 FS-UAE .ZIP</a> &bull;
     <a href="CHANGELOG.md">Historia Zmian</a>
   </p>
 </div>
 
 ---
 
-## Pokaz Technologiczny Silnika v2.0.5 (`640×480 Non-Interlaced AGA`)
+## Demo Pokazowe Silnika (`v2.0.3` — ostatnia zbudowana paczka demo)
 
-**Natywny tryb AGA `640×480` Non-Interlaced (8 bitplanów = 256 kolorów)** • **Systemowy HAL (`OpenScreenTagList` + `AllocScreenBuffer`) bez blokowania AmigaDOS** • **16-bitowy Z-Bufor (`614 400 B`)** • **Mapowanie tekstur 64×64 UV + Environment Mapping** • **128 gwiazd 3D z testem głębi Z** • **4-kanałowe audio ProTracker `.MOD` (50 Hz VBL)**
+> **Uwaga:** kod silnika w repozytorium jest w wersji **`v2.0.5`**, natomiast ostatnia skompilowana paczka dema pokazowego pozostaje z wersji **`v2.0.3`** (brak nowszego wydania binarnego dema).
+
+Demo prezentuje **natywny tryb AGA `640×480` Non-Interlaced (8 bitplanów = 256 kolorów)**, systemowy HAL (`OpenScreenTagList` + `AllocScreenBuffer`), **16-bitowy Z-Bufor (`614 400 B`)**, mapowanie tekstur `64×64` UV + Environment Mapping, 128 gwiazd 3D z testem głębi Z oraz 4-kanałowe audio ProTracker `.MOD` (`pt_player.i`, 50 Hz VBL).
 
 | 1. Tytanowo-Złoty Węzeł Trefoil 3D | 2. Myśliwiec *Aether Falcon 3D* | 3. Pierścień Reaktora + 2 Rdzenie | 4. Węzeł Trefoil + Orbitujące Rdzenie (Z-Buffer) |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/v2_showcase_1.png" width="210"> | <img src="docs/v2_showcase_2.png" width="210"> | <img src="docs/v2_showcase_3.png" width="210"> | <img src="docs/v2_showcase_4.png" width="210"> |
 
-### Wymagania i Sterowanie (`v2.0.5`)
-- **Platforma docelowa:** **THEA1200**, **Amiga 1200 / 4000 z kartą `MC68040` / `MC68060`** oraz **FS-UAE / WinUAE / Amiberry** (`2 MB Chip RAM + 8 MB Fast RAM`, AGA, WHDLoad Slave v17 bez Kickstart ROM).
-- **Wyjście:** `LMB` (lewy przycisk myszy) lub `ESC`.
+### Wymagania i wydajność (stan realny)
+- **Platforma docelowa:** **THEA1200**, **Amiga 1200 / 4000 (`MC68040` / `MC68060`)**, **FS-UAE / WinUAE / Amiberry** (`2–4 MB Chip RAM + 8 MB Fast RAM`, AGA, WHDLoad Slave v17).
+- **Uwaga o wydajności:** na PC (Amiberry/WinUAE `MC68040 + JIT`) silnik działa płynnie. Na **fizycznym THEA1200** pełny potok `640×480` 256 kol. z 16-bitowym Z-Buforem (`614 400 B`) i konwerterem C2P (`307 200 B`) wymaga dalszej optymalizacji — w złożonych scenach (np. w *Astral Frontier: Solaris v2.0.5*) osiąga obecnie `~1–5 FPS`.
+- **Wyjście z dema:** `LMB` (lewy przycisk myszy) lub `ESC`.
 
 ---
 
-## Pełna Architektura i Możliwości Silnika Aura 3D AGA (`v2.0.5` — 16 Modułów M68k)
+## Architektura Silnika Aura3D AGA (`v2.0.5` — aktualny stan `engine/`)
 
-**Aura 3D AGA Engine** to napisany w 100% od zera w czystym asemblerze **Motorola M68k (`vasmm68k_mot`)** natywny silnik graficzno-dźwiękowy dla komputerów **Amiga 1200/4000 AGA (`MC68040/060`)** oraz konsoli **THEA1200**, pracujący w pełnej rozdzielczości **640×480 Non-Interlaced (256 kolorów)** bez żadnego narzutu C/C++ ani zewnętrznych bibliotek:
+Silnik napisany w czystym asemblerze **Motorola M68k (`vasmm68k_mot`)** bez narzutu C/C++ ani zewnętrznych bibliotek:
 
-### 1. Modułowy Potok Grafiki 3D (`engine/aura3d_*.i`)
-- **Rasteryzer UV 128×128 & 16-bitowy Z-Buffer (`aura3d_raster.i`):** superskalarne wypełnianie skanlinii perspektywicznych z obsługą teksturowania `64×64` / `128×128`, tablicą cieniowania `shade_lut_v2.bin` oraz pełnym 16-bitowym buforem głębi (`614 400 B` w Fast RAM), całkowicie eliminującym błędy sortowania brył i przenikanie obiektów.
-- **Prawdziwe Oświetlenie Kierunkowe 3D ze Słońca (`aura3d_mesh.i`):** stały wektor źródła światła w przestrzeni świata (`aura3d_calc_cam_sun`) transformowany co klatkę do układu kamery — gwarantuje spójne, realistyczne cieniowanie Lamberta przy pełnym obrocie `360°` w dowolnej osi.
-- **Hierarchiczne Pod-obiekty 3D (`draw_subobject_v2` w `aura3d_mesh.i`):** niezależnie obracające się wieżyczki działowe, talerze skanerów i pierścienie radarowe osadzone bezpośrednio na większych okrętach liniowych i stacjach orbitalnych.
-- **System 64 Cząsteczek 3D & Pole 128 Gwiazd 3D (`aura3d_particles.i` + `aura3d_mesh.i`):** trójwymiarowe iskry trafień, odłamki eksplozji oraz pył kosmiczny z własnym wektorem ruchu, PRNG i sprzętowo-programowym testem głębi 16-bitowego Z-Buffera.
-- **Matematyka 6DoF & Environment Mapping (`aura3d_math.i` + `aura3d_envmap.i`):** macierze rotacji `3×3`, 3-krawędziowe przycinanie *Guard-Band*, odbicia środowiskowe na metalicznych kadłubach oraz wyrównany pod cache procesora `MC68040/060` blok pamięci `aura_bss`.
+### 1. Modułowy Potok 3D (`engine/aura3d_*.i`)
+- **`aura3d_v2.i`** — główny plik integrujący potok 3D i moduły podrzędne.
+- **`aura3d_scene.i`** — niezależna od kamery scena 3D (`a3d_ents`: `16` encji × `64 B`) oraz transformacja `a3d_scene_local_to_world`.
+- **`aura3d_physics.i`** — 3-osiowa fizyka `X/Y/Z` (0% zależności od kamery), masa okrętów `A3D_ENT_F_CAPITAL`, 3-sferowa kolizja kadłuba.
+- **`aura3d_ai.i`** — generyczne AI walki w przestrzeni 3D niezależne od kamery.
+- **`aura3d_camera.i` & `aura3d_math.i`** — kamera `LookAt` z płaskim horyzontem (`Ry=0`), `a3d_cam_follow_entity`, macierze rotacji `3×3`, `Z_NEAR = 220`, sentinel `$7fff7fff`.
+- **`aura3d_clip.i`** — przycinanie trójkątów Sutherland–Hodgman przy `A3D_Z_NEAR = 220`.
+- **`aura3d_beams.i`** — wiązki energetyczne 3D z szybkim odrzucaniem poza obszarem ekranu.
+- **`aura3d_mesh.i`, `aura3d_raster.i`, `aura3d_particles.i`, `aura3d_envmap.i`** — rasteryzer UV `64×64`/`128×128`, 16-bitowy Z-Buffer (`614 400 B`), oświetlenie kierunkowe (`aura3d_calc_cam_sun`), hierarchiczne pod-obiekty (`draw_subobject_v2`), 64 cząsteczki 3D, 128 gwiazd 3D i odbicia środowiskowe.
 
-### 2. Bezprzerwaniowy Podsystem Audio Paula DMA 28 kHz (`engine/paula_hal.i` + `engine/paula_mixer.i`)
-- **Zero konfliktów Level 4 IRQ:** wyeliminowano przerwania audio podczas operacji dyskowych AmigaDOS i przełączania ekranów AGA.
-- **Kanały `AUD0` i `AUD1` — Strumieniowanie Muzyki Stereo `28 kHz`:** podwójne buforowanie DMA w Chip RAM (`2 × 8192 B = 292 ms` na półbufor) przełączane sprzętowo na podstawie bitu 7 rejestru `INTREQR` (`$dff01e`) — krystalicznie czysty dźwięk bez trzasków ani nadpisywania bufora.
-- **Kanały `AUD2` i `AUD3` — Mikser SFX i Priorytetowy Kanał Głosowy:** jednoczesne odtwarzanie efektów broni, eksplozji oraz komunikatów głosowych pilota z automatyczną ochroną przed zagłuszeniem i wyciszeniem po zakończeniu próbki.
+### 2. Bezprzerwaniowy Podsystem Audio Paula DMA (`engine/paula_hal.i`, `engine/paula_mixer.i`)
+- **Zero konfliktów Level 4 IRQ** podczas operacji AmigaDOS i przełączania ekranów AGA.
+- **`AUD0` / `AUD1`:** strumieniowanie muzyki stereo `28 kHz` z podwójnym buforowaniem DMA w Chip RAM (`2 × 8192 B`) sterowane bitami `INTREQR` (`$dff01e`).
+- **`AUD2`:** **2-głosowy mikser addytywny SFX** z saturacją `[-127..+127]`.
+- **`AUD3`:** priorytetowy kanał głosowy `16 kHz` (`s16be`) z **auto-duckingiem muzyki** (`18 → 10`) podczas odtwarzania głosu.
+- Zabezpieczenie przed podwójnym tickiem miksera (`p14_last_vbl`) oraz 2-liniowy odstęp rastra `VHPOSR` przed restartem kanałów DMA.
+- *(Uwaga: starsze demo pokazowe `v2.0.3` korzysta z odtwarzacza ProTracker `.MOD` — `pt_player.i`.)*
 
-### 3. Warstwa Sprzętowa AGA, C2P & Komunikacja IPC (`engine/`)
-- **`gfx_engine.i` & `thea1200_hw.i`:** systemowy HAL (`OpenScreenTagList` + `AllocScreenBuffer`), podwójne buforowanie VBL, ładowanie palety 24-bitowej `LoadRGB32` oraz obsługa urządzeń USB/DB9 konsoli THEA1200.
-- **`c2p_chunky.i` & `fast_clear.i`:** superskalarny konwerter `c2p_640x480_to_aga` (`307 200 B` Chunky → 8 bitplanów AGA) oraz szybkie czyszczenie buforów w Fast RAM.
+### 3. Warstwa Sprzętowa AGA, C2P & IPC (`engine/`)
+- **`gfx_engine.i` & `thea1200_hw.i`:** systemowy HAL (`OpenScreenTagList` + `AllocScreenBuffer`), podwójne buforowanie VBL, paleta 24-bitowa (`LoadRGB32` / `BPLCON3`), obsługa urządzeń USB/DB9 THEA1200.
+- **`c2p_chunky.i` & `fast_clear.i`:** konwerter `c2p_640x480_to_aga` (`307 200 B` Chunky → 8 bitplanów AGA) oraz szybkie czyszczenie buforów (`clear_chunky`, `clear_zbuffer_v2`).
 - **`engine_ipc.i` (`ABI v2.0`) & `disk_loader.i`:** współdzielenie buforów ekranu i ciągłości muzyki z silnikiem wektorowym `vector_engine_unified.i` oraz strumieniowy odczyt pakietów z dysku.
+- **Pozostałe moduły pomocnicze w `engine/`:** m.in. `paula14_dsp.i`, `pt_player.i`, `hud_fps.i`, `terrain_3d.i`, `voxel_space.i`, `lens_flare.i`, `copper_sky.i`, `whdload_slave.s`.
 
 ## Narzędzia Deweloperskie (`tools/`)
 
-- **`tools/gen_aura_showcase.py`** — generator scen pokazowych 3D `v2.0.5` (Węzeł Trefoil, Myśliwiec *Aether Falcon*, Pierścień Reaktora, Rdzenie orbitalne), banku tekstur 64×64, tablicy cieniowania `shade_lut_v2.bin` oraz 24-bitowej palety `pal256.bin`.
-- **`tools/build_demo.py`** — kompilator (`vasmm68k_mot -m68040`), generator WHDLoad Slave oraz pakowacz archiwów `.lha` (THEA1200 / Real A1200) i `_FSUAE.zip` (auto-boot `DH0:`).
-- **`tools/mesh_conv.py` & `tools/pack_scenes.py`** — konwerter modeli Wavefront `.obj` z Blendera na tablice asemblerowe M68k oraz pakowacz binarnych zasobów dla `disk_loader.i`.
-- **`tools/png_to_aga.py`, `tools/gen_phong_lut.py`, `tools/gen_recip_table.py`, `tools/audio_conv.py`, `tools/mod_synth.py`** — konwertery grafik AGA, generator tablicy odwrotności `1/x` (16.16) i normalnych Phonga oraz narzędzia audio PCM / `.MOD`.
+- **`tools/gen_aura_showcase.py`** — generator scen pokazowych 3D (Węzeł Trefoil, *Aether Falcon*, Pierścień Reaktora, Rdzenie orbitalne), banku tekstur `64×64`, `shade_lut_v2.bin` i `pal256.bin`.
+- **`tools/build_demo.py`** — kompilator (`vasmm68k_mot -m68040`), generator WHDLoad Slave oraz pakowacz archiwów `.lha` i `_FSUAE.zip`.
+- **`tools/mesh_conv.py` & `tools/pack_scenes.py`** — konwerter modeli `.obj` i pakowacz zasobów dla `disk_loader.i`.
+- **`tools/png_to_aga.py`, `tools/gen_phong_lut.py`, `tools/gen_recip_table.py`, `tools/audio_conv.py`, `tools/mod_synth.py`** — konwertery grafik AGA, generator tablicy `1/x` (16.16) i normalnych Phonga oraz narzędzia audio.
 
 ```bash
-# Generowanie zasobów i budowa paczek v2.0.5 (.lha + _FSUAE.zip):
+# Generowanie zasobów i budowa paczek dema pokazowego (.lha + _FSUAE.zip):
 python3 tools/gen_aura_showcase.py
 python3 tools/build_demo.py --profile thea1200
 ```
 
----
-
-
-## Wspólne Moduły z `amiga1200-vector-engine` (`v2.0.5` — Współdzielony HAL, Audio & IPC)
-- **Warstwa Sprzętowa AGA (`640×480 Non-Interlaced`):** `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`.
-- **Komunikacja Międzysilnikowa & I/O:** `engine_ipc.i` (`ABI v2.0` — osadzanie scen wektorowych w 3D ze współdzieleniem ekranu i ciągłością muzyki) oraz `disk_loader.i`.
-- **Podsystem Audio Paula DMA (`28 kHz`):** `paula_hal.i`, `paula_mixer.i`, `paula14_dsp.i` (bezprzerwaniowe DMA bez konfliktów Level 4 IRQ).
-- **Czysty Rdzeń Wektorowy:** `vector_engine_unified.i` (w 100% niezależny od konkretnych gier).
+## Wspólne Moduły z `amiga1200-vector-engine`
+- **Warstwa Sprzętowa AGA (`640×480`):** `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`.
+- **IPC & I/O:** `engine_ipc.i` (`ABI v2.0`), `disk_loader.i`.
+- **Audio Paula DMA:** `paula_hal.i`, `paula_mixer.i`, `paula14_dsp.i`, `pt_player.i`.
+- **Rdzeń wektorowy:** `vector_engine_unified.i`.
