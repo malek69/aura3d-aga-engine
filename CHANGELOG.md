@@ -1,31 +1,41 @@
-## v2.0.4 — 2026-12-26 (Bare-Metal AGA 640×480, Audio Paula Chip RAM & 32-bit C2P Kalms)
+# Historia Zmian — AURA-3D AGA Engine
 
+> [English (EN)](CHANGELOG_EN.md) | [README (PL)](README.md) | [Wiki](docs/wiki/Home.md)
 
-## [v2.0.5] — 2026-12-26 (Modularny Rdzen 3D, Wolna Kamera LookAt & Dual-Bus Audio 2-Glosowe)
-- **Nowe, w 100% niezalezne moduly silnika (`engine/aura3d_v2.i`, 0% zaleznosci od gry i kamery!):**
-  - `engine/aura3d_scene.i`: generyczny rejestr bytow 3D (`a3d_ents`, `16 x 64 B`, masa, promien, flagi `ALIVE/CAPITAL/PLAYER`) + `a3d_scene_local_to_world` (pelna transformacja macierza `3x3` dla luf, szyb i dysz).
-  - `engine/aura3d_physics.i`: czysta fizyka cial sztywnych w 3 osiach `X/Y/Z` (0% kamery!), rozdzial odbicia wg masy `A3D_ENT_F_CAPITAL` i dopasowanie 3-sferowe (`r=820`) dla dlugich okretow liniowych.
-  - `engine/aura3d_ai.i`: niezalezny steering 3D (`ATTACK_RUN <-> EVADE`, `a3d_atan2_256(-dx, dz)`, LERP `roll /4`, lagodna krzywa skretu `asr #4`, wysokie odejscie `+-680`, inercja 32-bit).
-  - `engine/aura3d_camera.i`: wolna kamera-obserwator (`a3d_cam_look_at_pos` z plaskim horyzontem `Ry=0` + synchronizacja skyboxa 360 st. oraz `a3d_cam_follow_entity`).
-  - `engine/aura3d_beams.i`: generyczny renderer wiazek energetycznych 3D (`a3d_draw_beam_3d`, `64` kroki interpolacji, szybki culling poza ekranem `16..623 x 12..468`).
+Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amiga 1200 (M68020+ / AGA / 256 kolorów) oraz konsoli THEA1200.
+
+---
+
+## [v2.0.5] — 2026-12-26 (Modularny Rdzeń 3D, Wolna Kamera LookAt & Dual-Bus Audio 2-Głosowe)
+- **Nowe, w 100% niezależne moduły silnika (`engine/aura3d_v2.i`, 0% zależności od gry i kamery):**
+  - `engine/aura3d_scene.i`: generyczny rejestr bytów 3D (`a3d_ents`, `16 × 64 B`, masa, promień, flagi `ALIVE/CAPITAL/PLAYER`) + `a3d_scene_local_to_world` (pełna transformacja macierzą `3×3` dla luf, szyb i dysz).
+  - `engine/aura3d_physics.i`: czysta fizyka ciał sztywnych w 3 osiach `X/Y/Z` (0% kamery), rozdział odbicia wg masy `A3D_ENT_F_CAPITAL` i dopasowanie 3-sferowe (`r=820`) dla długich okrętów liniowych.
+  - `engine/aura3d_ai.i`: niezależny steering 3D (`ATTACK_RUN <-> EVADE`, `a3d_atan2_256(-dx, dz)`, LERP `roll /4`, łagodna krzywa skrętu `asr #4`, wysokie odejście `±680`, inercja 32-bit).
+  - `engine/aura3d_camera.i`: wolna kamera-obserwator (`a3d_cam_look_at_pos` z płaskim horyzontem `Ry=0` + synchronizacja skyboxa 360° oraz `a3d_cam_follow_entity`).
+  - `engine/aura3d_beams.i`: generyczny renderer wiązek energetycznych 3D (`a3d_draw_beam_3d`, `64` kroki interpolacji, szybki culling poza ekranem `16..623 × 12..468`).
 - **Clipping & Rasteryzer:**
-  - `engine/aura3d_clip.i`: przycinanie trojkatow **Sutherland-Hodgman** do `A3D_Z_NEAR = 220` (`a3d_clip_tri_znear`).
-  - `engine/aura3d_math.i`: `aura3d_isqrt32`, `aura3d_camera_lookat`, `Z_NEAR = 220` z sentinelem `$7fff7fff` (zero falszywych `(0,0)`).
-  - `engine/aura3d_mesh.i`: ciasny guard-band `[-32..671] x [-32..511]` + limit rozpietosci `260x200 px`.
-  - `engine/aura3d_raster.i`: dodano `v2_uv_anim_u/v` w galezi przycinania lewej krawedzi `xl < 0`.
-- **Sprzetowe Audio Paula (`engine/paula_hal.i`, `engine/paula_mixer.i`):**
-  - Dual-Bus (`AUD0/1` muzyka, `AUD2` SFX `28 150 Hz`, `AUD3` glos `16 kHz` do `4.01 s`).
+  - `engine/aura3d_clip.i`: przycinanie trójkątów **Sutherland–Hodgman** do `A3D_Z_NEAR = 220` (`a3d_clip_tri_znear`).
+  - `engine/aura3d_math.i`: `aura3d_isqrt32`, `aura3d_camera_lookat`, `Z_NEAR = 220` z sentinelem `$7fff7fff` (zero fałszywych `(0,0)`).
+  - `engine/aura3d_mesh.i`: ciasny guard-band `[-32..671] × [-32..511]` + limit rozpiętości `260×200 px`.
+  - `engine/aura3d_raster.i`: dodano `v2_uv_anim_u/v` w gałęzi przycinania lewej krawędzi `xl < 0`.
+- **Sprzętowe Audio Paula (`engine/paula_hal.i`, `engine/paula_mixer.i`):**
+  - Dual-Bus (`AUD0/1` muzyka, `AUD2` SFX `28 150 Hz`, `AUD3` głos `16 kHz` do `4.01 s`).
   - Deduplikacja ticku po `vbl_tick` (`p14_last_vbl`), czekanie 2 linii rastra `VHPOSR` przy restarcie DMA, kolejkowanie `p14_zero_b0` po 1 ramce VBL.
-  - **2-glosowy mikser addytywny z saturacja `[-127..+127]`** na `AUD2`.
-  - **Auto-ducking muzyki** (`18 -> 10`) podczas trwania glosu pilota (`p14_vox_active > 0`).
-- **Wiki:** zregenerowana pelna dokumentacja (`869` procedur w `docs/wiki/`).
+  - **2-głosowy mikser addytywny z saturacją `[-127..+127]`** na `AUD2`.
+  - **Auto-ducking muzyki** (`18 → 10`) podczas trwania głosu pilota (`p14_vox_active > 0`).
+- **Wiki:** zregenerowana pełna dokumentacja (`869` procedur w `docs/wiki/`).
 
-### Zsynchronizowano z *Astral Frontier: Solaris v2.0.4*
-* **Bare-Metal AGA `640×480` (`engine/gfx_engine.i`):** własna copperlista `bm_copper` (256 kolorów, 24-bitowa paleta w 8 bankach `BPLCON3`, `0× LoadRGB32`), podwójne buforowanie w `chip_gfx,bss_c`, `LOF` w `vbl_music_server`, `DIWSTOP=$1cc1` (dokładnie `480` linii), sprzętowy `VPOSR` `wait_vbl`.
-* **32-bitowy C2P Miki Kalmsa (`engine/c2p_chunky.i`):** 1-przebiegowy `c2p1x1_8_c5` (zero lookupów i mnożeń, `1000/1000` bit-for-bit, `7.0×` szybciej na `Turbo 68040 JIT`).
-* **Audio Paula Chip RAM (`engine/paula_hal.i`, `engine/paula_mixer.i`):** `section chip_mod,data_c` (`MEMF_CHIP`), półbufor `32 768` B (`1.16 s`) @ `28 150 Hz` (`signed 8-bit PCM`), 4-liniowe oczekiwanie DMA.
-* **Rasteryzator & peryferia (`engine/aura3d_raster.i`, `engine/thea1200_hw.i`):** mikro-optymalizacja pętli `.px_lp` oraz `aga_apply_24bit_fade` przepisane na bare-metal `load_aga_256_palette`.
-* **Dokumentacja:** dodano linki do `docs/wiki/Home.md` w `README.md` / `README_EN.md` oraz odświeżono Wiki.
+---
+
+## [v2.0.4] — 2026-12-26 (Bare-Metal AGA 640×480, Audio Paula Chip RAM & 32-bit C2P Kalms)
+*Zsynchronizowano z Astral Frontier: Solaris v2.0.4:*
+- **Bare-Metal AGA `640×480` (`engine/gfx_engine.i`):** własna copperlista `bm_copper` (256 kolorów, 24-bitowa paleta w 8 bankach `BPLCON3`, `0× LoadRGB32`), podwójne buforowanie w `chip_gfx,bss_c`, `LOF` w `vbl_music_server`, `DIWSTOP=$1cc1` (dokładnie `480` linii), sprzętowy `VPOSR` `wait_vbl`.
+- **32-bitowy C2P Miki Kalmsa (`engine/c2p_chunky.i`):** 1-przebiegowy `c2p1x1_8_c5` (zero lookupów i mnożeń, `1000/1000` bit-for-bit, `7.0×` szybciej na `Turbo 68040 JIT`).
+- **Audio Paula Chip RAM (`engine/paula_hal.i`, `engine/paula_mixer.i`):** `section chip_mod,data_c` (`MEMF_CHIP`), półbufor `32 768` B (`1.16 s`) @ `28 150 Hz` (`signed 8-bit PCM`), 4-liniowe oczekiwanie DMA.
+- **Rasteryzator & peryferia (`engine/aura3d_raster.i`, `engine/thea1200_hw.i`):** mikro-optymalizacja pętli `.px_lp` oraz `aga_apply_24bit_fade` przepisane na bare-metal `load_aga_256_palette`.
+- **Dokumentacja:** dodano linki do `docs/wiki/Home.md` w `README.md` / `README_EN.md` oraz odświeżono Wiki.
+
+---
 
 ## v2.0.3 — Architektura Modułowa 3D (16 Modułów), Oświetlenie Kierunkowe 3D, Pod-obiekty & Bezprzerwaniowe Audio Paula DMA (2026-12-15)
 
@@ -62,8 +72,6 @@
 - **Synchronizacja z *Aether Falcon: Vanguard v0.3.0.0* (`engine/thea1200_hw.i`, `engine/flight_ctrl.i`):**
   - Pełna 8-bitowa rozdzielczość liczników myszy `$DFF00A` bez obcinania małych ruchów oraz akumulator ułamkowy precyzyjnego celowania.
   - Pełny 3-osiowy wektor lotu 3D `(cam_x, cam_y, cam_z)` powiązany z pochyleniem dziobu (`user_pitch`) i kursem (`cam_yaw`).
-
-# Changelog
 
 ## [v1.15.0] - 2026-11-27
 
@@ -108,14 +116,6 @@
 
 ## [v1.14.3] - 2026-11-24
 - **Trzy obozy wydawnicze (`--profile standard|thea1200|060`):** dedykowane paczki `.lha` i `*_FSUAE.zip` dla bazowej A1200 (`020`), konsoli THEA1200 oraz kart turbo `MC68060`, z hybrydowym startem WHDLoad + `S/startup-sequence`.
-
-<p align="right"><a href="README.md">Polski</a> | <a href="README_EN.md">English</a> | <strong>Historia Zmian (PL)</strong> | <a href="CHANGELOG_EN.md">Changelog (EN)</a></p>
-
-# Historia Zmian — AURA-3D AGA Engine
-
-Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amiga 1200 (M68020+ / AGA / 256 kolorów).
-
----
 
 ## v1.14.3 — Experimental Hi-Res 320x128 (2026-11-24)
 
