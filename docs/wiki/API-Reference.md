@@ -136,15 +136,15 @@
 |---:|---|---|
 | [32](code://engine/aura3d_envmap.i:32) | **transform_normals_envmap** | Procedura modulu |
 | [144](code://engine/aura3d_envmap.i:144) | **draw_env_mesh_v2** | Procedura modulu |
-| [305](code://engine/aura3d_envmap.i:305) | **phong_norm_lut** | Procedura modulu |
-| [308](code://engine/aura3d_envmap.i:308) | **recip_table_32** | Procedura modulu |
-| [311](code://engine/aura3d_envmap.i:311) | **shade_lut_v2** | Procedura modulu |
-| [337](code://engine/aura3d_envmap.i:337) | **draw_gouraud_env_mesh_v2** | Procedura modulu |
-| [468](code://engine/aura3d_envmap.i:468) | **draw_uv_gouraud_z_tri** | Procedura modulu |
-| [690](code://engine/aura3d_envmap.i:690) | **scan_gouraud_edge** | Procedura modulu |
-| [833](code://engine/aura3d_envmap.i:833) | **draw_z_orb_v2** | Procedura modulu |
-| [993](code://engine/aura3d_envmap.i:993) | **build_cam_matrix_3d** | Procedura modulu |
-| [1032](code://engine/aura3d_envmap.i:1032) | **morph_verts_3d** | Procedura modulu |
+| [309](code://engine/aura3d_envmap.i:309) | **phong_norm_lut** | Procedura modulu |
+| [312](code://engine/aura3d_envmap.i:312) | **recip_table_32** | Procedura modulu |
+| [315](code://engine/aura3d_envmap.i:315) | **shade_lut_v2** | Procedura modulu |
+| [341](code://engine/aura3d_envmap.i:341) | **draw_gouraud_env_mesh_v2** | Procedura modulu |
+| [475](code://engine/aura3d_envmap.i:475) | **draw_uv_gouraud_z_tri** | Procedura modulu |
+| [752](code://engine/aura3d_envmap.i:752) | **scan_gouraud_edge** | Procedura modulu |
+| [911](code://engine/aura3d_envmap.i:911) | **draw_z_orb_v2** | Procedura modulu |
+| [1073](code://engine/aura3d_envmap.i:1073) | **build_cam_matrix_3d** | Procedura modulu |
+| [1114](code://engine/aura3d_envmap.i:1114) | **morph_verts_3d** | Procedura modulu |
 
 ## engine/aura3d_math.i (5)
 
@@ -161,9 +161,9 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [5](code://engine/aura3d_mesh.i:5) | **draw_mesh_v2** | Procedura modulu |
-| [248](code://engine/aura3d_mesh.i:248) | **aura3d_draw_starfield** | Procedura modulu |
-| [352](code://engine/aura3d_mesh.i:352) | **aura3d_calc_cam_sun** | Procedura modulu |
-| [405](code://engine/aura3d_mesh.i:405) | **draw_subobject_v2** | Procedura modulu |
+| [257](code://engine/aura3d_mesh.i:257) | **aura3d_draw_starfield** | Procedura modulu |
+| [361](code://engine/aura3d_mesh.i:361) | **aura3d_calc_cam_sun** | Procedura modulu |
+| [414](code://engine/aura3d_mesh.i:414) | **draw_subobject_v2** | Procedura modulu |
 
 ## engine/aura3d_particles.i (3)
 
@@ -831,7 +831,7 @@
 | [39](code://engine/engine3d_core.i:39) | **calc_dual_light** | Procedura modulu |
 | [94](code://engine/engine3d_core.i:94) | **draw_hires_tri** | Procedura modulu |
 | [241](code://engine/engine3d_core.i:241) | **span_blit_32** | Procedura modulu |
-| [350](code://engine/engine3d_core.i:350) | **tex_bank** | Procedura modulu |
+| [353](code://engine/engine3d_core.i:353) | **tex_bank** | Procedura modulu |
 
 ## engine/engine_ipc.i (2)
 
@@ -853,7 +853,7 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [4](code://engine/fast_clear.i:4) | **clear_chunky** | Procedura modulu |
-| [26](code://engine/fast_clear.i:26) | **clear_zbuffer_v2** | Procedura modulu |
+| [30](code://engine/fast_clear.i:30) | **clear_zbuffer_v2** | Procedura modulu |
 
 ## engine/flight_ctrl.i (1)
 
@@ -873,10 +873,10 @@
 | [228](code://engine/gfx_engine.i:228) | **wait_vbl** | Procedura modulu |
 | [265](code://engine/gfx_engine.i:265) | **swap_buffers** | Procedura modulu |
 | [272](code://engine/gfx_engine.i:272) | **load_aga_256_palette** | Procedura modulu |
-| [336](code://engine/gfx_engine.i:336) | **vbl_int_node** | Procedura modulu |
-| [342](code://engine/gfx_engine.i:342) | **vbl_srv_name** | Procedura modulu |
-| [344](code://engine/gfx_engine.i:344) | **vbl_srv_on** | Procedura modulu |
-| [347](code://engine/gfx_engine.i:347) | **vbl_music_server** | Procedura modulu |
+| [339](code://engine/gfx_engine.i:339) | **vbl_int_node** | Procedura modulu |
+| [345](code://engine/gfx_engine.i:345) | **vbl_srv_name** | Procedura modulu |
+| [347](code://engine/gfx_engine.i:347) | **vbl_srv_on** | Procedura modulu |
+| [350](code://engine/gfx_engine.i:350) | **vbl_music_server** | Procedura modulu |
 
 ## engine/ground_grid.i (2)
 
@@ -909,12 +909,12 @@
 | [253](code://engine/hud_fps.i:253) | **hud_bake_keymap** | Procedura modulu |
 | [314](code://engine/hud_fps.i:314) | **hud_k_badge** | Procedura modulu |
 | [330](code://engine/hud_fps.i:330) | **keymap_lines** | Procedura modulu |
-| [338](code://engine/hud_fps.i:338) | **keymap_lines_eng** | Procedura modulu |
-| [346](code://engine/hud_fps.i:346) | **hud_ascii_5x7** | Procedura modulu |
-| [396](code://engine/hud_fps.i:396) | **hud_font_5x7** | Procedura modulu |
-| [415](code://engine/hud_fps.i:415) | **hud_draw_scene_info** | Procedura modulu |
-| [485](code://engine/hud_fps.i:485) | **hud_bake_scene_info** | Procedura modulu |
-| [560](code://engine/hud_fps.i:560) | **scene_info_strings** | Procedura modulu |
+| [342](code://engine/hud_fps.i:342) | **keymap_lines_eng** | Procedura modulu |
+| [350](code://engine/hud_fps.i:350) | **hud_ascii_5x7** | Procedura modulu |
+| [400](code://engine/hud_fps.i:400) | **hud_font_5x7** | Procedura modulu |
+| [419](code://engine/hud_fps.i:419) | **hud_draw_scene_info** | Procedura modulu |
+| [489](code://engine/hud_fps.i:489) | **hud_bake_scene_info** | Procedura modulu |
+| [567](code://engine/hud_fps.i:567) | **scene_info_strings** | Procedura modulu |
 
 ## engine/input_ctrl.i (1)
 
@@ -1021,10 +1021,10 @@
 |---:|---|---|
 | [2](code://engine/thea1200_hw.i:2) | **thea1200_init_hw** | Procedura modulu |
 | [11](code://engine/thea1200_hw.i:11) | **thea1200_read_peripherals** | Procedura modulu |
-| [95](code://engine/thea1200_hw.i:95) | **thea1200_trigger_shake** | Procedura modulu |
-| [99](code://engine/thea1200_hw.i:99) | **thea1200_trigger_hit** | Procedura modulu |
-| [103](code://engine/thea1200_hw.i:103) | **thea1200_draw_mouse_cursor** | Procedura modulu |
-| [161](code://engine/thea1200_hw.i:161) | **aga_apply_24bit_fade** | Procedura modulu |
+| [149](code://engine/thea1200_hw.i:149) | **thea1200_trigger_shake** | Procedura modulu |
+| [153](code://engine/thea1200_hw.i:153) | **thea1200_trigger_hit** | Procedura modulu |
+| [157](code://engine/thea1200_hw.i:157) | **thea1200_draw_mouse_cursor** | Procedura modulu |
+| [208](code://engine/thea1200_hw.i:208) | **aga_apply_24bit_fade** | Procedura modulu |
 
 ## engine/vec3d_engine.i (2)
 

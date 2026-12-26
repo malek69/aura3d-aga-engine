@@ -2,7 +2,7 @@
 
 ---
 
-# Architektura Silnika Aura3D AGA (`v2.0.5`)
+# Architektura Silnika Aura3D AGA (`v2.0.6`)
 
 **Aura3D AGA Engine** jest modularnym silnikiem 3D i audio w czystym asemblerze **Motorola M68k (`vasmm68k_mot`)**, zaprojektowanym bez zależności od konkretnych gier i bez narzutu C/C++:
 

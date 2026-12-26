@@ -101,10 +101,10 @@
 | `engine/terrain_3d.i` | 7 | `TER_ROWS` | `16` |
 | `engine/terrain_3d.i` | 9 | `TER_COLS` | `16` |
 | `engine/terrain_3d.i` | 10 | `TER_ROWS` | `13` |
-| `engine/thea1200_hw.i` | 146 | `CD32B_RED` | `0` |
-| `engine/thea1200_hw.i` | 147 | `CD32B_BLUE` | `1` |
-| `engine/thea1200_hw.i` | 148 | `CD32B_GREEN` | `2` |
-| `engine/thea1200_hw.i` | 149 | `CD32B_YELLOW` | `3` |
-| `engine/thea1200_hw.i` | 150 | `CD32B_FORWARD` | `4` |
-| `engine/thea1200_hw.i` | 151 | `CD32B_REVERSE` | `5` |
-| `engine/thea1200_hw.i` | 152 | `CD32B_PLAY` | `6` |
+| `engine/thea1200_hw.i` | 200 | `CD32B_RED` | `0` |
+| `engine/thea1200_hw.i` | 201 | `CD32B_BLUE` | `1` |
+| `engine/thea1200_hw.i` | 202 | `CD32B_GREEN` | `2` |
+| `engine/thea1200_hw.i` | 203 | `CD32B_YELLOW` | `3` |
+| `engine/thea1200_hw.i` | 204 | `CD32B_FORWARD` | `4` |
+| `engine/thea1200_hw.i` | 205 | `CD32B_REVERSE` | `5` |
+| `engine/thea1200_hw.i` | 206 | `CD32B_PLAY` | `6` |

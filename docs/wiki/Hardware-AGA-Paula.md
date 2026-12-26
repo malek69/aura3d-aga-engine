@@ -2,7 +2,7 @@
 
 ---
 
-# Układy AGA i Bezprzerwaniowe Audio Paula DMA (`v2.0.5`)
+# Układy AGA i Bezprzerwaniowe Audio Paula DMA (`v2.0.6`)
 
 ## Grafika Bare-Metal AGA (`640×480` Non-Interlaced, 256 kolorów)
 - **8 bitplanów (`BPLCON0 = $8211`, `BEAMCON0 = $0b88`, `FMODE = $0003`):** natywny tryb `640×480` sterowany własną copperlistą **`bm_copper`** w Chip RAM (`chip_gfx,bss_c`) — bez konieczności `Intuition OpenScreenTagList` czy `WaitTOF()`.
