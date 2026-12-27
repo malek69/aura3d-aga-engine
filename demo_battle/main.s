@@ -587,6 +587,18 @@ battle_draw_fire:
         lea     a3d_ents+(2*A3D_ENT_SIZE),a2
         move.b  #154,d7
         bsr.w   .fire_fgt_if_front
+.chk_red_fgt:
+        ; Czerwony mysliwiec (Slot 2) odpowiada ogniem do niebieskiego (Slot 0)!
+        move.l  hw_vbl_cnt,d0
+        and.w   #15,d0
+        cmp.w   #4,d0
+        blo.s   .chk_fgt2
+        cmp.w   #7,d0
+        bhi.s   .chk_fgt2
+        lea     a3d_ents+(2*A3D_ENT_SIZE),a1
+        lea     a3d_ents,a2
+        move.b  #190,d7
+        bsr.w   .fire_fgt_if_front
 .chk_fgt2:
         ; Czerwony szturmowiec (Slot 3) wali ognista torpeda/salwa w niebieski krazownik (Slot 4)!
         move.l  hw_vbl_cnt,d0
