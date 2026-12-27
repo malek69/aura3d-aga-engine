@@ -2,34 +2,35 @@
 
 ---
 
-# Przegląd Modułów Kodu (90)
+# Przegląd Modułów Kodu (92)
 
 | Plik | Linii |
 |---|---:|
+| `demo_battle/main.s` | 1022 |
 | `demo_v1/aura_showcase_meshes.i` | 6960 |
 | `demo_v1/demo_scenes.i` | 389 |
 | `demo_v1/demo_v2_scene.i` | 806 |
 | `demo_v1/imported_mesh.i` | 885 |
-| `demo_v1/main.s` | 468 |
+| `demo_v1/main.s` | 473 |
 | `demo_v1/morph_target.i` | 507 |
 | `demo_v1/net_obj_mesh.i` | 1992 |
 | `demo_v1/shuttle_mesh.i` | 1150 |
 | `demo_v1/torus_mesh.i` | 2026 |
-| `engine/aura3d_ai.i` | 265 |
-| `engine/aura3d_beams.i` | 182 |
+| `engine/aura3d_ai.i` | 364 |
+| `engine/aura3d_beams.i` | 312 |
 | `engine/aura3d_camera.i` | 85 |
 | `engine/aura3d_clip.i` | 262 |
 | `engine/aura3d_envmap.i` | 1174 |
 | `engine/aura3d_math.i` | 547 |
 | `engine/aura3d_mesh.i` | 464 |
-| `engine/aura3d_particles.i` | 218 |
-| `engine/aura3d_physics.i` | 218 |
-| `engine/aura3d_raster.i` | 348 |
+| `engine/aura3d_particles.i` | 238 |
+| `engine/aura3d_physics.i` | 271 |
+| `engine/aura3d_raster.i` | 352 |
 | `engine/aura3d_scene.i` | 157 |
 | `engine/aura3d_v2.i` | 14 |
 | `engine/aura_loader.i` | 151 |
 | `engine/aura_os_stub.i` | 0 |
-| `engine/c2p_chunky.i` | 138 |
+| `engine/c2p_chunky.i` | 156 |
 | `engine/cinematic_fx.i` | 240 |
 | `engine/copper_sky.i` | 235 |
 | `engine/cutscene_export.i` | 17906 |
@@ -40,7 +41,7 @@
 | `engine/eon_poly_player.i` | 233 |
 | `engine/exec/execbase.i` | 0 |
 | `engine/exec/types.i` | 68 |
-| `engine/fast_clear.i` | 54 |
+| `engine/fast_clear.i` | 107 |
 | `engine/flight_ctrl.i` | 84 |
 | `engine/gfx_engine.i` | 685 |
 | `engine/graphics/modeid.i` | 0 |
@@ -69,9 +70,10 @@
 | `engine/vector_engine_unified.i` | 1041 |
 | `engine/voxel_space.i` | 475 |
 | `engine/whdload.i` | 1328 |
-| `engine/whdload_slave.s` | 55 |
+| `engine/whdload_slave.s` | 57 |
 | `tools/audio_conv.py` | 34 |
 | `tools/aura_crunch.py` | 34 |
+| `tools/build_both_demos.py` | 170 |
 | `tools/build_demo.py` | 83 |
 | `tools/build_fs2.py` | 207 |
 | `tools/export_solaris_disk.py` | 235 |

@@ -6,10 +6,10 @@
 
 | Statystyka | Wartość |
 |---|---|
-| **Pliki projektu** | **207** |
-| **Moduły kodu (`.s`/`.i`/`.py`)** | **90** |
-| **Funkcje / Etykiety API** | **879** |
-| **Stałe sprzętowe (`equ`)** | **102** |
+| **Pliki projektu** | **212** |
+| **Moduły kodu (`.s`/`.i`/`.py`)** | **92** |
+| **Funkcje / Etykiety API** | **907** |
+| **Stałe sprzętowe (`equ`)** | **104** |
 
 ## Spis rozdziałów Wiki
 * **[Architektura Silnika (`Architecture.md`)](Architecture.md)** — modularny potok 3D, scena, fizyka, AI, kamera i przepływ klatki
@@ -17,7 +17,7 @@
 * **[Mapa Pamięci (`Memory-Map.md`)](Memory-Map.md)** — bufory Fast RAM / Chip RAM i analiza przepustowości na THEA1200
 * **[Przegląd Modułów (`Modules.md`)](Modules.md)** — pełna lista modułów źródłowych
 * **[Stałe i Rejestry (`Constants.md`)](Constants.md)** — wszystkie definicje `equ`
-* **[Pełny Indeks API (`API-Reference.md`)](API-Reference.md)** — wszystkie 879 procedur
+* **[Pełny Indeks API (`API-Reference.md`)](API-Reference.md)** — wszystkie 907 procedur
 * **[Drzewo Plików (`Structure.md`)](Structure.md)** — kompletna lista plików repozytorium
 
 ## Szybkie linki projektu

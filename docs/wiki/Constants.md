@@ -2,10 +2,12 @@
 
 ---
 
-# Stałe i Rejestry (`equ`: 102)
+# Stałe i Rejestry (`equ`: 104)
 
 | Plik | Linia | Stała | Wartość |
 |---|---:|---|---|
+| `demo_battle/main.s` | 16 | `DEMO_STAR_COUNT` | `128` |
+| `demo_battle/main.s` | 17 | `BATTLE_CENTER_Z` | `4000` |
 | `engine/aura3d_clip.i` | 156 | `A3D_Z_NEAR` | `220` |
 | `engine/aura3d_particles.i` | 6 | `A3D_MAX_PART` | `64` |
 | `engine/aura3d_particles.i` | 7 | `A3D_PART_SIZE` | `24              ; x.l(0), y.l(4), z.l(8), vx.w(12), vy.w(14), vz.w(16), life.w(18), col.b(20), pad.b(21)` |

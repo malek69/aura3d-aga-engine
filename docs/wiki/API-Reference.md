@@ -2,7 +2,29 @@
 
 ---
 
-# Indeks Funkcji API (879)
+# Indeks Funkcji API (907)
+
+## demo_battle/main.s (17)
+
+| Linia | Funkcja | Opis |
+|---:|---|---|
+| [19](code://demo_battle/main.s:19) | **start** | Procedura modulu |
+| [63](code://demo_battle/main.s:63) | **mainloop** | Procedura modulu |
+| [145](code://demo_battle/main.s:145) | **shutdown** | Procedura modulu |
+| [152](code://demo_battle/main.s:152) | **exit_program** | Procedura modulu |
+| [160](code://demo_battle/main.s:160) | **battle_update_camera** | Procedura modulu |
+| [262](code://demo_battle/main.s:262) | **battle_draw_all_entities** | Procedura modulu |
+| [358](code://demo_battle/main.s:358) | **battle_reset_scene** | Procedura modulu |
+| [462](code://demo_battle/main.s:462) | **battle_clamp_arena** | Procedura modulu |
+| [500](code://demo_battle/main.s:500) | **battle_draw_fire** | Procedura modulu |
+| [698](code://demo_battle/main.s:698) | **demo_draw_hud_2x** | Procedura modulu |
+| [749](code://demo_battle/main.s:749) | **demo_draw_str_2x** | Procedura modulu |
+| [800](code://demo_battle/main.s:800) | **vbl_poll_kbd_lmb** | Procedura modulu |
+| [820](code://demo_battle/main.s:820) | **paula14_mix_frame** | Procedura modulu |
+| [837](code://demo_battle/main.s:837) | **sin_tab** | Procedura modulu |
+| [859](code://demo_battle/main.s:859) | **star_coords_3d** | Procedura modulu |
+| [893](code://demo_battle/main.s:893) | **font5x7** | Procedura modulu |
+| [962](code://demo_battle/main.s:962) | **shot_name_ptrs** | Procedura modulu |
 
 ## demo_v1/aura_showcase_meshes.i (8)
 
@@ -58,7 +80,7 @@
 |---:|---|---|
 | [2](code://demo_v1/imported_mesh.i:2) | **imported_mesh** | Procedura modulu |
 
-## demo_v1/main.s (8)
+## demo_v1/main.s (10)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
@@ -70,6 +92,8 @@
 | [226](code://demo_v1/main.s:226) | **render_starfield_640x480** | Procedura modulu |
 | [293](code://demo_v1/main.s:293) | **sin_tab** | Procedura modulu |
 | [315](code://demo_v1/main.s:315) | **star_coords** | Procedura modulu |
+| [462](code://demo_v1/main.s:462) | **vbl_poll_kbd_lmb** | Procedura modulu |
+| [464](code://demo_v1/main.s:464) | **paula14_mix_frame** | Procedura modulu |
 
 ## demo_v1/morph_target.i (1)
 
@@ -184,7 +208,7 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [5](code://engine/aura3d_raster.i:5) | **draw_uv_z_tri** | Procedura modulu |
-| [244](code://engine/aura3d_raster.i:244) | **scan_uvz_edge** | Procedura modulu |
+| [248](code://engine/aura3d_raster.i:248) | **scan_uvz_edge** | Procedura modulu |
 
 ## engine/aura3d_scene.i (2)
 
@@ -200,12 +224,14 @@
 | [6](code://engine/aura_loader.i:6) | **ld_init** | Procedura modulu |
 | [106](code://engine/aura_loader.i:106) | **ld_uncrunch** | Procedura modulu |
 
-## engine/c2p_chunky.i (2)
+## engine/c2p_chunky.i (4)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [60](code://engine/c2p_chunky.i:60) | **c2p_640x480_to_aga** | Procedura modulu |
-| [130](code://engine/c2p_chunky.i:130) | **c2p_160x128_to_aga** | Procedura modulu |
+| [70](code://engine/c2p_chunky.i:70) | **c2p_common_body** | Procedura modulu |
+| [131](code://engine/c2p_chunky.i:131) | **c2p_160x128_to_aga** | Procedura modulu |
+| [137](code://engine/c2p_chunky.i:137) | **c2p_win_384_to_aga** | Procedura modulu |
 
 ## engine/cinematic_fx.i (6)
 
@@ -848,12 +874,14 @@
 | [38](code://engine/eon_poly_player.i:38) | **af_aw_fill_tri** | Procedura modulu |
 | [207](code://engine/eon_poly_player.i:207) | **af_play_eon_scene** | Procedura modulu |
 
-## engine/fast_clear.i (2)
+## engine/fast_clear.i (4)
 
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [4](code://engine/fast_clear.i:4) | **clear_chunky** | Procedura modulu |
 | [30](code://engine/fast_clear.i:30) | **clear_zbuffer_v2** | Procedura modulu |
+| [57](code://engine/fast_clear.i:57) | **clear_chunky_win** | Procedura modulu |
+| [83](code://engine/fast_clear.i:83) | **clear_zbuf_win** | Procedura modulu |
 
 ## engine/flight_ctrl.i (1)
 
@@ -1078,6 +1106,12 @@
 | [306](code://engine/voxel_space.i:306) | **af_draw_3d_clouds** | Procedura modulu |
 | [466](code://engine/voxel_space.i:466) | **af_cloud_table** | Procedura modulu |
 
+## engine/whdload_slave.s (1)
+
+| Linia | Funkcja | Opis |
+|---:|---|---|
+| [55](code://engine/whdload_slave.s:55) | **os_init** | Procedura modulu |
+
 ## tools/audio_conv.py (1)
 
 | Linia | Funkcja | Opis |
@@ -1089,6 +1123,15 @@
 | Linia | Funkcja | Opis |
 |---:|---|---|
 | [3](code://tools/aura_crunch.py:3) | **crunch** | Procedura modulu |
+
+## tools/build_both_demos.py (4)
+
+| Linia | Funkcja | Opis |
+|---:|---|---|
+| [14](code://tools/build_both_demos.py:14) | **write_whdload_info** | Procedura modulu |
+| [27](code://tools/build_both_demos.py:27) | **write_bootable_hdf** | Procedura modulu |
+| [77](code://tools/build_both_demos.py:77) | **build_demo** | Procedura modulu |
+| [137](code://tools/build_both_demos.py:137) | **main** | Procedura modulu |
 
 ## tools/build_demo.py (3)
 

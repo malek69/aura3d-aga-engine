@@ -6,6 +6,14 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
+## [v2.0.7-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, Okno `384` Linii, Klawiatura CIA-A)
+- **Wydajność okna letterbox `y = 48..431` (`384` linii, `-20%`):** nowe `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) oraz `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Pełne `480` linii przerabiane tylko przy starcie, aktualizacji `FPS` lub zmianie ujęcia.
+- **Pewna klawiatura Amigi (`SPACJA` / `ESC`):** bezpośredni odczyt `$bfec01` + `demo_last_sdr` + sprzętowy ACK trwający **2 linie rastra (`$dff006`)** w `vbl_poll_kbd_lmb`.
+- **Pełne modele okrętów liniowych:** podniesiony próg `LODM -> LOD1` na **`7500`** (`321` / `389` wierzchołków zamiast monolitu `89/96`).
+- **Wiązki, cząsteczki i bitwa:** przycinanie wiązek 3D do ekranu (`engine/aura3d_beams.i`), smukłe lasery myśliwców (`a3d_beam_thin = 1`) vs grube działa `CAPITAL` `4×4`, wzajemny ogień myśliwców (`Slot 0 ↔ Slot 2`) i ognista torpeda szturmowca (`Slot 3 → Slot 4`) sterowane licznikiem klatek `demo_frame_cnt`, krótkie błyski trafień (`engine/aura3d_particles.i`).
+
+---
+
 ## [v2.0.7] — 2026-12-26 (8 Sprite'ów AGA `SPR0..7`, Naprawa `a3d_atan2_256` & `AUD2`, Filmowy `roll ~45°`, Szybszy Rasteryzator)
 - **Pełna obsługa wszystkich 8 sprzętowych sprite'ów AGA (`SPR0`–`SPR7`, `50 Hz`, `BPLCON4=$00ff`)** w `engine/gfx_engine.i`: `bm_update_sprites`, watchdog `spr_hud_timeout`, celownik (`SPR0`), hit marker (`SPR1`), `LOCK` (`SPR2`), strzałki `← → ↑ ↓` (`SPR3`–`SPR6`) i pulsacyjny `ALERT` (`SPR7`).
 - **Krytyczna naprawa rejestrów `a3d_atan2_256`:** oba wywołania w `engine/aura3d_ai.i` i `engine/aura3d_math.i` przekazują już właściwe **`(d1=dx, d3=dz)`** (koniec lotu wszystkich statków po skosie `45°` i błędnego `cam_yaw`).

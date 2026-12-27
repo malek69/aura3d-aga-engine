@@ -2,7 +2,7 @@
 
 ---
 
-# Drzewo Plików (207)
+# Drzewo Plików (212)
 
 ```text
 ...
@@ -35,6 +35,7 @@ cutscenes_vec3d/VectorCutscene3D
 cutscenes_vec3d/scene_mesh.vec
 cutscenes_vec3d/shuttle.vec
 cutscenes_vec3d/vespera.vec
+demo_battle/main.s
 demo_v1/aura_showcase_meshes.i
 demo_v1/chrome_tex.bin
 demo_v1/custom_png_tex.bin
@@ -77,6 +78,9 @@ docs/demo_v1_preview.jpg
 docs/logo.png
 docs/logo_aura3d.png
 docs/logo_v2.png
+docs/screenshots/aura3d_battle_cruiser_flyby.jpg
+docs/screenshots/aura3d_battle_enemy_chase.jpg
+docs/screenshots/aura3d_battle_viper_chase.png
 docs/shot_hero.png
 docs/shot_morph.png
 docs/shot_shuttle.png
@@ -187,6 +191,7 @@ engine/whdload.i
 engine/whdload_slave.s
 tools/audio_conv.py
 tools/aura_crunch.py
+tools/build_both_demos.py
 tools/build_demo.py
 tools/build_fs2.py
 tools/export_solaris_disk.py

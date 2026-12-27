@@ -6,6 +6,14 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
+## [v2.0.7-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, `384`-Line Window, CIA-A Keyboard)
+- **Letterbox window optimization `y = 48..431` (`384` lines, `-20%`):** added `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) and `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Full `480` lines run only on startup, FPS refresh, or camera switch.
+- **Reliable Amiga keyboard (`SPACE` / `ESC`):** direct `$bfec01` read + `demo_last_sdr` + **2-rasterline `$dff006` ACK handshake** in `vbl_poll_kbd_lmb`.
+- **Full capital ship meshes:** raised `LODM -> LOD1` threshold to **`7500`** (`321` / `389` verts instead of `89/96` monoliths).
+- **Beams, particles & battle choreography:** screen-space 3D beam clipping (`engine/aura3d_beams.i`), thin fighter lasers (`a3d_beam_thin = 1`) vs thick `4×4` `CAPITAL` salvos, mutual fighter fire (`Slot 0 ↔ Slot 2`) and heavy torpedo (`Slot 3 → Slot 4`) driven by `demo_frame_cnt`, short hit flashes (`engine/aura3d_particles.i`).
+
+---
+
 ## [v2.0.7] — 2026-12-26 (8 AGA Sprites `SPR0..7`, `a3d_atan2_256` & `AUD2` Fixes, `~45°` Banking & Faster Rasterizer)
 - **All 8 AGA hardware sprites (`SPR0`–`SPR7`, `50 Hz`, `BPLCON4=$00ff`)** in `engine/gfx_engine.i`: `bm_update_sprites`, `spr_hud_timeout` watchdog, crosshair (`SPR0`), hit marker (`SPR1`), `LOCK` (`SPR2`), arrows `← → ↑ ↓` (`SPR3`–`SPR6`), and pulsing `ALERT` (`SPR7`).
 - **Critical `a3d_atan2_256` register fix:** both call sites in `engine/aura3d_ai.i` and `engine/aura3d_math.i` now pass **`(d1=dx, d3=dz)`** (fixes diagonal `45°` AI flight and `cam_yaw`).
