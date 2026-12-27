@@ -588,16 +588,32 @@ battle_draw_fire:
         move.b  #154,d7
         bsr.w   .fire_fgt_if_front
 .chk_fgt2:
+        ; Czerwony szturmowiec (Slot 3) wali ognista torpeda/salwa w niebieski krazownik (Slot 4)!
         move.l  hw_vbl_cnt,d0
-        and.w   #15,d0
+        and.w   #31,d0
         cmp.w   #8,d0
         blo.s   .bdf_done
-        cmp.w   #10,d0
+        cmp.w   #11,d0
         bhi.s   .bdf_done
         lea     a3d_ents+(3*A3D_ENT_SIZE),a1
-        lea     a3d_ents+A3D_ENT_SIZE,a2
+        lea     a3d_ents+(4*A3D_ENT_SIZE),a2
+        lea     demo_beam_buf,a0
+        move.l  A3D_E_POS_X(a1),(a0)
+        move.l  A3D_E_POS_Y(a1),4(a0)
+        move.l  A3D_E_POS_Z(a1),8(a0)
+        move.l  A3D_E_POS_X(a2),12(a0)
+        move.l  A3D_E_POS_Y(a2),16(a0)
+        move.l  A3D_E_POS_Z(a2),20(a0)
+        move.b  #255,d6
         move.b  #190,d7
-        bsr.w   .fire_fgt_if_front
+        clr.b   a3d_beam_thin           ; gruba ognista torpeda/bomba 4x4!
+        jsr     a3d_draw_beam_3d
+        move.l  A3D_E_POS_X(a2),d0
+        move.l  A3D_E_POS_Y(a2),d1
+        move.l  A3D_E_POS_Z(a2),d2
+        moveq   #6,d7
+        move.b  #191,d6
+        jsr     aura3d_spawn_particles
 .bdf_done:
         movem.l (sp)+,d0-d7/a0-a2
         rts
