@@ -312,7 +312,7 @@ battle_draw_all_entities:
         lea     fs2_mara_mesh,a3
         bra.s   .m_draw
 .m_cap:
-        cmp.w   #2800,d6
+        cmp.w   #3800,d6
         bgt.s   .m_cap_l1
         lea     fs2_capital_lodm_verts,a0
         move.w  #fs2_capital_lodm_vert_count,d7
@@ -324,7 +324,7 @@ battle_draw_all_entities:
         lea     fs2_capital_lod1_mesh,a3
         bra.s   .m_draw
 .m_dei:
-        cmp.w   #2800,d6
+        cmp.w   #3800,d6
         bgt.s   .m_dei_l1
         lea     fs2_deimos_lodm_verts,a0
         move.w  #fs2_deimos_lodm_vert_count,d7
@@ -541,7 +541,7 @@ battle_draw_fire:
         move.b  #191,d6
         jsr     aura3d_spawn_particles
         move.w  #3,a3d_flash_boost
-        bra.s   .chk_fgt_fire
+        bra.w   .chk_fgt_fire
 
 .chk_enemy_salvo:
         cmp.w   #16,d0
@@ -562,6 +562,7 @@ battle_draw_fire:
         move.l  d3,20(a0)
         move.b  #255,d6
         move.b  #190,d7
+        clr.b   a3d_beam_thin           ; okret liniowy: grube dzialo 4x4!
         jsr     a3d_draw_beam_3d
 
         add.l   #720*16384,8(a0)
@@ -649,7 +650,9 @@ battle_draw_fire:
         move.l  A3D_E_POS_Y(a2),16(a0)
         move.l  A3D_E_POS_Z(a2),20(a0)
         move.b  #255,d6
+        move.b  #1,a3d_beam_thin        ; mysliwiec: smukla wiazka!
         jsr     a3d_draw_beam_3d
+        clr.b   a3d_beam_thin
 .fff_ret:
         rts
 
@@ -757,23 +760,22 @@ demo_draw_str_2x:
         rts
 
 vbl_poll_kbd_lmb:
-        ; Prawdziwy odczyt klawiatury Amigi z handshake'iem CIA-A (dziala na THEA1200 i A1200!)
-        btst    #3,$bfed01              ; nowy bajt w CIAASDR?
-        beq.s   .vk_done
+        ; Pewny odczyt klawiatury Amigi (jak engine/input_ctrl.i: bez $bfed01, pelny ACK 2 linie rastra!)
         move.b  $bfec01,d0
-        ; Handshake CIA-A: SP output na ~85 us (3 linie rastra)
-        bset    #6,$bfee01
-        tst.b   $bfe001
-        tst.b   $bfe001
-        tst.b   $bfe001
-        tst.b   $bfe001
-        tst.b   $bfe001
-        tst.b   $bfe001
-        bclr    #6,$bfee01
+        cmp.b   demo_last_sdr,d0
+        beq.s   .vk_done
+        move.b  d0,demo_last_sdr
+        or.b    #$40,$bfee01            ; SPMODE = output (ACK dla kontrolera klawiatury)
+        move.b  $dff006,d1
+.vk_a1: cmp.b   $dff006,d1
+        beq.s   .vk_a1
+        move.b  $dff006,d1
+.vk_a2: cmp.b   $dff006,d1
+        beq.s   .vk_a2
+        and.b   #$bf,$bfee01            ; SPMODE = input
         not.b   d0
-        ror.b   #1,d0
-        btst    #7,d0                   ; ignoruj key-up
-        bne.s   .vk_done
+        lsr.b   #1,d0                   ; Carry = 1 -> key-up
+        bcs.s   .vk_done
         move.b  d0,demo_last_key
 .vk_done:
         rts
@@ -965,6 +967,7 @@ demo_fps_frames:    dc.w 0
 demo_fps_val:       dc.w 0
 demo_space_prev:    dc.b 0
 demo_last_key:      dc.b 0
+demo_last_sdr:      dc.b 0
 demo_hud_dirty:     dc.b 2
         even
 txt_fps_buf:        dc.b "FPS 00",0
