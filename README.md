@@ -4,10 +4,10 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.7</h1>
+  <h1>AURA-3D AGA Engine v2.0.8</h1>
   <p><strong>Bare-metalowy, modułowy silnik 3D AGA dla Commodore Amiga 1200 (MC68020+) oraz THEA1200 — natywne 640×480 Non-Interlaced (256 kolorów, 50 Hz)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.7-battle"><strong>Pobierz Battle Cinematic Demo v2.0.7 (.HDF / .LHA / .ZIP)</strong></a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.8-battle"><strong>Pobierz Battle Cinematic Demo v2.0.8 (.HDF / .LHA / .ZIP)</strong></a> &bull;
     <a href="CHANGELOG.md">Historia Zmian</a> &bull;
     <a href="docs/wiki/Home.md">Wiki</a>
   </p>
@@ -15,9 +15,9 @@
 
 ---
 
-## Techdemo Bitewne: `Aura3D Battle Cinematic` (`v2.0.7-battle`)
+## Techdemo Bitewne: `Aura3D Battle Cinematic` (`v2.0.8-battle`)
 
-Oficjalne filmowe techdemo prezentujące aktualne możliwości silnika **`Aura3D v2.0.7`** w natywnym trybie **`640×480`, 256 kolorów AGA, `50 Hz` PAL** z muzyką ProTracker `.MOD`:
+Oficjalne filmowe techdemo prezentujące aktualne możliwości silnika **`Aura3D v2.0.8`** w natywnym trybie **`640×480`, 256 kolorów AGA, `50 Hz` PAL** z muzyką ProTracker `.MOD`:
 
 - **4 ujęcia reżyserskie kamery 3D** (automatyczna zmiana co `6 s`, ręcznie `SPACJA`, wyjście `ESC` / `LPM`):
   1. `CAM 1/4 CRUISER FLYBY` — najazd wzdłuż burty niebieskiego krążownika.
@@ -32,9 +32,9 @@ Oficjalne filmowe techdemo prezentujące aktualne możliwości silnika **`Aura3D
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/aura3d_battle_cruiser_flyby.jpg" width="280"> | <img src="docs/screenshots/aura3d_battle_viper_chase.png" width="280"> | <img src="docs/screenshots/aura3d_battle_enemy_chase.jpg" width="280"> |
 
-### Wymagania i paczki (`v2.0.7-battle`)
+### Wymagania i paczki (`v2.0.8-battle`)
 - **Platforma docelowa:** **THEA1200**, **Amiga 1200 / 4000 (`MC68020` / `MC68040` / `MC68060`)**, **FS-UAE / WinUAE / Amiberry** (`2–4 MB Chip RAM + 8 MB Fast RAM`, AGA, WHDLoad Slave v17).
-- **Paczki w [GitHub Releases](https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.7-battle):**
+- **Paczki w [GitHub Releases](https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.8-battle):**
   - `Aura3D_Battle_AGA_THEA1200.{hdf,lha,zip}` — profil dla **THEA1200**
   - `Aura3D_Battle_AGA_020.{hdf,lha,zip}` — profil dla **MC68020**
   - `Aura3D_Battle_AGA_060.{hdf,lha,zip}` — profil dla **MC68060**
@@ -42,7 +42,7 @@ Oficjalne filmowe techdemo prezentujące aktualne możliwości silnika **`Aura3D
 
 ---
 
-## Architektura Silnika (`v2.0.7` — `engine/`)
+## Architektura Silnika (`v2.0.8` — `engine/`)
 
 Silnik napisany w czystym asemblerze **Motorola M68k (`vasmm68k_mot`)** bez narzutu C/C++ ani zewnętrznych bibliotek:
 

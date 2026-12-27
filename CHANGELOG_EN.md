@@ -6,7 +6,7 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
-## [v2.0.7-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, `384`-Line Window, CIA-A Keyboard)
+## [v2.0.8-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, `384`-Line Window, CIA-A Keyboard)
 - **Letterbox window optimization `y = 48..431` (`384` lines, `-20%`):** added `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) and `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Full `480` lines run only on startup, FPS refresh, or camera switch.
 - **Reliable Amiga keyboard (`SPACE` / `ESC`):** direct `$bfec01` read + `demo_last_sdr` + **2-rasterline `$dff006` ACK handshake** in `vbl_poll_kbd_lmb`.
 - **Full capital ship meshes:** raised `LODM -> LOD1` threshold to **`7500`** (`321` / `389` verts instead of `89/96` monoliths).

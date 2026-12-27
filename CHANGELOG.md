@@ -6,7 +6,7 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
-## [v2.0.7-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, Okno `384` Linii, Klawiatura CIA-A)
+## [v2.0.8-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, Okno `384` Linii, Klawiatura CIA-A)
 - **Wydajność okna letterbox `y = 48..431` (`384` linii, `-20%`):** nowe `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) oraz `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Pełne `480` linii przerabiane tylko przy starcie, aktualizacji `FPS` lub zmianie ujęcia.
 - **Pewna klawiatura Amigi (`SPACJA` / `ESC`):** bezpośredni odczyt `$bfec01` + `demo_last_sdr` + sprzętowy ACK trwający **2 linie rastra (`$dff006`)** w `vbl_poll_kbd_lmb`.
 - **Pełne modele okrętów liniowych:** podniesiony próg `LODM -> LOD1` na **`7500`** (`321` / `389` wierzchołków zamiast monolitu `89/96`).
