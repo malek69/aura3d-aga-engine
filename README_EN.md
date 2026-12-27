@@ -34,10 +34,10 @@ Official cinematic tech demo showcasing **`Aura3D v2.0.8`** in native **`640×48
 
 ### Requirements & Packages (`v2.0.8-battle`)
 - **Target Hardware:** **THEA1200**, **Amiga 1200 / 4000 (`MC68020` / `MC68040` / `MC68060`)**, **FS-UAE / WinUAE / Amiberry** (`2–4 MB Chip RAM + 8 MB Fast RAM`, AGA, WHDLoad Slave v17).
-- **Packages in [GitHub Releases](https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.8-battle):**
-  - `Aura3D_Battle_AGA_THEA1200.{hdf,lha,zip}` — **THEA1200** build
-  - `Aura3D_Battle_AGA_020.{hdf,lha,zip}` — **MC68020** build
-  - `Aura3D_Battle_AGA_060.{hdf,lha,zip}` — **MC68060** build
+- **Packages in [GitHub Releases](https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.8-battle)** (universal — works on `68020`/`030`/`040`/`060`, **Emu68**, and **THEA1200**):
+  - `Aura3D_Battle_AGA_THEA1200.zip` — ready-to-use USB package (`.hdf` + `.cfg`)
+  - `Aura3D_Battle_AGA_FSUAE_WinUAE.zip` — package for **FS-UAE / WinUAE**
+  - `Aura3D_Battle_AGA.lha` — WHDLoad archive for real Amiga / Workbench
 - Engine code is 100% JIT-clean (`0` writable variables in `section code`, zero FPU/040) and ready for **`Emu68` / `AGAStorm`**.
 
 ---
