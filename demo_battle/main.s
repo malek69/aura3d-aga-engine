@@ -54,6 +54,7 @@ start:
 
         bsr.w   clear_chunky
         bsr.w   clear_zbuffer_v2
+        move.b  #2,demo_hud_dirty       ; pierwsze 2 klatki odswieza oba bufory letterboxa
         move.l  hw_vbl_cnt,demo_fps_timer
 
 ; ----------------------------------------------------------------------------
@@ -68,6 +69,7 @@ mainloop:
         move.w  demo_fps_frames,demo_fps_val
         clr.w   demo_fps_frames
         move.l  hw_vbl_cnt,demo_fps_timer
+        move.b  #2,demo_hud_dirty       ; odswiez oba bufory paska FPS
 .no_fps:
         addq.w  #1,demo_fps_frames
 
@@ -88,9 +90,16 @@ mainloop:
         ; Aktualizuj filmowa kamere 3D (3 plynne ujecia po 300 tickow)
         bsr.w   battle_update_camera
 
-        ; Wyczysc bufory
+        ; Wyczysc tylko aktywne okno 3D letterbox (y=48..431 -> -20%!)
+        tst.b   demo_hud_dirty
+        beq.s   .clr_win
         bsr.w   clear_chunky
-        bsr.w   clear_zbuffer_v2
+        bsr.w   clear_zbuf_win
+        bra.s   .clr_dn
+.clr_win:
+        bsr.w   clear_chunky_win
+        bsr.w   clear_zbuf_win
+.clr_dn:
 
         ; 1. 128 gwiazd 3D wokol kamery (tlo z prawdziwa paralaksa 6DoF!)
         lea     star_coords_3d,a0
@@ -106,36 +115,30 @@ mainloop:
         ; 4. Czasteczki 3D (iskry/eksplozje)
         jsr     aura3d_update_draw_particles
 
-        ; 5. Czytelny HUD 2x z nazwa ujecia kamery i FPS
+        ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
+        tst.b   demo_hud_dirty
+        beq.s   .fast_c2p
+        subq.b  #1,demo_hud_dirty
         bsr.w   demo_draw_hud_2x
-
         bsr.w   c2p_640x480_to_aga
+        bra.s   .c2p_done
+.fast_c2p:
+        bsr.w   c2p_win_384_to_aga
+.c2p_done:
         move.b  #1,swap_ready
         bsr.w   wait_vbl
 
         btst    #6,CIAAPRA
         beq.w   shutdown
-        move.b  $bfec01,d0
-        not.b   d0
-        ror.b   #1,d0
-        btst    #7,d0
-        bne.s   .key_up
-        cmp.b   #$45,d0
+        move.b  demo_last_key,d0
+        beq.w   mainloop
+        clr.b   demo_last_key
+        cmp.b   #$45,d0                 ; ESC = wyjscie
         beq.w   shutdown
-        cmp.b   #$40,d0
-        bne.s   .key_other
-        tst.b   demo_space_prev
+        cmp.b   #$40,d0                 ; SPACJA = nastepne ujecie kamery
         bne.w   mainloop
-        move.b  #1,demo_space_prev
-        ; Reczne przelaczenie ujecia kamery (+300 VBL)
         add.l   #300,demo_shot_offset
-        bra.w   mainloop
-.key_up:
-        and.b   #$7f,d0
-        cmp.b   #$40,d0
-        bne.w   mainloop
-.key_other:
-        clr.b   demo_space_prev
+        move.b  #2,demo_hud_dirty       ; odswiez nazwe kamery w obu buforach!
         bra.w   mainloop
 
 shutdown:
@@ -654,8 +657,8 @@ battle_draw_fire:
 demo_draw_hud_2x:
         movem.l d0-d7/a0-a3,-(sp)
         lea     chunky_buf,a0
-        lea     40*640(a0),a1
-        lea     438*640(a0),a2
+        lea     46*640(a0),a1
+        lea     433*640(a0),a2
         move.w  #640-1,d0
         moveq   #25,d1
 .hl_lp: move.b  d1,(a1)+
@@ -754,6 +757,25 @@ demo_draw_str_2x:
         rts
 
 vbl_poll_kbd_lmb:
+        ; Prawdziwy odczyt klawiatury Amigi z handshake'iem CIA-A (dziala na THEA1200 i A1200!)
+        btst    #3,$bfed01              ; nowy bajt w CIAASDR?
+        beq.s   .vk_done
+        move.b  $bfec01,d0
+        ; Handshake CIA-A: SP output na ~85 us (3 linie rastra)
+        bset    #6,$bfee01
+        tst.b   $bfe001
+        tst.b   $bfe001
+        tst.b   $bfe001
+        tst.b   $bfe001
+        tst.b   $bfe001
+        tst.b   $bfe001
+        bclr    #6,$bfee01
+        not.b   d0
+        ror.b   #1,d0
+        btst    #7,d0                   ; ignoruj key-up
+        bne.s   .vk_done
+        move.b  d0,demo_last_key
+.vk_done:
         rts
 paula14_mix_frame:
         rts
@@ -942,6 +964,9 @@ demo_fps_timer:     dc.l 0
 demo_fps_frames:    dc.w 0
 demo_fps_val:       dc.w 0
 demo_space_prev:    dc.b 0
+demo_last_key:      dc.b 0
+demo_hud_dirty:     dc.b 2
+        even
 txt_fps_buf:        dc.b "FPS 00",0
         even
 demo_beam_buf:      ds.l 6

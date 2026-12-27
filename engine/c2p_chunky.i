@@ -67,6 +67,7 @@ c2p_640x480_to_aga:
         move.l  a1,d0
         add.l   #BM_PLANE_SZ,d0
         move.l  d0,c2p_end              ; koniec BPL1 (9600 * 4 = 38400 bajtow)
+c2p_common_body:
         cnop    0,4
 .c2p_lp:
         ; Odczyt 32 pikseli w kolejnosci Kalmsa: (7, 5, 3, 1, 6, 4, 2, 0)
@@ -131,6 +132,23 @@ c2p_160x128_to_aga:
         bsr.w   c2p_640x480_to_aga
         move.b  #1,swap_ready
         rts
+
+; C2P tylko dla aktywnego okna 3D letterbox (y=48..431 -> -20%!)
+c2p_win_384_to_aga:
+        movem.l d0-d7/a0-a6,-(sp)
+        lea     chunky_buf+48*640,a0
+        move.l  draw_bpl1,a1
+        move.l  draw_bpl2,a2
+        move.l  draw_bpl3,a3
+        move.l  draw_bpl4,a4
+        lea     48*80(a1),a1
+        lea     48*80(a2),a2
+        lea     48*80(a3),a3
+        lea     48*80(a4),a4
+        move.l  a1,d0
+        add.l   #30720,d0               ; 384 * 80 = 30720 B
+        move.l  d0,c2p_end
+        bra.w   c2p_common_body
 
         section aura_bss,bss_p
         even
