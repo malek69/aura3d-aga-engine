@@ -3,7 +3,7 @@ import pathlib, re
 
 NAV = (
     "**Nawigacja:** [Strona Główna](Home.md) | [Architektura](Architecture.md) | "
-    "[Mapa Pamięci](Memory-Map.md) | [AGA & Paula](Hardware-AGA-Paula.md) | "
+    "[Mapa Pamięci](Memory-Map.md) | [AGA & Paula](Hardware-AGA-Paula.md) | [Budowanie & WHDLoad](Build-and-WHDLoad.md) | "
     "[Moduły](Modules.md) | [Stałe & Rejestry](Constants.md) | "
     "[Struktura](Structure.md) | [Indeks API](API-Reference.md)\n\n---\n\n"
 )
@@ -81,6 +81,7 @@ def generate():
         + "* **[Architektura Silnika (`Architecture.md`)](Architecture.md)** — modularny potok 3D, scena, fizyka, AI, kamera i przepływ klatki\n"
         + "* **[AGA i Audio Paula (`Hardware-AGA-Paula.md`)](Hardware-AGA-Paula.md)** — tryb `640×480` bare-metal, `BPLCON3`, bezprzerwaniowe DMA `AUD0–AUD3`\n"
         + "* **[Mapa Pamięci (`Memory-Map.md`)](Memory-Map.md)** — bufory Fast RAM / Chip RAM i analiza przepustowości na THEA1200\n"
+        + "* **[Budowanie, zależności i dlaczego WHDLoad to zło (`Build-and-WHDLoad.md`)](Build-and-WHDLoad.md)** — wymagane narzędzia, komendy budowania i uzasadnienie dla `.hdf` zamiast WHDLoad\n"
         + "* **[Przegląd Modułów (`Modules.md`)](Modules.md)** — pełna lista modułów źródłowych\n"
         + "* **[Stałe i Rejestry (`Constants.md`)](Constants.md)** — wszystkie definicje `equ`\n"
         + f"* **[Pełny Indeks API (`API-Reference.md`)](API-Reference.md)** — wszystkie {tot_api} procedur\n"
