@@ -72,6 +72,7 @@ mainloop:
         move.b  #2,demo_hud_dirty       ; odswiez oba bufory paska FPS
 .no_fps:
         addq.w  #1,demo_fps_frames
+        addq.w  #1,demo_frame_cnt
 
         move.l  hw_vbl_cnt,d0
         sub.l   demo_time_base,d0
@@ -578,35 +579,30 @@ battle_draw_fire:
         move.w  #2,a3d_flash_boost
 
 .chk_fgt_fire:
-        ; Krotkie serie laserowe miedzy obiema parami mysliwcow (TYLKO gdy cel przed nosem!)
-        move.l  hw_vbl_cnt,d0
+        ; Naprzemienny ogien mysliwcow (wg demo_frame_cnt -> pewny na 10 FPS i 50 FPS!)
+        move.w  demo_frame_cnt,d0
         and.w   #15,d0
-        cmp.w   #2,d0
-        bhi.s   .chk_fgt2
+        cmp.w   #7,d0
+        bgt.s   .chk_red_fgt
         lea     a3d_ents,a1
         lea     a3d_ents+(2*A3D_ENT_SIZE),a2
         move.b  #154,d7
-        bsr.w   .fire_fgt_if_front
+        move.b  #1,a3d_beam_thin
+        bsr.w   .fire_fgt_direct
+        bra.s   .chk_fgt2
 .chk_red_fgt:
         ; Czerwony mysliwiec (Slot 2) odpowiada ogniem do niebieskiego (Slot 0)!
-        move.l  hw_vbl_cnt,d0
-        and.w   #15,d0
-        cmp.w   #4,d0
-        blo.s   .chk_fgt2
-        cmp.w   #7,d0
-        bhi.s   .chk_fgt2
         lea     a3d_ents+(2*A3D_ENT_SIZE),a1
         lea     a3d_ents,a2
         move.b  #190,d7
-        bsr.w   .fire_fgt_if_front
+        move.b  #1,a3d_beam_thin
+        bsr.w   .fire_fgt_direct
 .chk_fgt2:
-        ; Czerwony szturmowiec (Slot 3) wali ognista torpeda/salwa w niebieski krazownik (Slot 4)!
-        move.l  hw_vbl_cnt,d0
-        and.w   #31,d0
-        cmp.w   #8,d0
+        ; Czerwony szturmowiec/bombowiec (Slot 3) wali widoczna ognista rakieta w niebieski krazownik (Slot 4)!
+        move.w  demo_frame_cnt,d0
+        and.w   #15,d0
+        cmp.w   #9,d0
         blo.s   .bdf_done
-        cmp.w   #11,d0
-        bhi.s   .bdf_done
         lea     a3d_ents+(3*A3D_ENT_SIZE),a1
         lea     a3d_ents+(4*A3D_ENT_SIZE),a2
         lea     demo_beam_buf,a0
@@ -618,16 +614,30 @@ battle_draw_fire:
         move.l  A3D_E_POS_Z(a2),20(a0)
         move.b  #255,d6
         move.b  #190,d7
-        clr.b   a3d_beam_thin           ; gruba ognista torpeda/bomba 4x4!
+        clr.b   a3d_beam_thin           ; gruba ognista torpeda/rakieta 4x4!
         jsr     a3d_draw_beam_3d
         move.l  A3D_E_POS_X(a2),d0
         move.l  A3D_E_POS_Y(a2),d1
         move.l  A3D_E_POS_Z(a2),d2
-        moveq   #6,d7
+        moveq   #4,d7
         move.b  #191,d6
         jsr     aura3d_spawn_particles
 .bdf_done:
         movem.l (sp)+,d0-d7/a0-a2
+        rts
+
+; Pewny strzal mysliwca a1 -> a2 (zeby na kazdym ujeciu obie strony walczyly!)
+.fire_fgt_direct:
+        lea     demo_beam_buf,a0
+        move.l  A3D_E_POS_X(a1),(a0)
+        move.l  A3D_E_POS_Y(a1),4(a0)
+        move.l  A3D_E_POS_Z(a1),8(a0)
+        move.l  A3D_E_POS_X(a2),12(a0)
+        move.l  A3D_E_POS_Y(a2),16(a0)
+        move.l  A3D_E_POS_Z(a2),20(a0)
+        move.b  #255,d6
+        jsr     a3d_draw_beam_3d
+        clr.b   a3d_beam_thin
         rts
 
 ; Strzela z dziobu a1 do a2 TYLKO gdy (a2 - a1) . fwd(a1) > 0 (nigdy z rufy!)
@@ -992,6 +1002,7 @@ demo_shot_idx:      dc.w 0
 demo_shot_override: dc.w 0
 demo_fps_timer:     dc.l 0
 demo_fps_frames:    dc.w 0
+demo_frame_cnt:     dc.w 0
 demo_fps_val:       dc.w 0
 demo_space_prev:    dc.b 0
 demo_last_key:      dc.b 0
