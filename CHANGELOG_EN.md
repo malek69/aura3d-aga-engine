@@ -6,6 +6,26 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
+## [v2.0.9-battle] — 2026-12-28 (`Aura3D Battle Cinematic`: **avg `17 FPS` THEA1200** / **`50 FPS` Amiberry**, `LODM`, `2×2` Blocks, `pt_ready`)
+
+### Real THEA1200 Results (`640×480`, 256-color AGA, `50 Hz` PAL)
+- **`9–12 FPS` → avg `17 FPS`** (brief dips to `10 FPS` in 2 shots), full **`50 FPS`** in Amiberry 8.6.1.
+- **`fs-uae` (`68040 JIT`):** new build `10–12 FPS` vs baseline `v2.0.8` (`08–10 FPS`).
+
+### Changes
+- **Math (`engine/aura3d_math.i`):** zero stack ops in `.tp_lp` (`a4/a5/a6` saved via `movem.l d0-d7/a0-a6`), early `Z_NEAR` reject (`rz >= 220`), zero `divs.w`/`divs.l` for `rz = 220..8190` via `recip_table_32` + `rz >> 2`.
+- **Mesh (`engine/aura3d_mesh.i`):** removed `6× muls.w` directional lighting and dead `aura3d_calc_cam_sun`, restored `lea v2_tri_pkt,a4`, slimmed culling to `Z-near` + unsigned guard-band `[-64..703]×[-64..447]` + `(0,0)` guard.
+- **Rasterizer (`engine/aura3d_raster.i`):** **`2×2` UV-textured block rendering** for distant triangles (`sz0 >= 12000`, `rz >= 3000`), hoisted `lea recip_table_32,a6`, synced `a3d_clip_ymax`, safe `tst.w v2_uv_anim_u/v`.
+- **Models & `LOD` (`demo_battle/main.s`):** removed holey `fs2_mara_lod1` (`94` tris, `37%` open edges), wired **`LOD0`** (`<= 2200`) → **`LODM`** (`330–336` tris) → **`LOD1`** (`> 5500` for `fs2_hercules`), lowered capital `LODM → LOD1` threshold from `7500` to **`5000`**.
+- **Audio stability (`engine/pt_player.i`):** added **`pt_ready`** guard preventing `VBL` from calling `pt_music` before `pt_init` finishes.
+
+### Trade-offs & Lessons Learned
+- **Single-sided backface culling stays OFF** on *non-manifold* meshes.
+- **`.flat_span_y` disabled (`a3d_flat_dist = 32767`)** and `tst.l v2_uv_anim_u` changed to `tst.w`, eliminating silent restarts / cut music.
+- **`fs2_mara_lod1` vs `fs2_mara_lodm`:** jumping `852 → 94` tris destroyed the silhouette; adding `330`-tri `LODM` + `2×2` distant rendering kept visuals clean at avg **`17 FPS`**.
+
+---
+
 ## [v2.0.8-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, `384`-Line Window, CIA-A Keyboard)
 - **Letterbox window optimization `y = 48..431` (`384` lines, `-20%`):** added `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) and `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Full `480` lines run only on startup, FPS refresh, or camera switch.
 - **Reliable Amiga keyboard (`SPACE` / `ESC`):** direct `$bfec01` read + `demo_last_sdr` + **2-rasterline `$dff006` ACK handshake** in `vbl_poll_kbd_lmb`.

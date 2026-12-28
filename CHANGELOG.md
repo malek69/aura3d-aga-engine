@@ -6,6 +6,29 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
+## [v2.0.9-battle] — 2026-12-28 (`Aura3D Battle Cinematic`: **śr. `17 FPS` THEA1200** / **`50 FPS` Amiberry**, `LODM`, Bloki `2×2`, `pt_ready`)
+
+### Wyniki na fizycznym THEA1200 (`640×480`, 256 kolorów AGA, `50 Hz` PAL)
+- **Z `9–12 FPS` → średnio `17 FPS`** (chwilowe spadki do `10 FPS` w 2 ujęciach), pełne **`50 FPS`** w Amiberry 8.6.1.
+- **W `fs-uae` (`68040 JIT`):** nowy build `10–12 FPS` vs stary `v2.0.8` (`08–10 FPS`).
+
+### Co się zmieniło
+- **Matematyka (`engine/aura3d_math.i`):** zero stosu w `.tp_lp` (`a4/a5/a6` z bezpiecznym `movem.l d0-d7/a0-a6`), wcześniejszy test `Z_NEAR` (`rz >= 220`), zero `divs.w`/`divs.l` dla `rz = 220..8190` (`recip_table_32` + `rz >> 2`).
+- **Potok trójkątów (`engine/aura3d_mesh.i`):** usunięte `6× muls.w` oświetlenia i martwe `aura3d_calc_cam_sun`, przywrócone `lea v2_tri_pkt,a4`, odchudzone testy wycinania (zostaje `Z-near` + `unsigned guard-band [-64..703]×[-64..447]` + `guard (0,0)`).
+- **Rasteryzator (`engine/aura3d_raster.i`):** rysowanie dalekich obiektów blokami **`2×2`** z teksturą UV (`sz0 >= 12000`, `rz >= 3000`), `lea recip_table_32,a6` przed pętlą `.span_y`, zsynchronizowane `a3d_clip_ymax`, bezpieczne `tst.w v2_uv_anim_u/v`.
+- **Modele i `LOD` (`demo_battle/main.s`):**
+  - usunięte dziurawe **`fs2_mara_lod1`** (`94` tr., `37%` otwartych krawędzi = „prostokąt z dziurą”);
+  - pełne 3 poziomy dla myśliwców z nowym `LODM`: **`LOD0`** (`<= 2200`), **`LODM`** (`330–336` tr., `> 2200` / `<= 5500`), **`LOD1`** (`> 5500` dla `fs2_hercules`);
+  - próg `LODM → LOD1` dużych okrętów obniżony z `7500` na **`5000`**.
+- **Stabilność audio (`engine/pt_player.i`):** dodany bezpiecznik **`pt_ready`** blokujący `pt_music` w przerwaniu `50 Hz VBL` do czasu zakończenia `pt_init` (wyścig z `AddIntServer`).
+
+### Rozterki i wnioski techniczne
+- **Nie włączać jednostronnego backface cullingu** na siatkach *non-manifold* — zostaje dwustronny Z-Buffer (zero dziur).
+- **Ścieżka `.flat_span_y` wyłączona (`a3d_flat_dist = 32767`)** oraz zamiana `tst.l v2_uv_anim_u` na `tst.w` wyeliminowały ciche resety (ucinaną muzykę i mignięcie czarnym).
+- **`fs2_mara_lod1` vs `fs2_mara_lodm`:** skok `852 → 94` tr. psuł sylwetkę na każdym dystansie; dopiero średnia siatka `330` tr. + bloki `2×2` w tle dały jednocześnie ładny wygląd i średnio **`17 FPS`**.
+
+---
+
 ## [v2.0.8-battle] — 2026-12-27 (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / `50 FPS` PC, Okno `384` Linii, Klawiatura CIA-A)
 - **Wydajność okna letterbox `y = 48..431` (`384` linii, `-20%`):** nowe `clear_chunky_win`, `clear_zbuf_win` (`engine/fast_clear.i`) oraz `c2p_win_384_to_aga` (`engine/c2p_chunky.i`). Pełne `480` linii przerabiane tylko przy starcie, aktualizacji `FPS` lub zmianie ujęcia.
 - **Pewna klawiatura Amigi (`SPACJA` / `ESC`):** bezpośredni odczyt `$bfec01` + `demo_last_sdr` + sprzętowy ACK trwający **2 linie rastra (`$dff006`)** w `vbl_poll_kbd_lmb`.
