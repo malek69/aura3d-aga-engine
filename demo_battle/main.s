@@ -323,9 +323,7 @@ battle_draw_all_entities:
         lea     fs2_hercules_lod1_mesh,a3
         bra.w   .m_draw
 .m_mara:
-        ; Czerwone mysliwce: pelny LOD0 (<=2200), gladki LODM (<=5500), lekki LOD1 (>5500)
-        cmp.w   #5500,d6
-        bhi.s   .m_mara_l1
+        ; Czerwone mysliwce: pelny LOD0 (<=2200), gladki LODM (>2200 — nigdy dziurawego LOD1!)
         cmp.w   #2200,d6
         bhi.s   .m_mara_lm
         lea     fs2_mara_verts,a0
@@ -336,11 +334,6 @@ battle_draw_all_entities:
         lea     fs2_mara_lodm_verts,a0
         move.w  #fs2_mara_lodm_vert_count,d7
         lea     fs2_mara_lodm_mesh,a3
-        bra.w   .m_draw
-.m_mara_l1:
-        lea     fs2_mara_lod1_verts,a0
-        move.w  #fs2_mara_lod1_vert_count,d7
-        lea     fs2_mara_lod1_mesh,a3
         bra.w   .m_draw
 .m_cap:
         cmp.w   #7500,d6
