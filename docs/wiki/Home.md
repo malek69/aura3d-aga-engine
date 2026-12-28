@@ -2,11 +2,11 @@
 
 ---
 
-# aura3d-aga-engine — Encyklopedia Techniczna (`v2.0.8-battle`)
+# aura3d-aga-engine — Encyklopedia Techniczna (`v2.0.9-battle`)
 
 | Statystyka | Wartość |
 |---|---|
-| **Wersja silnika** | **`v2.0.8-battle`** (`Aura3D Battle Cinematic`: **`9–12 FPS` THEA1200** / **`50 FPS` PC**) |
+| **Wersja silnika** | **`v2.0.9-battle`** (`Aura3D Battle Cinematic`: **`śr. 17 FPS` THEA1200** / **`50 FPS` PC**) |
 | **Pliki projektu** | **212** |
 | **Moduły kodu (`.s`/`.i`/`.py`)** | **92** |
 | **Funkcje / Etykiety API** | **907** |
