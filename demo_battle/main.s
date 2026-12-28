@@ -300,16 +300,23 @@ battle_draw_all_entities:
         cmp.b   #2,d0
         beq.s   .m_cap
         cmp.b   #3,d0
-        beq.s   .m_dei
+        beq.w   .m_dei
         tst.b   A3D_E_TEAM(a4)
         bne.s   .m_mara
-        ; Mysliwce w demo_battle: LOD1 (136/94 tris zamiast 1022/860 -> 2.5x mniej calej sceny!)
+        ; Mysliwce: pelny LOD0 z bliska (<=2200, zero dziur!), szybki LOD1 z daleka!
+        cmp.w   #2200,d6
+        bhi.s   .m_herc_l1
+        lea     fs2_hercules_verts,a0
+        move.w  #fs2_hercules_vert_count,d7
+        lea     fs2_hercules_mesh,a3
+        bra.w   .m_draw
+.m_herc_l1:
         lea     fs2_hercules_lod1_verts,a0
         move.w  #fs2_hercules_lod1_vert_count,d7
         lea     fs2_hercules_lod1_mesh,a3
         bra.s   .m_draw
 .m_mara:
-        cmp.w   #1500,d6
+        cmp.w   #2200,d6
         bhi.s   .m_mara_l1
         lea     fs2_mara_verts,a0
         move.w  #fs2_mara_vert_count,d7
