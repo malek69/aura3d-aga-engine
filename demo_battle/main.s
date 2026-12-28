@@ -309,6 +309,13 @@ battle_draw_all_entities:
         lea     fs2_hercules_lod1_mesh,a3
         bra.s   .m_draw
 .m_mara:
+        cmp.w   #1500,d6
+        bgt.s   .m_mara_l1
+        lea     fs2_mara_verts,a0
+        move.w  #fs2_mara_vert_count,d7
+        lea     fs2_mara_mesh,a3
+        bra.s   .m_draw
+.m_mara_l1:
         lea     fs2_mara_lod1_verts,a0
         move.w  #fs2_mara_lod1_vert_count,d7
         lea     fs2_mara_lod1_mesh,a3
