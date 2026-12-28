@@ -303,14 +303,15 @@ battle_draw_all_entities:
         beq.s   .m_dei
         tst.b   A3D_E_TEAM(a4)
         bne.s   .m_mara
-        lea     fs2_hercules_verts,a0
-        move.w  #fs2_hercules_vert_count,d7
-        lea     fs2_hercules_mesh,a3
+        ; Mysliwce w demo_battle: LOD1 (136/94 tris zamiast 1022/860 -> 2.5x mniej calej sceny!)
+        lea     fs2_hercules_lod1_verts,a0
+        move.w  #fs2_hercules_lod1_vert_count,d7
+        lea     fs2_hercules_lod1_mesh,a3
         bra.s   .m_draw
 .m_mara:
-        lea     fs2_mara_verts,a0
-        move.w  #fs2_mara_vert_count,d7
-        lea     fs2_mara_mesh,a3
+        lea     fs2_mara_lod1_verts,a0
+        move.w  #fs2_mara_lod1_vert_count,d7
+        lea     fs2_mara_lod1_mesh,a3
         bra.s   .m_draw
 .m_cap:
         cmp.w   #7500,d6
