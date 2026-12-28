@@ -298,28 +298,49 @@ battle_draw_all_entities:
         ; Wybor modelu
         move.b  A3D_E_TYPE(a4),d0
         cmp.b   #2,d0
-        beq.s   .m_cap
+        beq.w   .m_cap
         cmp.b   #3,d0
         beq.w   .m_dei
         tst.b   A3D_E_TEAM(a4)
         bne.s   .m_mara
-        ; Mysliwce: pelny LOD0 z bliska (<=2200, zero dziur!), szybki LOD1 z daleka!
-        cmp.w   #2200,d6
+        ; Mysliwce: pelny LOD0 (<=2200), gladki LODM (<=5500), lekki LOD1 (>5500)
+        cmp.w   #5500,d6
         bhi.s   .m_herc_l1
+        cmp.w   #2200,d6
+        bhi.s   .m_herc_lm
         lea     fs2_hercules_verts,a0
         move.w  #fs2_hercules_vert_count,d7
         lea     fs2_hercules_mesh,a3
+        bra.w   .m_draw
+.m_herc_lm:
+        lea     fs2_hercules_lodm_verts,a0
+        move.w  #fs2_hercules_lodm_vert_count,d7
+        lea     fs2_hercules_lodm_mesh,a3
         bra.w   .m_draw
 .m_herc_l1:
         lea     fs2_hercules_lod1_verts,a0
         move.w  #fs2_hercules_lod1_vert_count,d7
         lea     fs2_hercules_lod1_mesh,a3
-        bra.s   .m_draw
+        bra.w   .m_draw
 .m_mara:
-        ; Zawsze pelny model fs2_mara (fs2_mara_lod1 mial 37% otwartych krawedzi - "prostokat z dziura"!)
+        ; Czerwone mysliwce: pelny LOD0 (<=2200), gladki LODM (<=5500), lekki LOD1 (>5500)
+        cmp.w   #5500,d6
+        bhi.s   .m_mara_l1
+        cmp.w   #2200,d6
+        bhi.s   .m_mara_lm
         lea     fs2_mara_verts,a0
         move.w  #fs2_mara_vert_count,d7
         lea     fs2_mara_mesh,a3
+        bra.w   .m_draw
+.m_mara_lm:
+        lea     fs2_mara_lodm_verts,a0
+        move.w  #fs2_mara_lodm_vert_count,d7
+        lea     fs2_mara_lodm_mesh,a3
+        bra.w   .m_draw
+.m_mara_l1:
+        lea     fs2_mara_lod1_verts,a0
+        move.w  #fs2_mara_lod1_vert_count,d7
+        lea     fs2_mara_lod1_mesh,a3
         bra.w   .m_draw
 .m_cap:
         cmp.w   #7500,d6
