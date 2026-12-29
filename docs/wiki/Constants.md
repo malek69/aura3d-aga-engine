@@ -98,7 +98,7 @@
 | `engine/paula_hal.i` | 9 | `P14_SFX_SMP` | `22050           ; 22050 probek @ 28150 Hz = 0.78 s (AUD2)` |
 | `engine/paula_hal.i` | 10 | `P14_VOX_SMP` | `65536           ; 65536 probek @ 28150 Hz = 2.33 s (AUD3, pelne komunikaty!)` |
 | `engine/paula_hal.i` | 11 | `P14_BUF_SMP` | `P14_SFX_SMP     ; zgodnosc wsteczna` |
-| `engine/paula_hal.i` | 12 | `P14_MUS_BLK` | `32768           ; 32768 bajtow = 1.16 s na polbufor` |
+| `engine/paula_hal.i` | 12 | `P14_MUS_BLK` | `4096            ; 4096 probek @ 28150 Hz = 145 ms (mikser 14-bit)` |
 | `engine/terrain_3d.i` | 6 | `TER_COLS` | `20` |
 | `engine/terrain_3d.i` | 7 | `TER_ROWS` | `16` |
 | `engine/terrain_3d.i` | 9 | `TER_COLS` | `16` |
