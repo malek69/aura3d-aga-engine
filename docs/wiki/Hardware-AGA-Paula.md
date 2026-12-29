@@ -4,7 +4,7 @@
 
 # Układy AGA i Bezprzerwaniowe Audio Paula DMA (`v2.0.6`)
 
-## Grafika Bare-Metal AGA (`640×480` Non-Interlaced, 256 kolorów)
+## Grafika Bare-Metal AGA (`640×480 PAL HIRES LACE`, `256` kolorów, `BEAMCON0 = $0020`)
 - **8 bitplanów (`BPLCON0 = $8211`, `BEAMCON0 = $0b88`, `FMODE = $0003`):** natywny tryb `640×480` sterowany własną copperlistą **`bm_copper`** w Chip RAM (`chip_gfx,bss_c`) — bez konieczności `Intuition OpenScreenTagList` czy `WaitTOF()`.
 - **Paleta 24-bitowa (`BPLCON3`):** 256 kolorów wpisywanych do 8 banków × 32 rejestry (`LOCT=0` górne nibble, `LOCT=1` dolne nibble) przez `load_aga_256_palette`.
 - **Podwójne buforowanie Chip RAM:** `bm_bpl0` (`307 200 B`) i `bm_bpl1` (`307 200 B`) przełączane sprzętowo na polu VBL.
