@@ -119,7 +119,15 @@ mainloop:
         ; 4. Czasteczki 3D (iskry/eksplozje)
         jsr     aura3d_update_draw_particles
 
-        ; 4b. (Usuniety napis ze srodka ekranu — czyste 3D bez zaslaniania bitwy!)
+        ; 4b. Auto-narrator bitwy (zmiana meldunku w dolnej belce co ~5 s, srodek 3D czysty!)
+        move.w  demo_timer,d0
+        lsr.w   #8,d0
+        and.w   #7,d0
+        cmp.w   demo_narr_idx,d0
+        beq.s   .no_narr_chg
+        move.w  d0,demo_narr_idx
+        move.b  #2,demo_hud_dirty
+.no_narr_chg:
 
         ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
         tst.b   demo_hud_dirty
@@ -778,12 +786,13 @@ demo_draw_hud_2x:
         move.b  #25,d2
         bsr.w   demo_draw_str_2x
 
-        move.w  demo_shot_idx,d0
-        lea     shot_name_ptrs,a1
+        move.w  demo_narr_idx,d0
+        and.w   #7,d0
+        lea     narr_msg_ptrs,a1
         move.l  (a1,d0.w*4),a0
         moveq   #20,d0
         move.w  #450,d1
-        move.b  #252,d2
+        move.b  #25,d2
         bsr.w   demo_draw_str_2x
 
         lea     txt_keys,a0
@@ -1051,6 +1060,18 @@ txt_sh3:        dc.b "CAM 4/4 BATTLE PANORAMA",0
 shot_name_ptrs:
         dc.l txt_sh0,txt_sh1,txt_sh2,txt_sh3
 
+txt_n0:         dc.b "SECTOR DURIUS ENGAGED",0
+txt_n1:         dc.b "ARTEMIS: PLASMA SALVO",0
+txt_n2:         dc.b "ALPHA: INTERCEPTING",0
+txt_n3:         dc.b "ALERT: ENEMY JUMP IN",0
+txt_n4:         dc.b "SHIELDS AT 80 PERCENT",0
+txt_n5:         dc.b "BOMBERS ON PORT FLANK",0
+txt_n6:         dc.b "ALL GUNS OPEN FIRE",0
+txt_n7:         dc.b "HOLD BATTLE FORMATION",0
+        even
+narr_msg_ptrs:
+        dc.l txt_n0,txt_n1,txt_n2,txt_n3,txt_n4,txt_n5,txt_n6,txt_n7
+
         section fastram_data,data
         cnop    0,4
 disp_bpl1:      dc.l 0
@@ -1085,6 +1106,7 @@ user_pitch:     dc.w 0
 user_zoom:      dc.w 0
 
 demo_timer:         dc.w 0
+demo_narr_idx:      dc.w 0
 demo_time_base:     dc.l 0
 demo_shot_offset:   dc.l 0
 demo_shot_idx:      dc.w 0
