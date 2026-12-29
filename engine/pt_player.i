@@ -219,7 +219,7 @@ vbl_irq_handler:
     tst.b   swap_ready
     beq.s   .no_swap
     clr.b   swap_ready
-    bsr.w   swap_buffers
+    jsr     swap_buffers
 .no_swap:
     movem.l (sp)+,d0-d7/a0-a6
     rte

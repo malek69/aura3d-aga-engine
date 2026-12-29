@@ -54,6 +54,8 @@ start:
 
         bsr.w   clear_chunky
         bsr.w   clear_zbuffer_v2
+        moveq   #A3D_VIEW_LETTERBOX,d0
+        jsr     a3d_scene_set_viewport  ; wspolny viewport Y=44..395 dla wszystkich warstw!
         move.b  #2,demo_hud_dirty       ; pierwsze 2 klatki odswieza oba bufory letterboxa
         move.l  hw_vbl_cnt,demo_fps_timer
 
@@ -61,6 +63,7 @@ start:
 ; Glowna petla
 ; ----------------------------------------------------------------------------
 mainloop:
+        jsr     a3d_dlss_update         ; Amiga FSR: adaptacyjne 2x2 + wektory ruchu + EVEN/ODD!
         ; Licznik FPS (co 50 VBL = 1 s)
         move.l  hw_vbl_cnt,d0
         sub.l   demo_fps_timer,d0
@@ -575,7 +578,7 @@ battle_draw_fire:
 
 .chk_enemy_salvo:
         cmp.w   #16,d0
-        blo.s   .chk_fgt_fire
+        blo.w   .chk_fgt_fire
         cmp.w   #22,d0
         bhi.s   .chk_fgt_fire
         ; 2 ciezkie czerwono-pomaranczowe promienie z niszczyciela wroga
@@ -893,6 +896,7 @@ paula14_mix_frame:
         include "gfx_engine.i"
         include "c2p_chunky.i"
         include "aura3d_v2.i"
+        include "aura3d_pipeline.i"
         include "pt_player.i"
 
         include "fs2_models.i"
