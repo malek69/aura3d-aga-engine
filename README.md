@@ -83,16 +83,8 @@ Pozostałe narzędzia w `tools/`: `mesh_conv.py`, `pack_scenes.py`, `png_to_aga.
 
 ---
 
-## Archiwalne Demo Pokazowe (`v2.0.3` — `demo_v1/`)
-
-Wcześniejsze demo z 4 bryłami 3D (*Trefoil Knot*, *Aether Falcon*, *Reactor Ring*, *Orbiting Cores*) pozostaje w repozytorium jako materiał historyczny (`demo_v1/`).
-
-| 1. Węzeł Trefoil 3D | 2. *Aether Falcon 3D* | 3. Pierścień Reaktora | 4. Węzeł + Rdzenie (Z-Buffer) |
-| :---: | :---: | :---: | :---: |
-| <img src="docs/v2_showcase_1.png" width="210"> | <img src="docs/v2_showcase_2.png" width="210"> | <img src="docs/v2_showcase_3.png" width="210"> | <img src="docs/v2_showcase_4.png" width="210"> |
-
-## Wspólne Moduły z `amiga1200-vector-engine`
-- **Warstwa Sprzętowa AGA (`640×480`):** `gfx_engine.i`, `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`.
+## Wspólne Moduły (`v2.1.0`) z `amiga1200-vector-engine` i `astral-frontier-aga`
+- **Warstwa Sprzętowa AGA (`640×480 PAL HIRES LACE`):** `gfx_engine.i` (atomowy `wait_vbl`), `c2p_chunky.i`, `fast_clear.i`, `thea1200_hw.i`.
 - **IPC & I/O:** `engine_ipc.i` (`ABI v2.0`), `disk_loader.i`.
-- **Audio Paula DMA:** `paula_hal.i`, `paula_mixer.i`, `paula14_dsp.i`, `pt_player.i`.
+- **Mikser `14-bit` Paula (`28 150 Hz`):** `paula_hal.i`, `paula_mixer.i`, `paula14_dsp.i` (`AUD0+3` L / `AUD1+2` P, muzyka + 2× SFX `16-bit` + głos `16 kHz → 28 150 Hz`, `chip_mod = 16 514 B`, `-136,7 KB` Chip RAM).
 - **Rdzeń wektorowy:** `vector_engine_unified.i`.
