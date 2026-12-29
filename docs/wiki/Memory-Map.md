@@ -15,8 +15,7 @@ Typowe wymagania dla pełnego potoku `640×480`: **2 MB Chip RAM + 8 MB Fast RAM
 | **`v2_g_edge_buf`** | Fast RAM (`bss`) | `19 200 B` | Tablica krawędzi skanlinii (`480 × 40 B`). |
 | **`bm_copper`** | **Chip RAM** (`chip_gfx`) | `4 096 B` | Własna copperlista AGA (`640×480`, 8 banków `BPLCON3`). |
 | **`bm_bpl0` / `bm_bpl1`** | **Chip RAM** (`chip_gfx`) | `614 400 B` | Podwójny bufor 8 bitplanów AGA (`2 × 307 200 B`). |
-| **`p14_mus_b0` / `p14_mus_b1`** | **Chip RAM** (`chip_mod`) | `65 536 B` | Podwójny bufor DMA muzyki Paula (`2 × 32 768 B` @ `28 150 Hz`). |
-| **`p14_sfx_b0`** | **Chip RAM** (`chip_mod`) | `16 384 B` | Bufor miksera SFX Paula (`AUD2`). |
+| **`p14_mus_b0/b1` + `p14_lo_b0/b1`** | **Chip RAM** (`chip_mod`) | `16 514 B` | Podwójne bufory `14-bit` DMA Paula (`4 × 4 096 B` + `p14_zero_b0`, `-136,7 KB` Chip RAM). |
 
 ## Uwaga o przepustowości pamięci na fizycznym THEA1200
 Każda pojedyncza klatka `640×480` w pełnym potoku operuje na ponad **`1.2 MB`** danych:

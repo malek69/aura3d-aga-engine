@@ -12,8 +12,7 @@
 
 ## Bezprzerwaniowe Audio Paula DMA (`engine/paula_hal.i`, `engine/paula_mixer.i`)
 - **Zero konfliktów Level 4 IRQ** podczas operacji AmigaDOS i przełączania buforów AGA.
-- **`AUD0` / `AUD1` (Muzyka stereo `28 150 Hz`):** `signed 8-bit PCM`, podwójny bufor `p14_mus_b0` / `p14_mus_b1` w `section chip_mod,data_c` (`MEMF_CHIP`, do `32 768 B` na półbufor), synchronizacja sprzętowym bitem `INTREQR` (`$dff01e`).
-- **`AUD2` (SFX `28 150 Hz`):** **2-głosowy mikser addytywny** z saturacją `[-127..+127]`, obsługą priorytetów (`p14_sfx_prio`) i kolejkowaniem ciszy `p14_zero_b0` po 1 ramce VBL.
-- **`AUD3` (Głos `16 kHz` `s16be`):** priorytetowy kanał mowy (do `4.01 s`, `period=222`) z **auto-duckingiem muzyki** (`18 → 10`) podczas `p14_vox_active > 0`.
-- **Zabezpieczenia sprzętowe:** deduplikacja ticku po `vbl_tick` (`p14_last_vbl`) oraz 2-liniowy odstęp rastra `VHPOSR` (`$dff006`) między stop i start DMA `AUD2`/`AUD3`.
+- **Sprzętowe parowanie `14-bit` Paula (`28 150 Hz`, styl UNZ / *R4aCPC*):** **`AUD0` (`vol=64`, hi) + `AUD3` (`vol=1`, lo) = L**, **`AUD1` (`vol=64`, hi) + `AUD2` (`vol=1`, lo) = P** (`DMACON = $820f`, podwójny bufor `p14_mus_b0/b1` + `p14_lo_b0/b1` po `4 096 B` ≈ `145 ms`, `chip_mod = 16 514 B`).
+- **Programowy mikser CPU (`engine/paula_mixer.i`):** sumuje w `32-bit` z saturacją `[-32768..+32767]` muzykę (pętla + auto-ducking `-6 dB`), **2 niezależne głosy SFX `16-bit BE`** prosto z Fast/ROM RAM oraz **głos/radio `16 kHz → 28 150 Hz`** (resampling `16.16`, `step = 37249`).
+- **Deduplikacja ticku:** po `hw_vbl_cnt` (`p14_last_vbl`) — zero podwójnego odliczania timerów w jednej ramce VBL.
 - *(Uwaga: starsze demo pokazowe `v2.0.3` używa 4-kanałowego odtwarzacza ProTracker `.MOD` — `engine/pt_player.i`.)*
