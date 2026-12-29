@@ -119,11 +119,7 @@ mainloop:
         ; 4. Czasteczki 3D (iskry/eksplozje)
         jsr     aura3d_update_draw_particles
 
-        ; 4b. Kinowe intro napisow przez pierwsze 5 s (0% CPU po demo_timer >= 250!)
-        cmp.w   #250,demo_timer
-        bhs.s   .no_intro
-        bsr.w   demo_draw_intro
-.no_intro:
+        ; 4b. (Usuniety napis ze srodka ekranu — czyste 3D bez zaslaniania bitwy!)
 
         ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
         tst.b   demo_hud_dirty
