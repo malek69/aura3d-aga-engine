@@ -6,6 +6,11 @@ Chronological release history of the **AURA-3D AGA Engine** for Commodore Amiga 
 
 ---
 
+## [v2.1.0] — 2026-12-29 (True `14-bit` Paula Software Mixer `28 150 Hz`, Atomic `wait_vbl`, `-136.7 KB` Chip RAM)
+
+- **True `14-bit` Paula software mixer (`engine/paula_hal.i`, `engine/paula_mixer.i`):** hardware pairing `AUD0+AUD3` (L) and `AUD1+AUD2` (R) (`vol=64+1`, `DMACON=$820f`, `28 150 Hz`), mixing music + 2× `16-bit BE` SFX + `16 kHz → 28 150 Hz` voice (`16.16`), saving `136.7 KB` of Chip RAM (`chip_mod = 16 514 B`).
+- **Atomic `wait_vbl` (`engine/gfx_engine.i`):** moved `bm_set_cop_planes` after the `VPOSR` wait.
+
 ## [v2.0.9-battle] — 2026-12-28 (`Aura3D Battle Cinematic`: **avg `17 FPS` THEA1200** / **`50 FPS` Amiberry**, `LODM`, `2×2` Blocks, `pt_ready`)
 
 ### Real THEA1200 Results (`640×480`, 256-color AGA, `50 Hz` PAL)

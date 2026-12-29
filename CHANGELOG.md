@@ -6,6 +6,11 @@ Chronologiczny rejestr rozwoju silnika **AURA-3D AGA Engine** dla Commodore Amig
 
 ---
 
+## [v2.1.0] — 2026-12-29 (Prawdziwy Mikser `14-bit` Paula `28 150 Hz`, Atomowy `wait_vbl`, `-136,7 KB` Chip RAM)
+
+- **Nowy programowy mikser `14-bit` Paula (`engine/paula_hal.i`, `engine/paula_mixer.i`):** parowanie `AUD0+AUD3` (L) i `AUD1+AUD2` (P) (`vol=64+1`, `DMACON=$820f`, `28 150 Hz`), miksowanie muzyki + 2× SFX `16-bit BE` + głosu `16 kHz → 28 150 Hz` (`16.16`), oszczędność `-136,7 KB` Chip RAM (`chip_mod = 16 514 B`).
+- **Atomowy `wait_vbl` (`engine/gfx_engine.i`):** podmiana `bm_bpl0 ↔ bm_bpl1` przeniesiona po wejściu w VBL (`VPOSR`).
+
 ## [v2.0.9-battle] — 2026-12-28 (`Aura3D Battle Cinematic`: **śr. `17 FPS` THEA1200** / **`50 FPS` Amiberry**, `LODM`, Bloki `2×2`, `pt_ready`)
 
 ### Wyniki na fizycznym THEA1200 (`640×480`, 256 kolorów AGA, `50 Hz` PAL)
