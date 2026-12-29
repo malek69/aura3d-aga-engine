@@ -7,7 +7,8 @@
   <h1>AURA-3D AGA Engine v2.1.0</h1>
   <p><strong>Bare-metalowy, modułowy silnik 3D AGA dla Commodore Amiga 1200 (MC68020+) oraz THEA1200 — natywne 640×480 PAL HIRES LACE (256 kolorów, 50 Hz, BEAMCON0 = $0020)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.1.0"><strong>Pobierz Aura3D v2.1.0 (14-bit Paula &amp; atomowy VBL)</strong></a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.9-battle"><strong>Pobierz Battle Demo v2.0.9-battle (.HDF / .LHA / .ZIP)</strong></a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.1.0"><strong>Release źródeł v2.1.0</strong></a> &bull;
     <a href="CHANGELOG.md">Historia Zmian</a> &bull;
     <a href="docs/wiki/Home.md">Wiki</a>
   </p>
@@ -17,7 +18,7 @@
 
 ## Techdemo Bitewne: `Aura3D Battle Cinematic` (`v2.0.9-battle`)
 
-Oficjalne filmowe techdemo prezentujące aktualne możliwości silnika **`Aura3D v2.0.9`** w natywnym trybie **`640×480`, 256 kolorów AGA, `50 Hz` PAL** z muzyką ProTracker `.MOD`:
+Oficjalne filmowe techdemo prezentujące silnik **`Aura3D`** w natywnym trybie **`640×480 PAL HIRES LACE`, `256` kolorów AGA, `50 Hz`** z muzyką ProTracker `.MOD` *(paczka binarna z `v2.0.9-battle`; źródła silnika w `v2.1.0` mają już mikser `14-bit` Paula i atomowy `wait_vbl`)*:
 
 - **4 ujęcia reżyserskie kamery 3D** (automatyczna zmiana co `6 s`, ręcznie `SPACJA`, wyjście `ESC` / `LPM`):
   1. `CAM 1/4 CRUISER FLYBY` — najazd wzdłuż burty niebieskiego krążownika.
