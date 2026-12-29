@@ -235,6 +235,26 @@ battle_update_camera:
         sub.w   d0,d2                   ; ez: 1200 -> 900
 
 .apply_cam:
+        ; Wytyczne sektora Aura3D: klamra kamery (X/Z: +-12000, Y: +-6000)
+        cmp.w   #12000,d1
+        ble.s   .ac_x1
+        move.w  #12000,d1
+.ac_x1: cmp.w   #-12000,d1
+        bge.s   .ac_x2
+        move.w  #-12000,d1
+.ac_x2: cmp.w   #6000,d3
+        ble.s   .ac_y1
+        move.w  #6000,d3
+.ac_y1: cmp.w   #-6000,d3
+        bge.s   .ac_y2
+        move.w  #-6000,d3
+.ac_y2: cmp.w   #12000,d2
+        ble.s   .ac_z1
+        move.w  #12000,d2
+.ac_z1: cmp.w   #-12000,d2
+        bge.s   .ac_z2
+        move.w  #-12000,d2
+.ac_z2:
         move.w  d1,d0
         ext.l   d0
         asl.l   #8,d0
