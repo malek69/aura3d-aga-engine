@@ -116,6 +116,12 @@ mainloop:
         ; 4. Czasteczki 3D (iskry/eksplozje)
         jsr     aura3d_update_draw_particles
 
+        ; 4b. Kinowe intro napisow przez pierwsze 5 s (0% CPU po demo_timer >= 250!)
+        cmp.w   #250,demo_timer
+        bhs.s   .no_intro
+        bsr.w   demo_draw_intro
+.no_intro:
+
         ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
         tst.b   demo_hud_dirty
         beq.s   .fast_c2p
@@ -768,6 +774,46 @@ demo_draw_hud_2x:
         bsr.w   demo_draw_str_2x
         movem.l (sp)+,d0-d7/a0-a3
         rts
+
+; ----------------------------------------------------------------------------
+; Kinowe napisy wprowadzajace na tle zywej bitwy (0..5 s, zero narzutu pozniej)
+; ----------------------------------------------------------------------------
+demo_draw_intro:
+        movem.l d0-d2/a0,-(sp)
+        move.w  demo_timer,d0
+        cmp.w   #120,d0
+        bhs.s   .di_part2
+        lea     txt_intro_1a(pc),a0
+        move.w  #170,d0
+        move.w  #206,d1
+        move.b  #255,d2
+        bsr.w   demo_draw_str_2x
+        lea     txt_intro_1b(pc),a0
+        move.w  #148,d0
+        move.w  #232,d1
+        move.b  #25,d2
+        bsr.w   demo_draw_str_2x
+        bra.s   .di_done
+.di_part2:
+        lea     txt_intro_2a(pc),a0
+        move.w  #164,d0
+        move.w  #206,d1
+        move.b  #255,d2
+        bsr.w   demo_draw_str_2x
+        lea     txt_intro_2b(pc),a0
+        move.w  #178,d0
+        move.w  #232,d1
+        move.b  #252,d2
+        bsr.w   demo_draw_str_2x
+.di_done:
+        movem.l (sp)+,d0-d2/a0
+        rts
+
+txt_intro_1a:       dc.b "AURA3D AGA ENGINE V2.0.9",0
+txt_intro_1b:       dc.b "640X480  256 COLORS  50HZ PAL",0
+txt_intro_2a:       dc.b "BATTLE CINEMATIC SHOWCASE",0
+txt_intro_2b:       dc.b "SPACE  CAMERA   ESC  EXIT",0
+        even
 
 demo_draw_str_2x:
         movem.l d0-d7/a0-a3,-(sp)
