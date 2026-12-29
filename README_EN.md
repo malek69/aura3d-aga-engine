@@ -4,10 +4,10 @@
 
 <div align="center">
   <img src="docs/logo_v2.png" alt="AURA-3D AGA Engine" width="520" />
-  <h1>AURA-3D AGA Engine v2.0.9</h1>
-  <p><strong>Bare-metal, modular 3D AGA engine for Commodore Amiga 1200 (MC68020+) and THEA1200 — native 640×480 Non-Interlaced (256 colors, 50 Hz)</strong></p>
+  <h1>AURA-3D AGA Engine v2.1.0</h1>
+  <p><strong>Bare-metal, modular 3D AGA engine for Commodore Amiga 1200 (MC68020+) and THEA1200 — native 640×480 PAL HIRES LACE (256 colors, 50 Hz, BEAMCON0 = $0020)</strong></p>
   <p>
-    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.0.9-battle"><strong>Download Battle Cinematic Demo v2.0.9 (.HDF / .LHA / .ZIP)</strong></a> &bull;
+    <a href="https://github.com/malek69/aura3d-aga-engine/releases/tag/v2.1.0"><strong>Download Aura3D v2.1.0 (14-bit Paula &amp; atomic VBL)</strong></a> &bull;
     <a href="CHANGELOG_EN.md">Changelog</a> &bull;
     <a href="docs/wiki/Home.md">Wiki</a>
   </p>
@@ -42,7 +42,7 @@ Official cinematic tech demo showcasing **`Aura3D v2.0.9`** in native **`640×48
 
 ---
 
-## Engine Architecture (`v2.0.9` — `engine/`)
+## Engine Architecture (`v2.1.0` — `engine/`)
 
 Written in pure **Motorola M68k assembly (`vasmm68k_mot`)** with zero C/C++ overhead or external libraries:
 
