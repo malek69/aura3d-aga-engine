@@ -184,7 +184,9 @@ mainloop:
         move.w  a3d_clip_ymin,d3
         subq.w  #1,d3
         mulu.w  #640,d3
-        add.w   a3d_clip_xmin,d3
+        moveq   #0,d0
+        move.w  a3d_clip_xmin,d0
+        add.l   d0,d3
         lea     chunky_buf,a0
         add.l   d3,a0
         move.w  d2,d0
@@ -193,7 +195,9 @@ mainloop:
         move.w  a3d_clip_ymax,d3
         addq.w  #1,d3
         mulu.w  #640,d3
-        add.w   a3d_clip_xmin,d3
+        moveq   #0,d0
+        move.w  a3d_clip_xmin,d0
+        add.l   d0,d3
         lea     chunky_buf,a0
         add.l   d3,a0
         move.w  d2,d0
@@ -1148,7 +1152,7 @@ font5x7:
         even
 
 txt_title:      dc.b "AURA3D CINEMATIC",0
-txt_keys:       dc.b "SPACJA / ESC",0
+txt_keys:       dc.b "SPACJA KAM   +/- OKNO   ESC",0
 txt_sh0:        dc.b "CAM 1/4 CRUISER FLYBY",0
 txt_sh1:        dc.b "CAM 2/4 VIPER CHASE CAM",0
 txt_sh2:        dc.b "CAM 3/4 ENEMY CHASE CAM",0
