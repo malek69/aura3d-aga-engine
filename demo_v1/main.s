@@ -25,9 +25,9 @@ start:
 
     lea     aga_pal256,a0
     bsr.w   load_aga_256_palette
-    bsr.w   pt_init
+    jsr     pt_init
     move.w  #$820f,$dff096
-    bsr.w   pt_init
+    jsr     pt_init
 
     clr.w   cam_ox
     clr.w   cam_oy
