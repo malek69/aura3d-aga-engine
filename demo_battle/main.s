@@ -187,27 +187,32 @@ mainloop:
         dbf     d4,.dl_sy
         move.w  a3d_clip_xmax,d2
         sub.w   a3d_clip_xmin,d2
+        addq.w  #2,d2                   ; objęcie rogów 1 px z lewej i prawej!
         move.w  a3d_clip_ymin,d3
-        subq.w  #1,d3
+        subq.w  #2,d3                   ; 2 px górna belka ramki 3D (a3d_clip_ymin-2..-1)
         mulu.w  #640,d3
         moveq   #0,d0
         move.w  a3d_clip_xmin,d0
+        subq.l  #1,d0
         add.l   d0,d3
         lea     chunky_buf,a0
         add.l   d3,a0
         move.w  d2,d0
 .dl_ht: move.b  #25,(a0)+
+        move.b  #25,639(a0)
         dbf     d0,.dl_ht
         move.w  a3d_clip_ymax,d3
-        addq.w  #1,d3
+        addq.w  #1,d3                   ; 2 px dolna belka ramki 3D (a3d_clip_ymax+1..+2)
         mulu.w  #640,d3
         moveq   #0,d0
         move.w  a3d_clip_xmin,d0
+        subq.l  #1,d0
         add.l   d0,d3
         lea     chunky_buf,a0
         add.l   d3,a0
         move.w  d2,d0
 .dl_hb: move.b  #25,(a0)+
+        move.b  #25,639(a0)
         dbf     d0,.dl_hb
 .dl_dn: movem.l (sp)+,d0-d4/a0-a1
 .no_lb_bars:
@@ -869,7 +874,7 @@ demo_draw_hud_2x:
         lea     46*640(a0),a1
         lea     433*640(a0),a2
         move.w  #640-1,d0
-        moveq   #25,d1
+        move.b  #252,d1                 ; stonowana linia HUD (odroznia sie od ramki 3D #25!)
 .hl_lp: move.b  d1,(a1)+
         move.b  d1,(a2)+
         dbf     d0,.hl_lp
@@ -922,9 +927,9 @@ demo_draw_hud_2x:
 db_clear_chunky_range:
         movem.l d0-d7/a0-a5,-(sp)
         move.w  a3d_clip_ymax,d2
-        addq.w  #1,d2                   ; +1 px dolna krawedz ramki
+        addq.w  #2,d2                   ; +2 px dolna krawedz ramki
         move.w  a3d_clip_ymin,d1
-        subq.w  #1,d1                   ; -1 px gorna krawedz ramki
+        subq.w  #2,d1                   ; -2 px gorna krawedz ramki
         cmp.w   #48,d1
         bge.s   .ccr_y0
         moveq   #48,d1
@@ -1000,12 +1005,12 @@ db_clear_zbuf_range:
 db_c2p_win_range:
         movem.l d0-d7/a0-a6,-(sp)
         move.w  a3d_clip_ymin,d1
-        subq.w  #1,d1
+        subq.w  #2,d1
         cmp.w   #48,d1
         bge.s   .c2r_y0
         moveq   #48,d1
 .c2r_y0:move.w  a3d_clip_ymax,d2
-        addq.w  #1,d2
+        addq.w  #2,d2
         cmp.w   #431,d2
         ble.s   .c2r_y1
         move.w  #431,d2
