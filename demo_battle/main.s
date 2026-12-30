@@ -129,10 +129,10 @@ mainloop:
         move.b  #2,demo_hud_dirty
 .no_narr_chg:
 
-        ; 4c. Pasy kadrujace Doom/Wolfenstein gdy a3d_win_scale > 0
+        ; 4c. Pelna 2D ramka kadrujaca Doom/Wolfenstein gdy a3d_win_scale > 0 (X + Y!)
         tst.w   a3d_win_scale
-        beq.s   .no_lb_bars
-        movem.l d0-d2/a0,-(sp)
+        beq.w   .no_lb_bars
+        movem.l d0-d4/a0-a1,-(sp)
         moveq   #0,d1
         move.w  a3d_clip_ymin,d0
         sub.w   #44,d0
@@ -142,30 +142,64 @@ mainloop:
         subq.l  #1,d0
 .dl_t:  move.l  d1,(a0)+
         dbf     d0,.dl_t
-        move.w  #159,d0
-        move.l  #$19191919,d2
-        lea     -640(a0),a0
-.dl_tl: move.l  d2,(a0)+
-        dbf     d0,.dl_tl
 .dl_bot:move.w  #395,d0
         sub.w   a3d_clip_ymax,d0
-        ble.s   .dl_dn
+        ble.s   .dl_sides
         move.w  a3d_clip_ymax,d2
         addq.w  #1,d2
         mulu.w  #640,d2
         lea     chunky_buf,a0
         add.l   d2,a0
-        move.l  a0,-(sp)
         mulu.w  #160,d0
         subq.l  #1,d0
 .dl_b:  move.l  d1,(a0)+
         dbf     d0,.dl_b
-        move.l  (sp)+,a0
-        move.w  #159,d0
-        move.l  #$19191919,d2
-.dl_bl: move.l  d2,(a0)+
-        dbf     d0,.dl_bl
-.dl_dn: movem.l (sp)+,d0-d2/a0
+.dl_sides:
+        move.w  a3d_clip_xmin,d2
+        lsr.w   #2,d2
+        ble.w   .dl_dn
+        subq.w  #1,d2
+        move.w  a3d_clip_ymin,d3
+        move.w  a3d_clip_ymax,d4
+        sub.w   d3,d4
+        mulu.w  #640,d3
+        lea     chunky_buf,a0
+        add.l   d3,a0
+        move.w  a3d_clip_xmax,d3
+        addq.w  #1,d3
+.dl_sy: move.l  a0,a1
+        move.w  d2,d0
+.dl_sl: move.l  d1,(a1)+
+        dbf     d0,.dl_sl
+        move.b  #25,-1(a1)
+        lea     (a0,d3.w),a1
+        move.w  d2,d0
+.dl_sr: move.l  d1,(a1)+
+        dbf     d0,.dl_sr
+        move.b  #25,(a0,d3.w)
+        lea     640(a0),a0
+        dbf     d4,.dl_sy
+        move.w  a3d_clip_xmax,d2
+        sub.w   a3d_clip_xmin,d2
+        move.w  a3d_clip_ymin,d3
+        subq.w  #1,d3
+        mulu.w  #640,d3
+        add.w   a3d_clip_xmin,d3
+        lea     chunky_buf,a0
+        add.l   d3,a0
+        move.w  d2,d0
+.dl_ht: move.b  #25,(a0)+
+        dbf     d0,.dl_ht
+        move.w  a3d_clip_ymax,d3
+        addq.w  #1,d3
+        mulu.w  #640,d3
+        add.w   a3d_clip_xmin,d3
+        lea     chunky_buf,a0
+        add.l   d3,a0
+        move.w  d2,d0
+.dl_hb: move.b  #25,(a0)+
+        dbf     d0,.dl_hb
+.dl_dn: movem.l (sp)+,d0-d4/a0-a1
 .no_lb_bars:
 
         ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
