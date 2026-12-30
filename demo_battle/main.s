@@ -129,6 +129,45 @@ mainloop:
         move.b  #2,demo_hud_dirty
 .no_narr_chg:
 
+        ; 4c. Pasy kadrujace Doom/Wolfenstein gdy a3d_win_scale > 0
+        tst.w   a3d_win_scale
+        beq.s   .no_lb_bars
+        movem.l d0-d2/a0,-(sp)
+        moveq   #0,d1
+        move.w  a3d_clip_ymin,d0
+        sub.w   #44,d0
+        ble.s   .dl_bot
+        lea     chunky_buf+44*640,a0
+        mulu.w  #160,d0
+        subq.l  #1,d0
+.dl_t:  move.l  d1,(a0)+
+        dbf     d0,.dl_t
+        move.w  #159,d0
+        move.l  #$19191919,d2
+        lea     -640(a0),a0
+.dl_tl: move.l  d2,(a0)+
+        dbf     d0,.dl_tl
+.dl_bot:move.w  #395,d0
+        sub.w   a3d_clip_ymax,d0
+        ble.s   .dl_dn
+        move.w  a3d_clip_ymax,d2
+        addq.w  #1,d2
+        mulu.w  #640,d2
+        lea     chunky_buf,a0
+        add.l   d2,a0
+        move.l  a0,-(sp)
+        mulu.w  #160,d0
+        subq.l  #1,d0
+.dl_b:  move.l  d1,(a0)+
+        dbf     d0,.dl_b
+        move.l  (sp)+,a0
+        move.w  #159,d0
+        move.l  #$19191919,d2
+.dl_bl: move.l  d2,(a0)+
+        dbf     d0,.dl_bl
+.dl_dn: movem.l (sp)+,d0-d2/a0
+.no_lb_bars:
+
         ; 5. HUD letterbox (rysuj i przerabiaj C2P na pelne 480 tylko gdy demo_hud_dirty > 0!)
         tst.b   demo_hud_dirty
         beq.s   .fast_c2p
@@ -149,10 +188,34 @@ mainloop:
         clr.b   demo_last_key
         cmp.b   #$45,d0                 ; ESC = wyjscie
         beq.w   shutdown
+        cmp.b   #$0b,d0                 ; '-' zmniejsz okno 3D (Doom/Wolf)
+        beq.s   .db_win_minus
+        cmp.b   #$4a,d0                 ; '-' numpad
+        beq.s   .db_win_minus
+        cmp.b   #$0c,d0                 ; '+'/'=' powieksz okno 3D
+        beq.s   .db_win_plus
+        cmp.b   #$5e,d0                 ; '+' numpad
+        beq.s   .db_win_plus
         cmp.b   #$40,d0                 ; SPACJA = nastepne ujecie kamery
         bne.w   mainloop
         add.l   #300,demo_shot_offset
         move.b  #2,demo_hud_dirty       ; odswiez nazwe kamery w obu buforach!
+        bra.w   mainloop
+.db_win_minus:
+        cmp.w   #3,a3d_win_scale
+        bge.w   mainloop
+        addq.w  #1,a3d_win_scale
+        moveq   #A3D_VIEW_LETTERBOX,d0
+        jsr     a3d_scene_set_viewport
+        move.b  #2,demo_hud_dirty
+        bra.w   mainloop
+.db_win_plus:
+        tst.w   a3d_win_scale
+        ble.w   mainloop
+        subq.w  #1,a3d_win_scale
+        moveq   #A3D_VIEW_LETTERBOX,d0
+        jsr     a3d_scene_set_viewport
+        move.b  #2,demo_hud_dirty
         bra.w   mainloop
 
 shutdown:
