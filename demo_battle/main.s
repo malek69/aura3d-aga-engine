@@ -94,13 +94,19 @@ mainloop:
         ; Aktualizuj filmowa kamere 3D (3 plynne ujecia po 300 tickow)
         bsr.w   battle_update_camera
 
-        ; Wyczysc tylko aktywne okno 3D letterbox (y=48..431 -> -20%!)
+        ; Wyczysc tylko aktywne okno 3D letterbox (gdy a3d_win_scale > 0 -> jeszcze mniej linii = wyzszy FPS!)
         tst.b   demo_hud_dirty
         beq.s   .clr_win
         bsr.w   clear_chunky
         bsr.w   clear_zbuf_win
         bra.s   .clr_dn
 .clr_win:
+        tst.w   a3d_win_scale
+        beq.s   .clr_full_win
+        bsr.w   db_clear_chunky_range
+        bsr.w   db_clear_zbuf_range
+        bra.s   .clr_dn
+.clr_full_win:
         bsr.w   clear_chunky_win
         bsr.w   clear_zbuf_win
 .clr_dn:
@@ -135,14 +141,14 @@ mainloop:
         movem.l d0-d4/a0-a1,-(sp)
         moveq   #0,d1
         move.w  a3d_clip_ymin,d0
-        sub.w   #44,d0
+        sub.w   #48,d0
         ble.s   .dl_bot
-        lea     chunky_buf+44*640,a0
+        lea     chunky_buf+48*640,a0
         mulu.w  #160,d0
         subq.l  #1,d0
 .dl_t:  move.l  d1,(a0)+
         dbf     d0,.dl_t
-.dl_bot:move.w  #395,d0
+.dl_bot:move.w  #431,d0
         sub.w   a3d_clip_ymax,d0
         ble.s   .dl_sides
         move.w  a3d_clip_ymax,d2
@@ -214,6 +220,11 @@ mainloop:
         bsr.w   c2p_640x480_to_aga
         bra.s   .c2p_done
 .fast_c2p:
+        tst.w   a3d_win_scale
+        beq.s   .fast_c2p_full
+        bsr.w   db_c2p_win_range
+        bra.s   .c2p_done
+.fast_c2p_full:
         bsr.w   c2p_win_384_to_aga
 .c2p_done:
         move.b  #1,swap_ready
@@ -897,12 +908,128 @@ demo_draw_hud_2x:
         bsr.w   demo_draw_str_2x
 
         lea     txt_keys,a0
-        move.w  #468,d0
+        move.w  #384,d0
         move.w  #450,d1
         move.b  #252,d2
         bsr.w   demo_draw_str_2x
         movem.l (sp)+,d0-d7/a0-a3
         rts
+
+; ----------------------------------------------------------------------------
+; Dynamiczne czyszczenie i C2P ograniczone do a3d_clip_ymin-1 .. a3d_clip_ymax+1
+; Dzieki temu zmniejszanie okna (+/-) realnie przyspiesza i podnosi FPS!
+; ----------------------------------------------------------------------------
+db_clear_chunky_range:
+        movem.l d0-d7/a0-a5,-(sp)
+        move.w  a3d_clip_ymax,d2
+        addq.w  #1,d2                   ; +1 px dolna krawedz ramki
+        move.w  a3d_clip_ymin,d1
+        subq.w  #1,d1                   ; -1 px gorna krawedz ramki
+        cmp.w   #48,d1
+        bge.s   .ccr_y0
+        moveq   #48,d1
+.ccr_y0:cmp.w   #431,d2
+        ble.s   .ccr_y1
+        move.w  #431,d2
+.ccr_y1:sub.w   d1,d2
+        addq.w  #1,d2                   ; liczba linii
+        move.w  d1,d3
+        add.w   d2,d3                   ; koniec (pierwsza linia po zakresie)
+        mulu.w  #640,d3
+        lea     chunky_buf,a0
+        add.l   d3,a0
+        move.w  d2,-(sp)                ; licznik linii na stosie (d0-d7/a2-a5 wolne!)
+        moveq   #0,d0
+        moveq   #0,d1
+        moveq   #0,d2
+        moveq   #0,d3
+        moveq   #0,d4
+        moveq   #0,d5
+        moveq   #0,d6
+        moveq   #0,d7
+        move.l  d0,a2
+        move.l  d0,a3
+        move.l  d0,a4
+        move.l  d0,a5
+.ccr_lp:
+        REPT 13
+        movem.l d0-d7/a2-a5,-(a0)       ; 13 * 48 = 624 B
+        ENDR
+        movem.l d0-d3,-(a0)             ; + 16 B = 640 B / linia
+        subq.w  #1,(sp)
+        bne.s   .ccr_lp
+        addq.l  #2,sp
+        movem.l (sp)+,d0-d7/a0-a5
+        rts
+
+db_clear_zbuf_range:
+        movem.l d0-d7/a0-a5,-(sp)
+        move.w  a3d_clip_ymax,d2
+        move.w  a3d_clip_ymin,d1
+        sub.w   d1,d2
+        addq.w  #1,d2                   ; liczba linii
+        move.w  d1,d3
+        add.w   d2,d3
+        mulu.w  #1280,d3
+        lea     zbuf_3d,a0
+        add.l   d3,a0
+        move.w  d2,-(sp)                ; licznik linii na stosie (d0-d7/a2-a5 wolne!)
+        move.l  #$7fff7fff,d0
+        move.l  d0,d1
+        move.l  d0,d2
+        move.l  d0,d3
+        move.l  d0,d4
+        move.l  d0,d5
+        move.l  d0,d6
+        move.l  d0,d7
+        move.l  d0,a2
+        move.l  d0,a3
+        move.l  d0,a4
+        move.l  d0,a5
+.czr_lp:
+        REPT 26
+        movem.l d0-d7/a2-a5,-(a0)       ; 26 * 48 = 1248 B
+        ENDR
+        movem.l d0-d7,-(a0)             ; + 32 B = 1280 B / linia
+        subq.w  #1,(sp)
+        bne.s   .czr_lp
+        addq.l  #2,sp
+        movem.l (sp)+,d0-d7/a0-a5
+        rts
+
+db_c2p_win_range:
+        movem.l d0-d7/a0-a6,-(sp)
+        move.w  a3d_clip_ymin,d1
+        subq.w  #1,d1
+        cmp.w   #48,d1
+        bge.s   .c2r_y0
+        moveq   #48,d1
+.c2r_y0:move.w  a3d_clip_ymax,d2
+        addq.w  #1,d2
+        cmp.w   #431,d2
+        ble.s   .c2r_y1
+        move.w  #431,d2
+.c2r_y1:sub.w   d1,d2
+        addq.w  #1,d2                   ; liczba linii (np. 218 zamiast 384 dla scale=3!)
+        move.w  d1,d0
+        mulu.w  #640,d0
+        lea     chunky_buf,a0
+        add.l   d0,a0
+        move.w  d1,d0
+        mulu.w  #80,d0
+        move.l  draw_bpl1,a1
+        move.l  draw_bpl2,a2
+        move.l  draw_bpl3,a3
+        move.l  draw_bpl4,a4
+        add.l   d0,a1
+        add.l   d0,a2
+        add.l   d0,a3
+        add.l   d0,a4
+        mulu.w  #80,d2
+        move.l  a1,d0
+        add.l   d2,d0
+        move.l  d0,c2p_end
+        bra.w   c2p_common_body
 
 ; ----------------------------------------------------------------------------
 ; Kinowe napisy wprowadzajace na tle zywej bitwy (0..5 s, zero narzutu pozniej)
@@ -1152,7 +1279,7 @@ font5x7:
         even
 
 txt_title:      dc.b "AURA3D CINEMATIC",0
-txt_keys:       dc.b "SPACJA KAM   +/- OKNO   ESC",0
+txt_keys:       dc.b "SPC KAM +/- OKNO ESC",0
 txt_sh0:        dc.b "CAM 1/4 CRUISER FLYBY",0
 txt_sh1:        dc.b "CAM 2/4 VIPER CHASE CAM",0
 txt_sh2:        dc.b "CAM 3/4 ENEMY CHASE CAM",0

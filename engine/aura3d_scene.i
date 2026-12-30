@@ -197,11 +197,11 @@ a3d_scene_set_viewport:
         move.w  #639,d2
         sub.w   d1,d2
         move.w  d2,a3d_clip_xmax
-        mulu.w  #28,d0                  ; Y: 0=44..395, 1=72..367, 2=100..339, 3=128..311
-        moveq   #44,d1
+        mulu.w  #28,d0                  ; Y: 0=48..431, 1=76..403, 2=104..375, 3=132..347
+        moveq   #48,d1
         add.w   d0,d1
         move.w  d1,a3d_clip_ymin
-        move.w  #395,d1
+        move.w  #431,d1
         sub.w   d0,d1
         move.w  d1,a3d_clip_ymax
         rts
